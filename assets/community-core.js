@@ -13,11 +13,49 @@ export const FALLBACK_GAME = {
 
 export const FALLBACK_BOARDS = [
   { slug: 'free', name_ko: '자유게시판', sort: 10, is_private: false },
+  { slug: 'story', name_ko: '캐릭터 스토리', sort: 15, is_private: false },
   { slug: 'guide', name_ko: '스토리공략 공유', sort: 20, is_private: false },
   { slug: 'bug', name_ko: '오류 제보', sort: 30, is_private: false },
   { slug: 'feedback', name_ko: '유저 의견', sort: 40, is_private: false },
   { slug: 'inquiry', name_ko: '기타 문의', sort: 50, is_private: true },
 ]
+
+export const STORY_BOARD_SLUG = 'story'
+export const STORY_TAKEN_COPY = '이미 등록된 캐릭터예요'
+export const LIVE_CARD_ORIGIN = 'https://tcg.mbbs.kr'
+export const LIVE_CARD_CSV = LIVE_CARD_ORIGIN + '/data/cards.csv'
+
+const GRADES = {
+  NORMAL: { code: 'N', ko: '노멀', css: 'n' },
+  RARE: { code: 'R', ko: '레어', css: 'r' },
+  'HIGH RARE': { code: 'HR', ko: '하이 레어', css: 'hr' },
+  'SUPER RARE': { code: 'SR', ko: '슈퍼 레어', css: 'sr' },
+  'ULTRA RARE': { code: 'UR', ko: '울트라 레어', css: 'ur' },
+  'MYTHIC RARE': { code: 'MR', ko: '미식 레어', css: 'mr' },
+  'LEGENDARY RARE': { code: 'LR', ko: '레전더리 레어', css: 'lr' },
+}
+
+const CLASS_CSS = {
+  FIRE: 'fire',
+  WIND: 'wind',
+  ICE: 'ice',
+  DARK: 'dark',
+  LIGHT: 'light',
+  ABYSS: 'abyss',
+}
+
+const ROLES = {
+  CHARGE: '돌격',
+  CRUSH: '분쇄',
+  DEFENSE: '방어',
+  SUPPORT: '지원',
+  DISTURB: '교란',
+  FASCINATION: '매혹',
+  OVERWHELMING: '압도',
+  FURIOUS: '격노',
+  PHENOMENAL: '경이',
+  EXTERMINATE: '섬멸',
+}
 
 export const IMAGE_TYPES = {
   'image/webp': 'webp',
@@ -232,11 +270,11 @@ export function safeErrorMessage(error) {
   if (/eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]+\./.test(msg) || /service_role/i.test(msg) || /\bsb_(secret|publishable)_/i.test(msg)) {
     return '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.'
   }
+  if (isPublicKorean(msg)) return msg
   if (/payload too large|exceeded the maximum|entity too large|mime type|invalid mime/i.test(msg)) {
     return '이미지는 webp, jpeg, png, gif만 올릴 수 있고, 한 장에 5MB, 글당 4장까지예요.'
   }
   if (status === 429 || code === '429' || /rate limit|too many requests/i.test(msg) || /너무 많|잠시 후|작성 제한|제한을 초과/.test(msg)) {
-    if (isPublicKorean(msg)) return msg
     return '잠시 후 다시 시도해 주세요. 글은 10분에 5개, 댓글은 10분에 20개까지 올릴 수 있어요.'
   }
   if (code === '42501' || code === 'PGRST301' || status === 401 || status === 403 || /row-level security|permission denied|jwt expired|not authorized/i.test(msg)) {
@@ -244,8 +282,215 @@ export function safeErrorMessage(error) {
   }
   if (code === '23505') return '이미 처리된 요청이에요.'
   if (code === '23514' || code === '22001') return '글자 수 제한을 확인해 주세요.'
-  if (isPublicKorean(msg)) return msg
   return '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.'
+}
+
+export function isStoryBoard(board) {
+  return !!(board && String(board.slug) === STORY_BOARD_SLUG)
+}
+
+export function isCharacterId(value) {
+  return /^\d{5}$/.test(String(value || '').trim())
+}
+
+export function parseCsv(text) {
+  const rows = []
+  let row = []
+  let cur = ''
+  let quoted = false
+  const src = String(text || '').replace(/^\uFEFF/, '')
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i]
+    if (quoted) {
+      if (ch === '"') {
+        if (src[i + 1] === '"') {
+          cur += '"'
+          i += 1
+        } else quoted = false
+      } else cur += ch
+      continue
+    }
+    if (ch === '"') {
+      quoted = true
+      continue
+    }
+    if (ch === ',') {
+      row.push(cur)
+      cur = ''
+      continue
+    }
+    if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && src[i + 1] === '\n') i += 1
+      row.push(cur)
+      if (row.some((cell) => cell.length)) rows.push(row)
+      row = []
+      cur = ''
+      continue
+    }
+    cur += ch
+  }
+  if (cur.length || row.length) {
+    row.push(cur)
+    if (row.some((cell) => cell.length)) rows.push(row)
+  }
+  return rows
+}
+
+function cardNumber(value) {
+  const text = String(value || '').trim()
+  if (!/^-?\d+$/.test(text)) return null
+  const n = Number(text)
+  return Number.isSafeInteger(n) ? n : null
+}
+
+export function parseCardsCsv(text) {
+  const table = parseCsv(text)
+  const cards = new Map()
+  if (!table.length) return { ok: false, error: 'empty', cards }
+  const header = table[0].map((cell) => String(cell || '').trim())
+  const idx = {}
+  header.forEach((name, i) => { idx[name] = i })
+  const required = ['id', 'name', 'region', 'grade', 'class', 'attribute', 'power', 'HP', 'ATK', 'DEF', 'cost']
+  if (required.some((name) => idx[name] == null)) return { ok: false, error: 'header', cards }
+  for (let r = 1; r < table.length; r++) {
+    const line = table[r]
+    const id = String(line[idx.id] || '').trim()
+    if (!isCharacterId(id)) continue
+    cards.set(id, {
+      id,
+      name: String(line[idx.name] || '').trim(),
+      region: String(line[idx.region] || '').trim(),
+      grade: String(line[idx.grade] || '').trim(),
+      class: String(line[idx.class] || '').trim(),
+      attribute: String(line[idx.attribute] || '').trim(),
+      power: cardNumber(line[idx.power]),
+      hp: cardNumber(line[idx.HP]),
+      atk: cardNumber(line[idx.ATK]),
+      def: cardNumber(line[idx.DEF]),
+      cost: cardNumber(line[idx.cost]),
+    })
+  }
+  if (!cards.size) return { ok: false, error: 'empty', cards }
+  return { ok: true, cards }
+}
+
+export function cardImageUrls(id) {
+  const key = String(id || '').trim()
+  if (!isCharacterId(key)) return null
+  return {
+    portrait: LIVE_CARD_ORIGIN + '/img/bt_img/' + key + '.webp',
+    npc: LIVE_CARD_ORIGIN + '/img/npc/' + key + '.webp',
+    thumb: LIVE_CARD_ORIGIN + '/img/thumb/' + key + '.webp',
+  }
+}
+
+export function gradeInfo(value) {
+  const key = String(value || '').trim().toUpperCase()
+  return GRADES[key] || { code: '', ko: '', css: '' }
+}
+
+export function classCode(value) {
+  const key = String(value || '').trim().toUpperCase()
+  return CLASS_CSS[key] ? key : ''
+}
+
+export function classCss(value) {
+  return CLASS_CSS[classCode(value)] || ''
+}
+
+export function roleLabel(value) {
+  const key = String(value || '').trim().toUpperCase()
+  return ROLES[key] || ''
+}
+
+export function displayRegion(value) {
+  const name = String(value || '').trim()
+  if (!name || name === '중구') return name
+  if (name.endsWith('구')) return name.slice(0, -1)
+  return name
+}
+
+export function characterLabel(card) {
+  const grade = gradeInfo(card && card.grade)
+  const name = String((card && card.name) || '').trim()
+  const cls = classCode(card && card.class)
+  const head = grade.code ? '[' + grade.code + '] ' + name : name
+  return cls ? head + ' · ' + cls : head
+}
+
+const AVATAR_HOST_SUFFIXES = ['googleusercontent.com', 'kakaocdn.net']
+const AVATAR_HOSTS = new Set([
+  'pbs.twimg.com',
+  'cuyqchmdcnsgzkwyclji.supabase.co',
+  'htarwisgkkphutxxnuak.supabase.co',
+])
+
+export function isAvatarUrl(url) {
+  if (!url || typeof url !== 'string') return false
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol !== 'https:') return false
+    const host = parsed.hostname.toLowerCase()
+    if (AVATAR_HOSTS.has(host)) return true
+    return AVATAR_HOST_SUFFIXES.some((suffix) => host === suffix || host.endsWith('.' + suffix))
+  } catch {
+    return false
+  }
+}
+
+export function avatarInitial(name) {
+  const text = String(name || '').trim()
+  if (!text) return '?'
+  return Array.from(text)[0]
+}
+
+export function isCardImageSrc(src) {
+  if (!src || typeof src !== 'string') return false
+  try {
+    const url = new URL(src)
+    return url.origin === LIVE_CARD_ORIGIN && /^\/img\/(bt_img|npc|thumb)\/\d{5}\.webp$/.test(url.pathname)
+  } catch {
+    return false
+  }
+}
+
+export function storyStatsHtml(card) {
+  const items = [
+    ['ATK', card && card.atk],
+    ['DEF', card && card.def],
+    ['HP', card && card.hp],
+    ['전투력', card && card.power],
+    ['COST', card && card.cost],
+  ]
+  const cells = items.filter((item) => typeof item[1] === 'number').map(([label, value]) => {
+    return '<div><dt>' + esc(label) + '</dt><dd>' + esc(String(value)) + '</dd></div>'
+  }).join('')
+  if (!cells) return ''
+  return '<dl class="cb-stats">' + cells + '</dl>'
+}
+
+export function storyCardHtml(card, characterId, failed) {
+  const urls = cardImageUrls(characterId)
+  if (!urls) return ''
+  const label = card ? characterLabel(card) : '캐릭터 ' + String(characterId || '')
+  const grade = card ? gradeInfo(card.grade) : null
+  const code = card ? classCode(card.class) : ''
+  const css = card ? classCss(card.class) : ''
+  const gradeClass = grade && /^(n|r|hr|sr|ur|mr)$/.test(grade.css) ? ' class="gr gr-' + grade.css + '"' : ''
+  const gradeHtml = grade && grade.code ? '<em' + gradeClass + '>[' + esc(grade.code) + ']</em> ' : ''
+  const classHtml = code ? ' · <span' + (css ? ' class="el el-' + css + '"' : '') + '>' + esc(code) + '</span>' : ''
+  const bits = card ? [grade && grade.ko, roleLabel(card.attribute), displayRegion(card.region)].filter(Boolean) : []
+  const info = card
+    ? '<p class="cb-story-label">' + gradeHtml + esc(card.name) + classHtml + '</p>'
+      + (bits.length ? '<p class="cb-story-sub">' + esc(bits.join(' · ')) + '</p>' : '')
+      + storyStatsHtml(card)
+    : '<p class="cb-story-label">' + esc(label) + '</p><p class="cb-help">'
+      + (failed ? '카드 목록을 불러오지 못해서 스탯을 보여 주지 못해요.' : '카드 목록에 없는 캐릭터예요.')
+      + '</p>'
+  return '<section class="cb-story" aria-label="' + esc(label) + '">'
+    + '<button type="button" class="cb-story-portrait" data-act="zoom" data-src="' + esc(urls.portrait) + '">'
+    + '<img alt="' + esc(card && card.name ? card.name : '캐릭터 초상') + '" draggable="false" data-card-img="1" src="' + esc(urls.portrait) + '" data-npc="' + esc(urls.npc) + '" data-thumb="' + esc(urls.thumb) + '">'
+    + '</button><div class="cb-story-info">' + info + '</div></section>'
 }
 
 function isPublicKorean(msg) {

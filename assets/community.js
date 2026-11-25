@@ -27,7 +27,17 @@ import {
   formatKst,
   wasEdited,
   esc,
-} from './community-core.js?v=cb20261125e'
+  isStoryBoard,
+  isCharacterId,
+  STORY_TAKEN_COPY,
+  LIVE_CARD_CSV,
+  parseCardsCsv,
+  cardImageUrls,
+  isCardImageSrc,
+  storyCardHtml,
+  isAvatarUrl,
+  avatarInitial,
+} from './community-core.js?v=cb20261125i'
 
 const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
@@ -66,6 +76,8 @@ let admin = false
 let nickname = ''
 let busy = false
 let catalogCache = null
+let cardPoolPromise = null
+let characterSeq = 0
 const boardsCache = new Map()
 const composer = { existing: [], files: [], original: [] }
 
@@ -167,6 +179,8 @@ async function render() {
   else if (route.name === 'edit') await viewComposer(route, route.postId)
   else viewMissing()
   lockImages(document)
+  bindCardImages(document)
+  bindAvatars(document)
 }
 
 async function viewHome() {
@@ -224,7 +238,7 @@ async function viewPost(route) {
   const found = await resolveBoard(route.gameId, route.boardSlug)
   if (!found) return viewMissing()
   const { game, board, pack } = found
-  const detail = await fetchPost(route.postId)
+  const detail = await fetchPost(route.postId, { character: isStoryBoard(board) })
   if (detail.error) {
     setHeading('게시판')
     mainEl.innerHTML = '<p class="cb-alert">' + esc(safeErrorMessage(detail.error)) + '</p>'
@@ -237,10 +251,12 @@ async function viewPost(route) {
   setHeading(post.title, post.title)
   setCanonical(postPath(game.id, board.slug, post.id))
   const page = pageFromSearch(location.search, 'cpage')
-  const [comments, liked, more] = await Promise.all([
+  const characterId = isCharacterId(post.character_id) ? String(post.character_id).trim() : ''
+  const [comments, liked, more, storyCard] = await Promise.all([
     fetchComments(post.id, page),
     member ? fetchLiked(post.id) : Promise.resolve(false),
     fetchBoardPosts(game, board, 11),
+    isStoryBoard(board) ? loadStoryCard(characterId) : Promise.resolve(null),
   ])
   const commentRows = comments.rows || []
   const hasNext = typeof comments.count === 'number' ? page * PAGE_SIZE < comments.count : commentRows.length === PAGE_SIZE
@@ -254,7 +270,7 @@ async function viewPost(route) {
       { label: post.title },
     ])
     + (board.is_private ? privateNote() : '')
-    + postHtml(post, game, board, liked)
+    + postHtml(post, game, board, liked, storyCard)
     + '<section><h2>댓글</h2>'
     + (comments.error ? '<p class="cb-alert">' + esc(safeErrorMessage(comments.error)) + '</p>' : '')
     + (commentRows.length ? '<ul class="cb-comments">' + commentRows.map((row) => commentHtml(row)).join('') + '</ul>' : '<p class="cb-empty">아직 댓글이 없어요.</p>')
@@ -280,14 +296,20 @@ async function viewComposer(route, postId) {
   const editing = postId != null
   setHeading(editing ? '글 수정' : '글쓰기', editing ? '글 수정' : board.name_ko + ' 글쓰기')
   setCanonical(editing ? editPath(game.id, board.slug, postId) : writePath(game.id, board.slug))
+  const story = isStoryBoard(board)
   let post = null
   if (editing) {
-    const detail = await fetchPost(postId)
+    const detail = await fetchPost(postId, { character: story })
     post = detail.post
     if (detail.error || !post || String(post.game_id) !== String(game.id) || String(post.board_slug) !== String(board.slug)) {
       return viewMissing()
     }
-    if (!session || !sameId(post.author_id, session.user && session.user.id)) {
+    if (story) {
+      if (!session || !admin) {
+        mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">캐릭터 스토리는 운영자만 수정할 수 있어요.</p>'
+        return
+      }
+    } else if (!session || !sameId(post.author_id, session.user && session.user.id)) {
       mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">이 글은 작성자만 수정할 수 있어요.</p>'
       return
     }
@@ -295,11 +317,15 @@ async function viewComposer(route, postId) {
     composer.original = composer.existing.slice()
   }
   if (!session) {
-    mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">글을 쓰려면 위의 Google 또는 카카오 버튼으로 로그인해 주세요.</p>'
+    mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">' + (story ? '캐릭터 스토리는 운영자만 쓸 수 있어요. 먼저 로그인해 주세요.' : '글을 쓰려면 위의 Google 또는 카카오 버튼으로 로그인해 주세요.') + '</p>'
     return
   }
   if (!member) {
     mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">닉네임을 정하기 전에는 글을 쓸 수 없어요. 위의 안내를 따라 게임에서 닉네임을 정해 주세요.</p>'
+    return
+  }
+  if (story && !admin) {
+    mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">캐릭터 스토리는 운영자만 쓸 수 있어요.</p>'
     return
   }
   if (pack.fallback || board.id == null) {
@@ -311,6 +337,10 @@ async function viewComposer(route, postId) {
     + composerFormHtml(game, board, post)
   renderPreviews()
   refreshCounts()
+  if (story) {
+    const form = mainEl.querySelector('form[data-form="post"]')
+    if (form) checkCharacterField(form)
+  }
 }
 
 function viewMissing() {
@@ -336,11 +366,16 @@ function gameBlock({ game, boards, latest }, opts) {
 }
 
 function boardChrome(game, board, pack) {
+  const story = isStoryBoard(board)
+  const write = story && !admin
+    ? '<p class="cb-note">캐릭터 스토리는 누구나 읽을 수 있어요. 새 글은 운영자만 등록해요.</p>'
+    : '<a class="btn red" href="' + esc(writePath(game.id, board.slug)) + '">글쓰기</a>'
   return crumbs(boardCrumbs(game, board))
     + (pack.fallback ? fallbackNote() : '')
     + (board.is_private ? privateNote() : '')
-    + '<div class="cb-toolbar"><h2>' + esc(board.name_ko) + '</h2><a class="btn red" href="' + esc(writePath(game.id, board.slug)) + '">글쓰기</a></div>'
-    + writeHint()
+    + (story ? '<p class="cb-help">캐릭터 하나당 글은 하나예요.</p>' : '')
+    + '<div class="cb-toolbar"><h2>' + esc(board.name_ko) + '</h2>' + write + '</div>'
+    + (story ? '' : writeHint())
 }
 
 function sideNav(game, board, boards) {
@@ -382,30 +417,37 @@ function boardCrumbs(game, board) {
 
 function rowHtml(row, opts) {
   const href = postPath(row.game_id, row.board_slug, row.id)
-  const thumb = publicUrl(row.thumb_path)
+  const cardId = isCharacterId(row.character_id) ? String(row.character_id).trim() : ''
+  const urls = cardId ? cardImageUrls(cardId) : null
+  const thumb = urls ? urls.thumb : publicUrl(row.thumb_path)
   const excerpt = row.excerpt && row.excerpt !== row.title ? '<p class="cb-excerpt">' + esc(row.excerpt) + '</p>' : ''
+  const thumbImg = urls
+    ? '<img class="cb-thumb" src="' + esc(urls.thumb) + '" data-card-img="1" data-npc="' + esc(urls.npc) + '" data-thumb="' + esc(urls.portrait) + '" alt="" loading="lazy" draggable="false">'
+    : '<img class="cb-thumb" src="' + esc(thumb) + '" alt="" loading="lazy" draggable="false">'
   return '<article class="cb-row' + (thumb ? '' : ' no-thumb') + (row.is_hidden ? ' is-hidden' : '') + '">'
-    + (thumb ? '<a href="' + esc(href) + '"><img class="cb-thumb" src="' + esc(thumb) + '" alt="" loading="lazy" draggable="false"></a>' : '')
+    + (thumb ? '<a href="' + esc(href) + '">' + thumbImg + '</a>' : '')
     + '<div><a class="cb-title" href="' + esc(href) + '">' + esc(row.title) + '</a>' + excerpt
     + '<p class="cb-meta">' + metaBits(row, opts.showBoard) + '</p></div></article>'
 }
 
-function postHtml(post, game, board, liked) {
+function postHtml(post, game, board, liked, storyCard) {
   const uid = session && session.user && session.user.id
   const mine = sameId(post.author_id, uid)
+  const story = isStoryBoard(board)
   const images = (Array.isArray(post.image_paths) ? post.image_paths : []).map(publicUrl).filter(Boolean)
   const actions = ['<button type="button" class="btn ' + (liked ? 'on' : 'ghost') + '" data-act="like" data-id="' + esc(post.id) + '" data-liked="' + (liked ? '1' : '0') + '" data-count="' + Number(post.like_count || 0) + '">좋아요 ' + Number(post.like_count || 0) + '</button>']
   actions.push('<button type="button" class="btn ghost" data-act="share" data-title="' + esc(post.title) + '" data-url="' + esc(location.origin + postPath(game.id, board.slug, post.id)) + '">공유</button>')
   if (member) actions.push('<button type="button" class="btn ghost" data-act="report" data-type="post" data-id="' + esc(post.id) + '">신고</button>')
-  if (member && mine) actions.push('<a class="btn ghost" href="' + esc(editPath(game.id, board.slug, post.id)) + '">수정</a>')
+  if (story ? admin : (member && mine)) actions.push('<a class="btn ghost" href="' + esc(editPath(game.id, board.slug, post.id)) + '">수정</a>')
   if (admin) {
     actions.push('<button type="button" class="btn ghost" data-act="' + (post.is_hidden ? 'unhide' : 'hide') + '" data-kind="post" data-id="' + esc(post.id) + '">' + (post.is_hidden ? '공개로 되돌리기' : '비공개로 전환') + '</button>')
   }
   if ((member && mine) || admin) actions.push('<button type="button" class="btn danger" data-act="del-post" data-id="' + esc(post.id) + '" data-next="' + esc(boardPath(game.id, board.slug)) + '">삭제</button>')
   return '<article class="cb-post' + (post.is_hidden ? ' is-hidden' : '') + '">'
-    + '<div class="cb-who">' + avatarHtml(post.author_avatar_url) + '<span>' + esc(authorName(post)) + '</span></div>'
+    + '<div class="cb-who">' + avatarHtml(post.author_avatar_url, authorName(post)) + '<span>' + esc(authorName(post)) + '</span></div>'
     + '<p class="cb-meta">' + metaBits(post, false) + '</p>'
     + (post.is_hidden ? '<p class="cb-note">비공개 글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
+    + (storyCard && storyCard.html ? storyCard.html : '')
     + '<div class="cb-body">' + esc(post.body || '') + '</div>'
     + (images.length ? '<div class="cb-imgs">' + images.map((src) => '<button type="button" data-act="zoom" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="첨부 이미지" loading="lazy" draggable="false"></button>').join('') + '</div>' : '')
     + '<div class="cb-actions">' + actions.join('') + '</div></article>'
@@ -420,7 +462,7 @@ function commentHtml(row) {
   if (admin) actions.push('<button type="button" class="btn ghost" data-act="' + (row.is_hidden ? 'unhide' : 'hide') + '" data-kind="comment" data-id="' + esc(row.id) + '">' + (row.is_hidden ? '공개로 되돌리기' : '비공개로 전환') + '</button>')
   if ((member && mine) || admin) actions.push('<button type="button" class="btn danger" data-act="del-comment" data-id="' + esc(row.id) + '">삭제</button>')
   return '<li class="cb-comment' + (row.is_hidden ? ' is-hidden' : '') + '" data-comment="' + esc(row.id) + '">'
-    + '<div class="cb-who">' + avatarHtml(row.author_avatar_url) + '<span>' + esc(authorName(row)) + '</span></div>'
+    + '<div class="cb-who">' + avatarHtml(row.author_avatar_url, authorName(row)) + '<span>' + esc(authorName(row)) + '</span></div>'
     + '<p class="cb-meta">' + esc(formatKst(row.created_at)) + (wasEdited(row.created_at, row.updated_at) ? '<span class="cb-pill">수정됨</span>' : '') + (row.is_hidden ? '<span class="cb-pill">비공개</span>' : '') + '</p>'
     + (row.is_hidden ? '<p class="cb-help">비공개 댓글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
     + '<p class="cb-cbody">' + esc(row.body || '') + '</p>'
@@ -436,7 +478,15 @@ function composerFormHtml(game, board, post) {
   const editing = !!post
   const title = editing ? esc(post.title || '') : ''
   const body = editing ? esc(post.body || '') : ''
+  const story = isStoryBoard(board)
+  const characterValue = editing && isCharacterId(post.character_id) ? esc(String(post.character_id).trim()) : ''
+  const character = story
+    ? '<label class="cb-field">캐릭터 ID<input name="character_id" inputmode="numeric" autocomplete="off" maxlength="5" required value="' + characterValue + '" placeholder="10117"><span class="cb-help">플레이어 카드 ID 5자리. 카드 목록에 있는 캐릭터만 등록할 수 있고, 한 캐릭터에 글은 하나예요.</span></label>'
+      + '<p class="cb-character-status cb-alert" data-character-status role="status" hidden></p>'
+      + '<div data-character-preview></div>'
+    : ''
   return '<form data-form="post" data-mode="' + (editing ? 'edit' : 'create') + '" data-board="' + esc(board.id) + '" data-post="' + (editing ? esc(post.id) : '') + '" data-game="' + esc(game.id) + '" data-slug="' + esc(board.slug) + '">'
+    + character
     + '<label class="cb-field">제목<input name="title" required maxlength="100" value="' + title + '"><span class="cb-count"><span data-count>0</span>/100</span></label>'
     + '<label class="cb-field">내용<textarea name="body" required maxlength="10000">' + body + '</textarea><span class="cb-count"><span data-count>0</span>/10000</span></label>'
     + '<label class="cb-field">이미지<input id="cb-files" type="file" accept="image/webp,image/jpeg,image/png,image/gif" multiple><span class="cb-help">webp, jpeg, png, gif · 최대 4장 · 장당 5MB. 글은 10분에 5개까지 올릴 수 있어요.</span></label>'
@@ -458,10 +508,13 @@ function metaBits(row, showBoard) {
   return bits.join('<span aria-hidden="true"> · </span>')
 }
 
-function avatarHtml(url) {
-  const safe = safeHttps(url)
-  if (!safe) return ''
-  return '<img class="cb-avatar" src="' + esc(safe) + '" alt="" loading="lazy" draggable="false">'
+function avatarHtml(url, name) {
+  const letter = '<span class="cb-avatar cb-avatar-letter" aria-hidden="true">' + esc(avatarInitial(name)) + '</span>'
+  if (!isAvatarUrl(url)) return letter
+  return '<span class="cb-avatar-wrap" data-avatar>'
+    + '<img class="cb-avatar" src="' + esc(url) + '" alt="" data-avatar-img hidden draggable="false">'
+    + letter
+    + '</span>'
 }
 
 function pagerHtml({ page, count, hasNext, hrefFor }) {
@@ -543,35 +596,59 @@ async function resolveBoard(gameId, boardSlug) {
   return { game, board, pack }
 }
 
+function listColumns(withCharacter) {
+  return withCharacter ? LIST_COLS + ',character_id' : LIST_COLS
+}
+
+function missingCharacterColumn(error) {
+  if (!error) return false
+  const msg = String(error.message || '') + ' ' + String(error.details || '')
+  return /character_id/.test(msg) && (error.code === '42703' || error.code === 'PGRST204' || /does not exist|schema cache/i.test(msg))
+}
+
 async function fetchLatest(gameId) {
-  const { data, error } = await sb.from('post_list').select(LIST_COLS).eq('game_id', gameId).order('created_at', { ascending: false }).order('id', { ascending: false }).limit(PAGE_SIZE)
-  if (error) return { error, rows: [] }
-  return { error: null, rows: data || [] }
+  const run = (columns) => sb.from('post_list').select(columns).eq('game_id', gameId).order('created_at', { ascending: false }).order('id', { ascending: false }).limit(PAGE_SIZE)
+  let res = await run(listColumns(true))
+  if (missingCharacterColumn(res.error)) res = await run(LIST_COLS)
+  if (res.error) return { error: res.error, rows: [] }
+  return { error: null, rows: res.data || [] }
 }
 
 async function fetchBoardPosts(game, board, limit) {
-  let query = sb.from('post_list').select(LIST_COLS)
-  if (board.id != null) query = query.eq('board_id', board.id)
-  else query = query.eq('game_id', game.id).eq('board_slug', board.slug)
-  const { data, error } = await query.order('created_at', { ascending: false }).order('id', { ascending: false }).limit(limit)
-  if (error) return { error, rows: [] }
-  return { error: null, rows: data || [] }
+  const run = (columns) => {
+    let query = sb.from('post_list').select(columns)
+    if (board.id != null) query = query.eq('board_id', board.id)
+    else query = query.eq('game_id', game.id).eq('board_slug', board.slug)
+    return query.order('created_at', { ascending: false }).order('id', { ascending: false }).limit(limit)
+  }
+  let res = await run(listColumns(isStoryBoard(board)))
+  if (missingCharacterColumn(res.error)) res = await run(LIST_COLS)
+  if (res.error) return { error: res.error, rows: [] }
+  return { error: null, rows: res.data || [] }
 }
 
 async function fetchBoard(game, board, page) {
-  let query = sb.from('post_list').select(LIST_COLS, { count: 'exact' })
-  if (board.id != null) query = query.eq('board_id', board.id)
-  else query = query.eq('game_id', game.id).eq('board_slug', board.slug)
   const from = (page - 1) * PAGE_SIZE
-  const { data, error, count } = await query.order('created_at', { ascending: false }).order('id', { ascending: false }).range(from, from + PAGE_SIZE - 1).limit(PAGE_SIZE)
-  if (error) return { error, rows: [], count: null }
-  return { error: null, rows: data || [], count }
+  const run = (columns) => {
+    let query = sb.from('post_list').select(columns, { count: 'exact' })
+    if (board.id != null) query = query.eq('board_id', board.id)
+    else query = query.eq('game_id', game.id).eq('board_slug', board.slug)
+    return query.order('created_at', { ascending: false }).order('id', { ascending: false }).range(from, from + PAGE_SIZE - 1).limit(PAGE_SIZE)
+  }
+  let res = await run(listColumns(isStoryBoard(board)))
+  if (missingCharacterColumn(res.error)) res = await run(LIST_COLS)
+  if (res.error) return { error: res.error, rows: [], count: null }
+  return { error: null, rows: res.data || [], count: res.count }
 }
 
-async function fetchPost(postId) {
-  const { data, error } = await sb.from('post_detail').select(DETAIL_COLS).eq('id', postId).limit(1)
-  if (error) return { error, post: null }
-  return { error: null, post: data && data[0] ? data[0] : null }
+async function fetchPost(postId, opts) {
+  const columns = opts && opts.character ? DETAIL_COLS + ',character_id' : DETAIL_COLS
+  let res = await sb.from('post_detail').select(columns).eq('id', postId).limit(1)
+  if (opts && opts.character && missingCharacterColumn(res.error)) {
+    res = await sb.from('post_detail').select(DETAIL_COLS).eq('id', postId).limit(1)
+  }
+  if (res.error) return { error: res.error, post: null }
+  return { error: null, post: res.data && res.data[0] ? res.data[0] : null }
 }
 
 async function fetchComments(postId, page) {
@@ -593,17 +670,6 @@ function publicUrl(path) {
   const url = data && data.publicUrl
   if (!url || url.indexOf(PUBLIC_PREFIX) !== 0) return ''
   return url
-}
-
-function safeHttps(url) {
-  if (!url || typeof url !== 'string') return ''
-  try {
-    const parsed = new URL(url)
-    if (parsed.protocol !== 'https:') return ''
-    return parsed.href
-  } catch {
-    return ''
-  }
 }
 
 function ensureMember() {
@@ -636,7 +702,8 @@ async function onClick(event) {
   }
   if (act === 'zoom') {
     event.preventDefault()
-    openZoom(button.dataset.src || '')
+    const img = button.querySelector('img')
+    openZoom((img && (img.currentSrc || img.src)) || button.dataset.src || '')
     return
   }
   if (act === 'share') {
@@ -727,7 +794,12 @@ function onChange(event) {
 
 function onInput(event) {
   const field = event.target
-  if (!field || !field.maxLength || field.maxLength < 0) return
+  if (!field || !field.form) return
+  if (field.name === 'character_id') {
+    if (!busy) checkCharacterField(field.form)
+    return
+  }
+  if (!field.maxLength || field.maxLength < 0) return
   const box = field.parentElement && field.parentElement.querySelector('[data-count]')
   if (box) box.textContent = String(field.value.length)
 }
@@ -755,6 +827,18 @@ async function signOut() {
 
 async function submitPost(form) {
   if (!ensureMember()) return
+  const story = form.dataset.slug === 'story'
+  let characterId = ''
+  if (story) {
+    if (!admin) return showAlert('캐릭터 스토리는 운영자만 쓸 수 있어요.')
+    const gate = await checkCharacterField(form, { commit: true })
+    if (!gate.ok) {
+      if (gate.error) showAlert(gate.error)
+      return
+    }
+    characterId = gate.id
+    if (form.elements.character_id) form.elements.character_id.value = gate.id
+  }
   const title = validateText(form.elements.title.value, { min: 1, max: 100, empty: '제목을 입력해 주세요.' })
   if (!title.ok) return showAlert(title.error)
   const body = validateText(form.elements.body.value, { min: 1, max: 10000, empty: '내용을 입력해 주세요.' })
@@ -774,13 +858,19 @@ async function submitPost(form) {
   const imagePaths = composer.existing.concat(uploaded)
   const editing = form.dataset.mode === 'edit'
   const payload = { title: title.value, body: body.value, image_paths: imagePaths }
+  if (story) payload.character_id = characterId
   const write = editing
     ? sb.from('posts').update(payload).eq('id', Number(form.dataset.post))
     : sb.from('posts').insert(Object.assign({ board_id: boardId }, payload)).select('id').limit(1)
   const { data, error } = await write
   if (error) {
     await removeQuiet(uploaded)
-    showAlert(safeErrorMessage(error))
+    if (story && error.code === '23505') {
+      await checkCharacterField(form, { commit: true })
+      showAlert(STORY_TAKEN_COPY)
+      return
+    }
+    showAlert(story ? storySaveError(error) : safeErrorMessage(error))
     return
   }
   const dropped = composer.original.filter((path) => imagePaths.indexOf(path) === -1 && pathOwnedBy(path, uid))
@@ -1024,7 +1114,8 @@ function openReport(type, id) {
 }
 
 function openZoom(src) {
-  if (!src || src.indexOf(PUBLIC_PREFIX) !== 0) return
+  const stored = src && src.indexOf(PUBLIC_PREFIX) === 0
+  if (!stored && !isCardImageSrc(src)) return
   const img = document.getElementById('cb-zoom-img')
   img.src = src
   img.draggable = false
@@ -1053,6 +1144,183 @@ async function shareLink(url, title) {
   }
 }
 
+function loadCardPool() {
+  // Live player cards only. Do not fetch npc_cards.csv or the staging card host.
+  if (!cardPoolPromise) {
+    cardPoolPromise = fetch(LIVE_CARD_CSV, { credentials: 'omit', cache: 'no-store' })
+      .then(async (res) => {
+        if (!res.ok) throw new Error('cards')
+        const parsed = parseCardsCsv(await res.text())
+        if (!parsed.ok) throw new Error('cards')
+        return parsed.cards
+      })
+      .catch((error) => {
+        cardPoolPromise = null
+        throw error
+      })
+  }
+  return cardPoolPromise
+}
+
+async function loadStoryCard(characterId) {
+  const id = isCharacterId(characterId) ? String(characterId).trim() : ''
+  if (!id) return null
+  let card = null
+  let failed = false
+  try {
+    card = (await loadCardPool()).get(id) || null
+  } catch {
+    failed = true
+  }
+  return { html: storyCardHtml(card, id, failed) }
+}
+
+function storySaveError(error) {
+  const raw = String((error && (error.message || error.details)) || '')
+  if (/character_id/i.test(raw) && /permission denied/i.test(raw)) {
+    return '캐릭터 ID를 저장할 권한이 없어 등록되지 않았어요.'
+  }
+  return safeErrorMessage(error)
+}
+
+async function checkCharacterField(form, opts) {
+  const commit = !!(opts && opts.commit)
+  const status = form.querySelector('[data-character-status]')
+  const preview = form.querySelector('[data-character-preview]')
+  const input = form.elements.character_id
+  if (!status || !preview || !input) return { ok: false, error: '캐릭터 ID를 입력해 주세요.' }
+  const raw = String(input.value || '').trim()
+  const seq = ++characterSeq
+  const stale = () => !commit && seq !== characterSeq
+  const paintText = (message) => {
+    if (stale()) return
+    status.hidden = !message
+    status.replaceChildren()
+    if (message) status.append(document.createTextNode(message))
+  }
+  const paintPreview = (card) => {
+    if (stale()) return
+    preview.innerHTML = card ? storyCardHtml(card, raw, false) : ''
+    bindCardImages(preview)
+  }
+  if (!isCharacterId(raw)) {
+    const message = raw ? '캐릭터 ID는 5자리 숫자예요.' : '캐릭터 ID를 입력해 주세요.'
+    paintText(raw.length >= 5 ? message : '')
+    if (!stale()) preview.replaceChildren()
+    return { ok: false, error: message }
+  }
+  paintText('확인 중이에요.')
+  let pool
+  try {
+    pool = await loadCardPool()
+  } catch {
+    if (stale()) return { ok: false, error: '' }
+    const message = '캐릭터 목록을 불러오지 못해서 ID를 확인할 수 없어요.'
+    paintText(message)
+    if (!stale()) preview.replaceChildren()
+    return { ok: false, error: message }
+  }
+  if (stale()) return { ok: false, error: '' }
+  const card = pool.get(raw)
+  if (!card) {
+    const message = '카드 목록에 없는 캐릭터예요.'
+    paintText(message)
+    if (!stale()) preview.replaceChildren()
+    return { ok: false, error: message }
+  }
+  const boardId = Number(form.dataset.board)
+  const currentId = Number(form.dataset.post)
+  if (!Number.isSafeInteger(boardId)) {
+    const message = '게시판 번호를 불러오지 못해서 확인할 수 없어요.'
+    paintText(message)
+    paintPreview(card)
+    return { ok: false, error: message }
+  }
+  let query = sb.from('posts').select('id,title').eq('board_id', boardId).eq('character_id', raw).limit(1)
+  if (Number.isSafeInteger(currentId) && currentId > 0) query = query.neq('id', currentId)
+  const found = await query
+  if (stale()) return { ok: false, error: '' }
+  if (found.error) {
+    const message = /permission denied/i.test(String(found.error.message || ''))
+      ? '캐릭터 ID를 확인하거나 저장할 권한이 없어 등록할 수 없어요.'
+      : missingCharacterColumn(found.error)
+      ? '캐릭터 ID를 저장할 준비가 아직 안 됐어요.'
+      : '이미 등록됐는지 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'
+    paintText(message)
+    paintPreview(card)
+    return { ok: false, error: message }
+  }
+  const taken = found.data && found.data[0]
+  if (taken) {
+    if (!stale()) {
+      status.hidden = false
+      status.replaceChildren()
+      status.append(document.createTextNode(STORY_TAKEN_COPY))
+      status.append(document.createTextNode(' '))
+      const link = document.createElement('a')
+      link.href = postPath(form.dataset.game, 'story', taken.id)
+      link.textContent = taken.title ? String(taken.title) : '이 글 보기'
+      status.append(link)
+      paintPreview(card)
+    }
+    return { ok: false, error: STORY_TAKEN_COPY, taken: true }
+  }
+  paintText('')
+  paintPreview(card)
+  const title = form.elements.title
+  if (title && card.name && !stale()) {
+    const prev = title.dataset.auto || ''
+    if (!String(title.value || '').trim() || title.value === prev) {
+      title.value = card.name
+      title.dataset.auto = card.name
+      const box = title.parentElement && title.parentElement.querySelector('[data-count]')
+      if (box) box.textContent = String(title.value.length)
+    }
+  }
+  return { ok: true, id: raw, card }
+}
+
+function bindAvatars(root) {
+  const scope = root || document
+  scope.querySelectorAll('[data-avatar]').forEach((wrap) => {
+    if (wrap.dataset.bound === '1') return
+    wrap.dataset.bound = '1'
+    const img = wrap.querySelector('[data-avatar-img]')
+    const letter = wrap.querySelector('.cb-avatar-letter')
+    if (!img || !letter) return
+    const showPhoto = () => {
+      img.hidden = false
+      letter.hidden = true
+    }
+    const showLetter = () => {
+      img.remove()
+      letter.hidden = false
+    }
+    img.draggable = false
+    img.addEventListener('load', showPhoto)
+    img.addEventListener('error', showLetter)
+    if (img.complete) {
+      if (img.naturalWidth > 0) showPhoto()
+      else showLetter()
+    }
+  })
+}
+
+function bindCardImages(root) {
+  const scope = root || document
+  scope.querySelectorAll('img[data-card-img]').forEach((img) => {
+    if (img.dataset.bound === '1') return
+    img.dataset.bound = '1'
+    img.draggable = false
+    const chain = [img.getAttribute('src'), img.dataset.npc, img.dataset.thumb].filter((url, index, all) => url && all.indexOf(url) === index)
+    let step = 0
+    img.addEventListener('error', () => {
+      step += 1
+      if (step < chain.length) img.src = chain[step]
+    })
+  })
+}
+
 function showAlert(message) {
   const el = document.getElementById('cb-alert')
   if (!message) {
@@ -1062,6 +1330,7 @@ function showAlert(message) {
   }
   el.hidden = false
   el.textContent = message
+  el.scrollIntoView({ block: 'nearest' })
 }
 
 let toastTimer = 0
@@ -1074,7 +1343,7 @@ function toast(message) {
 }
 
 function refreshCounts() {
-  document.querySelectorAll('#cb-main textarea, #cb-main input[maxlength], #cb-report textarea').forEach((field) => {
+  document.querySelectorAll('#cb-main textarea, #cb-main input[maxlength]:not([name="character_id"]), #cb-report textarea').forEach((field) => {
     field.dispatchEvent(new Event('input', { bubbles: true }))
   })
 }
