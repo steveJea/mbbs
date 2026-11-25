@@ -399,13 +399,13 @@ function postHtml(post, game, board, liked) {
   if (member) actions.push('<button type="button" class="btn ghost" data-act="report" data-type="post" data-id="' + esc(post.id) + '">신고</button>')
   if (member && mine) actions.push('<a class="btn ghost" href="' + esc(editPath(game.id, board.slug, post.id)) + '">수정</a>')
   if (admin) {
-    actions.push('<button type="button" class="btn ghost" data-act="' + (post.is_hidden ? 'unhide' : 'hide') + '" data-kind="post" data-id="' + esc(post.id) + '">' + (post.is_hidden ? '숨김 해제' : '숨기기') + '</button>')
+    actions.push('<button type="button" class="btn ghost" data-act="' + (post.is_hidden ? 'unhide' : 'hide') + '" data-kind="post" data-id="' + esc(post.id) + '">' + (post.is_hidden ? '공개로 되돌리기' : '비공개로 전환') + '</button>')
   }
   if ((member && mine) || admin) actions.push('<button type="button" class="btn danger" data-act="del-post" data-id="' + esc(post.id) + '" data-next="' + esc(boardPath(game.id, board.slug)) + '">삭제</button>')
   return '<article class="cb-post' + (post.is_hidden ? ' is-hidden' : '') + '">'
     + '<div class="cb-who">' + avatarHtml(post.author_avatar_url) + '<span>' + esc(authorName(post)) + '</span></div>'
     + '<p class="cb-meta">' + metaBits(post, false) + '</p>'
-    + (post.is_hidden ? '<p class="cb-note">숨겨진 글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
+    + (post.is_hidden ? '<p class="cb-note">비공개 글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
     + '<div class="cb-body">' + esc(post.body || '') + '</div>'
     + (images.length ? '<div class="cb-imgs">' + images.map((src) => '<button type="button" data-act="zoom" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="첨부 이미지" loading="lazy" draggable="false"></button>').join('') + '</div>' : '')
     + '<div class="cb-actions">' + actions.join('') + '</div></article>'
@@ -417,12 +417,12 @@ function commentHtml(row) {
   const actions = []
   if (member) actions.push('<button type="button" class="btn ghost" data-act="report" data-type="comment" data-id="' + esc(row.id) + '">신고</button>')
   if (member && mine) actions.push('<button type="button" class="btn ghost" data-act="edit-comment" data-id="' + esc(row.id) + '">수정</button>')
-  if (admin) actions.push('<button type="button" class="btn ghost" data-act="' + (row.is_hidden ? 'unhide' : 'hide') + '" data-kind="comment" data-id="' + esc(row.id) + '">' + (row.is_hidden ? '숨김 해제' : '숨기기') + '</button>')
+  if (admin) actions.push('<button type="button" class="btn ghost" data-act="' + (row.is_hidden ? 'unhide' : 'hide') + '" data-kind="comment" data-id="' + esc(row.id) + '">' + (row.is_hidden ? '공개로 되돌리기' : '비공개로 전환') + '</button>')
   if ((member && mine) || admin) actions.push('<button type="button" class="btn danger" data-act="del-comment" data-id="' + esc(row.id) + '">삭제</button>')
   return '<li class="cb-comment' + (row.is_hidden ? ' is-hidden' : '') + '" data-comment="' + esc(row.id) + '">'
     + '<div class="cb-who">' + avatarHtml(row.author_avatar_url) + '<span>' + esc(authorName(row)) + '</span></div>'
-    + '<p class="cb-meta">' + esc(formatKst(row.created_at)) + (wasEdited(row.created_at, row.updated_at) ? '<span class="cb-pill">수정됨</span>' : '') + (row.is_hidden ? '<span class="cb-pill">숨김</span>' : '') + '</p>'
-    + (row.is_hidden ? '<p class="cb-help">숨겨진 댓글이에요.</p>' : '')
+    + '<p class="cb-meta">' + esc(formatKst(row.created_at)) + (wasEdited(row.created_at, row.updated_at) ? '<span class="cb-pill">수정됨</span>' : '') + (row.is_hidden ? '<span class="cb-pill">비공개</span>' : '') + '</p>'
+    + (row.is_hidden ? '<p class="cb-help">비공개 댓글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
     + '<p class="cb-cbody">' + esc(row.body || '') + '</p>'
     + (actions.length ? '<div class="cb-actions">' + actions.join('') + '</div>' : '')
     + '</li>'
@@ -454,7 +454,7 @@ function metaBits(row, showBoard) {
   const when = formatKst(row.created_at)
   if (when) bits.push(esc(when))
   if (wasEdited(row.created_at, row.updated_at)) bits.push('<span class="cb-pill">수정됨</span>')
-  if (row.is_hidden) bits.push('<span class="cb-pill">숨김</span>')
+  if (row.is_hidden) bits.push('<span class="cb-pill">비공개</span>')
   return bits.join('<span aria-hidden="true"> · </span>')
 }
 
@@ -877,7 +877,7 @@ function paintLike(button, liked, adjust) {
 async function setHidden(button, hidden) {
   if (!admin) return
   const noun = button.dataset.kind === 'comment' ? '댓글' : '글'
-  if (!confirm(hidden ? '이 ' + noun + '을 숨길까요?' : '숨김을 해제할까요?')) return
+  if (!confirm(hidden ? '이 ' + noun + '을 비공개로 전환할까요?' : '이 ' + noun + '을 다시 공개할까요?')) return
   busy = true
   const table = button.dataset.kind === 'comment' ? 'comments' : 'posts'
   const { error } = await sb.from(table).update({ is_hidden: hidden }).eq('id', Number(button.dataset.id))
