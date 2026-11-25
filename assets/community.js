@@ -35,7 +35,7 @@ import {
   cardImageUrls,
   isCardImageSrc,
   storyCardHtml,
-} from './community-core.js?v=cb20261125g'
+} from './community-core.js?v=cb20261125h'
 
 const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
@@ -478,8 +478,8 @@ function composerFormHtml(game, board, post) {
   const story = isStoryBoard(board)
   const characterValue = editing && isCharacterId(post.character_id) ? esc(String(post.character_id).trim()) : ''
   const character = story
-    ? '<label class="cb-field">캐릭터 ID<input name="character_id" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required value="' + characterValue + '" placeholder="10117"><span class="cb-help">플레이어 카드 ID 5자리. 카드 목록에 있는 캐릭터만 등록할 수 있고, 한 캐릭터에 글은 하나예요.</span></label>'
-      + '<p class="cb-character-status" data-character-status role="status" hidden></p>'
+    ? '<label class="cb-field">캐릭터 ID<input name="character_id" inputmode="numeric" autocomplete="off" maxlength="5" required value="' + characterValue + '" placeholder="10117"><span class="cb-help">플레이어 카드 ID 5자리. 카드 목록에 있는 캐릭터만 등록할 수 있고, 한 캐릭터에 글은 하나예요.</span></label>'
+      + '<p class="cb-character-status cb-alert" data-character-status role="status" hidden></p>'
       + '<div data-character-preview></div>'
     : ''
   return '<form data-form="post" data-mode="' + (editing ? 'edit' : 'create') + '" data-board="' + esc(board.id) + '" data-post="' + (editing ? esc(post.id) : '') + '" data-game="' + esc(game.id) + '" data-slug="' + esc(board.slug) + '">'
@@ -801,7 +801,7 @@ function onInput(event) {
   const field = event.target
   if (!field || !field.form) return
   if (field.name === 'character_id') {
-    checkCharacterField(field.form)
+    if (!busy) checkCharacterField(field.form)
     return
   }
   if (!field.maxLength || field.maxLength < 0) return
@@ -836,12 +836,13 @@ async function submitPost(form) {
   let characterId = ''
   if (story) {
     if (!admin) return showAlert('캐릭터 스토리는 운영자만 쓸 수 있어요.')
-    const gate = await checkCharacterField(form)
+    const gate = await checkCharacterField(form, { commit: true })
     if (!gate.ok) {
       if (gate.error) showAlert(gate.error)
       return
     }
     characterId = gate.id
+    if (form.elements.character_id) form.elements.character_id.value = gate.id
   }
   const title = validateText(form.elements.title.value, { min: 1, max: 100, empty: '제목을 입력해 주세요.' })
   if (!title.ok) return showAlert(title.error)
@@ -870,11 +871,11 @@ async function submitPost(form) {
   if (error) {
     await removeQuiet(uploaded)
     if (story && error.code === '23505') {
-      await checkCharacterField(form)
+      await checkCharacterField(form, { commit: true })
       showAlert(STORY_TAKEN_COPY)
       return
     }
-    showAlert(safeErrorMessage(error))
+    showAlert(story ? storySaveError(error) : safeErrorMessage(error))
     return
   }
   const dropped = composer.original.filter((path) => imagePaths.indexOf(path) === -1 && pathOwnedBy(path, uid))
@@ -1179,14 +1180,23 @@ async function loadStoryCard(characterId) {
   return { html: storyCardHtml(card, id, failed) }
 }
 
-async function checkCharacterField(form) {
+function storySaveError(error) {
+  const raw = String((error && (error.message || error.details)) || '')
+  if (/character_id/i.test(raw) && /permission denied/i.test(raw)) {
+    return '캐릭터 ID를 저장할 권한이 없어 등록되지 않았어요.'
+  }
+  return safeErrorMessage(error)
+}
+
+async function checkCharacterField(form, opts) {
+  const commit = !!(opts && opts.commit)
   const status = form.querySelector('[data-character-status]')
   const preview = form.querySelector('[data-character-preview]')
   const input = form.elements.character_id
   if (!status || !preview || !input) return { ok: false, error: '캐릭터 ID를 입력해 주세요.' }
   const raw = String(input.value || '').trim()
   const seq = ++characterSeq
-  const stale = () => seq !== characterSeq
+  const stale = () => !commit && seq !== characterSeq
   const paintText = (message) => {
     if (stale()) return
     status.hidden = !message
@@ -1236,7 +1246,9 @@ async function checkCharacterField(form) {
   const found = await query
   if (stale()) return { ok: false, error: '' }
   if (found.error) {
-    const message = missingCharacterColumn(found.error)
+    const message = /permission denied/i.test(String(found.error.message || ''))
+      ? '캐릭터 ID를 확인하거나 저장할 권한이 없어 등록할 수 없어요.'
+      : missingCharacterColumn(found.error)
       ? '캐릭터 ID를 저장할 준비가 아직 안 됐어요.'
       : '이미 등록됐는지 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'
     paintText(message)
@@ -1297,6 +1309,7 @@ function showAlert(message) {
   }
   el.hidden = false
   el.textContent = message
+  el.scrollIntoView({ block: 'nearest' })
 }
 
 let toastTimer = 0
@@ -1309,7 +1322,7 @@ function toast(message) {
 }
 
 function refreshCounts() {
-  document.querySelectorAll('#cb-main textarea, #cb-main input[maxlength], #cb-report textarea').forEach((field) => {
+  document.querySelectorAll('#cb-main textarea, #cb-main input[maxlength]:not([name="character_id"]), #cb-report textarea').forEach((field) => {
     field.dispatchEvent(new Event('input', { bubbles: true }))
   })
 }
