@@ -418,6 +418,32 @@ export function characterLabel(card) {
   return cls ? head + ' · ' + cls : head
 }
 
+const AVATAR_HOST_SUFFIXES = ['googleusercontent.com', 'kakaocdn.net']
+const AVATAR_HOSTS = new Set([
+  'pbs.twimg.com',
+  'cuyqchmdcnsgzkwyclji.supabase.co',
+  'htarwisgkkphutxxnuak.supabase.co',
+])
+
+export function isAvatarUrl(url) {
+  if (!url || typeof url !== 'string') return false
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol !== 'https:') return false
+    const host = parsed.hostname.toLowerCase()
+    if (AVATAR_HOSTS.has(host)) return true
+    return AVATAR_HOST_SUFFIXES.some((suffix) => host === suffix || host.endsWith('.' + suffix))
+  } catch {
+    return false
+  }
+}
+
+export function avatarInitial(name) {
+  const text = String(name || '').trim()
+  if (!text) return '?'
+  return Array.from(text)[0]
+}
+
 export function isCardImageSrc(src) {
   if (!src || typeof src !== 'string') return false
   try {

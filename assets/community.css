@@ -88,7 +88,13 @@ button.btn:disabled,.btn.is-off{opacity:.45;cursor:default;pointer-events:none}
 .cb-comments{list-style:none;padding:0;display:grid;gap:.7rem;margin:1rem 0 0}
 .cb-comment{border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;background:#141416}
 .cb-cbody{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:.4rem 0 .7rem}
+.cb-avatar-wrap{display:inline-flex;width:28px;height:28px;flex:none}
 .cb-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#0c0c0e}
+.cb-avatar-letter{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  background:#2a2a2e;color:#f2f2f2;font-size:.78rem;font-weight:900;line-height:1;
+}
+.cb-avatar[hidden],.cb-avatar-letter[hidden]{display:none !important}
 .cb-who{display:flex;gap:.45rem;align-items:center;font-weight:900}
 .cb-field{display:flex;flex-direction:column;gap:.35rem;font-weight:700;margin:.85rem 0}
 .cb-field input,.cb-field textarea,.cb-report textarea{

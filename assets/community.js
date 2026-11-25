@@ -35,7 +35,9 @@ import {
   cardImageUrls,
   isCardImageSrc,
   storyCardHtml,
-} from './community-core.js?v=cb20261125h'
+  isAvatarUrl,
+  avatarInitial,
+} from './community-core.js?v=cb20261125i'
 
 const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
@@ -178,6 +180,7 @@ async function render() {
   else viewMissing()
   lockImages(document)
   bindCardImages(document)
+  bindAvatars(document)
 }
 
 async function viewHome() {
@@ -441,7 +444,7 @@ function postHtml(post, game, board, liked, storyCard) {
   }
   if ((member && mine) || admin) actions.push('<button type="button" class="btn danger" data-act="del-post" data-id="' + esc(post.id) + '" data-next="' + esc(boardPath(game.id, board.slug)) + '">삭제</button>')
   return '<article class="cb-post' + (post.is_hidden ? ' is-hidden' : '') + '">'
-    + '<div class="cb-who">' + avatarHtml(post.author_avatar_url) + '<span>' + esc(authorName(post)) + '</span></div>'
+    + '<div class="cb-who">' + avatarHtml(post.author_avatar_url, authorName(post)) + '<span>' + esc(authorName(post)) + '</span></div>'
     + '<p class="cb-meta">' + metaBits(post, false) + '</p>'
     + (post.is_hidden ? '<p class="cb-note">비공개 글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
     + (storyCard && storyCard.html ? storyCard.html : '')
@@ -459,7 +462,7 @@ function commentHtml(row) {
   if (admin) actions.push('<button type="button" class="btn ghost" data-act="' + (row.is_hidden ? 'unhide' : 'hide') + '" data-kind="comment" data-id="' + esc(row.id) + '">' + (row.is_hidden ? '공개로 되돌리기' : '비공개로 전환') + '</button>')
   if ((member && mine) || admin) actions.push('<button type="button" class="btn danger" data-act="del-comment" data-id="' + esc(row.id) + '">삭제</button>')
   return '<li class="cb-comment' + (row.is_hidden ? ' is-hidden' : '') + '" data-comment="' + esc(row.id) + '">'
-    + '<div class="cb-who">' + avatarHtml(row.author_avatar_url) + '<span>' + esc(authorName(row)) + '</span></div>'
+    + '<div class="cb-who">' + avatarHtml(row.author_avatar_url, authorName(row)) + '<span>' + esc(authorName(row)) + '</span></div>'
     + '<p class="cb-meta">' + esc(formatKst(row.created_at)) + (wasEdited(row.created_at, row.updated_at) ? '<span class="cb-pill">수정됨</span>' : '') + (row.is_hidden ? '<span class="cb-pill">비공개</span>' : '') + '</p>'
     + (row.is_hidden ? '<p class="cb-help">비공개 댓글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
     + '<p class="cb-cbody">' + esc(row.body || '') + '</p>'
@@ -505,10 +508,13 @@ function metaBits(row, showBoard) {
   return bits.join('<span aria-hidden="true"> · </span>')
 }
 
-function avatarHtml(url) {
-  const safe = safeHttps(url)
-  if (!safe) return ''
-  return '<img class="cb-avatar" src="' + esc(safe) + '" alt="" loading="lazy" draggable="false">'
+function avatarHtml(url, name) {
+  const letter = '<span class="cb-avatar cb-avatar-letter" aria-hidden="true">' + esc(avatarInitial(name)) + '</span>'
+  if (!isAvatarUrl(url)) return letter
+  return '<span class="cb-avatar-wrap" data-avatar>'
+    + '<img class="cb-avatar" src="' + esc(url) + '" alt="" data-avatar-img hidden draggable="false">'
+    + letter
+    + '</span>'
 }
 
 function pagerHtml({ page, count, hasNext, hrefFor }) {
@@ -664,17 +670,6 @@ function publicUrl(path) {
   const url = data && data.publicUrl
   if (!url || url.indexOf(PUBLIC_PREFIX) !== 0) return ''
   return url
-}
-
-function safeHttps(url) {
-  if (!url || typeof url !== 'string') return ''
-  try {
-    const parsed = new URL(url)
-    if (parsed.protocol !== 'https:') return ''
-    return parsed.href
-  } catch {
-    return ''
-  }
 }
 
 function ensureMember() {
@@ -1283,6 +1278,32 @@ async function checkCharacterField(form, opts) {
     }
   }
   return { ok: true, id: raw, card }
+}
+
+function bindAvatars(root) {
+  const scope = root || document
+  scope.querySelectorAll('[data-avatar]').forEach((wrap) => {
+    if (wrap.dataset.bound === '1') return
+    wrap.dataset.bound = '1'
+    const img = wrap.querySelector('[data-avatar-img]')
+    const letter = wrap.querySelector('.cb-avatar-letter')
+    if (!img || !letter) return
+    const showPhoto = () => {
+      img.hidden = false
+      letter.hidden = true
+    }
+    const showLetter = () => {
+      img.remove()
+      letter.hidden = false
+    }
+    img.draggable = false
+    img.addEventListener('load', showPhoto)
+    img.addEventListener('error', showLetter)
+    if (img.complete) {
+      if (img.naturalWidth > 0) showPhoto()
+      else showLetter()
+    }
+  })
 }
 
 function bindCardImages(root) {
