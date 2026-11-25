@@ -410,12 +410,17 @@ export function displayRegion(value) {
   return name
 }
 
-export function characterLabel(card) {
+export function storyTitle(card) {
   const grade = gradeInfo(card && card.grade)
   const name = String((card && card.name) || '').trim()
+  if (!name) return ''
+  return grade.code ? '[' + grade.code + '] ' + name : name
+}
+
+export function characterLabel(card) {
+  const head = storyTitle(card)
   const cls = classCode(card && card.class)
-  const head = grade.code ? '[' + grade.code + '] ' + name : name
-  return cls ? head + ' · ' + cls : head
+  return cls && head ? head + ' · ' + cls : head
 }
 
 const AVATAR_HOST_SUFFIXES = ['googleusercontent.com', 'kakaocdn.net']

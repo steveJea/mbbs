@@ -97,6 +97,7 @@ button.btn:disabled,.btn.is-off{opacity:.45;cursor:default;pointer-events:none}
 .cb-avatar[hidden],.cb-avatar-letter[hidden]{display:none !important}
 .cb-who{display:flex;gap:.45rem;align-items:center;font-weight:900}
 .cb-field{display:flex;flex-direction:column;gap:.35rem;font-weight:700;margin:.85rem 0}
+.cb-field input[readonly]{color:#ddd;background:#141416}
 .cb-field input,.cb-field textarea,.cb-report textarea{
   font:inherit;font-weight:400;color:var(--fg);background:#0c0c0e;border:1px solid var(--line);
   border-radius:12px;padding:.75rem .85rem;width:100%;

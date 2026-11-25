@@ -35,9 +35,10 @@ import {
   cardImageUrls,
   isCardImageSrc,
   storyCardHtml,
+  storyTitle,
   isAvatarUrl,
   avatarInitial,
-} from './community-core.js?v=cb20261125i'
+} from './community-core.js?v=cb20261125j'
 
 const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
@@ -193,6 +194,7 @@ async function viewHome() {
   }
   const blocks = await Promise.all(cat.games.map(async (game) => {
     const [boards, latest] = await Promise.all([boardsFor(game.id), fetchLatest(game.id)])
+    if (!latest.error) latest.rows = await withStoryTitles(latest.rows)
     return { game, boards, latest }
   }))
   mainEl.innerHTML = (cat.fallback ? fallbackNote() : '') + blocks.map(gameBlock).join('')
@@ -205,6 +207,7 @@ async function viewGame(gameId) {
   setHeading(game.name, game.name + ' 게시판')
   setCanonical(gamePath(game.id))
   const [boards, latest] = await Promise.all([boardsFor(game.id), fetchLatest(game.id)])
+  if (!latest.error) latest.rows = await withStoryTitles(latest.rows)
   mainEl.innerHTML = crumbs([{ href: '/community', label: '게시판' }, { label: game.name }])
     + (boards.fallback || cat.fallback ? fallbackNote() : '')
     + gameBlock({ game, boards, latest }, { hideTitle: true })
@@ -222,7 +225,7 @@ async function viewBoard(route) {
     mainEl.innerHTML = boardChrome(game, board, pack) + '<p class="cb-alert">' + esc(safeErrorMessage(list.error)) + '</p>'
     return
   }
-  const rows = list.rows
+  const rows = await withStoryTitles(list.rows)
   const hasNext = typeof list.count === 'number' ? page * PAGE_SIZE < list.count : rows.length === PAGE_SIZE
   mainEl.innerHTML = boardChrome(game, board, pack)
     + (rows.length ? '<div class="cb-list">' + rows.map((row) => rowHtml(row, { showBoard: false })).join('') + '</div>' : '<p class="cb-empty">아직 글이 없어요.</p>')
@@ -248,7 +251,6 @@ async function viewPost(route) {
   if (!post || String(post.game_id) !== String(game.id) || String(post.board_slug) !== String(board.slug)) {
     return viewMissing()
   }
-  setHeading(post.title, post.title)
   setCanonical(postPath(game.id, board.slug, post.id))
   const page = pageFromSearch(location.search, 'cpage')
   const characterId = isCharacterId(post.character_id) ? String(post.character_id).trim() : ''
@@ -258,6 +260,10 @@ async function viewPost(route) {
     fetchBoardPosts(game, board, 11),
     isStoryBoard(board) ? loadStoryCard(characterId) : Promise.resolve(null),
   ])
+  const generated = storyCard && storyCard.card ? storyTitle(storyCard.card) : ''
+  if (generated) post.title = generated
+  if (more && more.rows) more.rows = await withStoryTitles(more.rows)
+  setHeading(post.title, post.title)
   const commentRows = comments.rows || []
   const hasNext = typeof comments.count === 'number' ? page * PAGE_SIZE < comments.count : commentRows.length === PAGE_SIZE
   mainEl.innerHTML = '<div class="cb-read">'
@@ -479,6 +485,9 @@ function composerFormHtml(game, board, post) {
   const title = editing ? esc(post.title || '') : ''
   const body = editing ? esc(post.body || '') : ''
   const story = isStoryBoard(board)
+  const titleField = story
+    ? '<label class="cb-field">제목<input name="title" required maxlength="100" readonly value="' + title + '"><span class="cb-help">제목은 [등급] 이름으로 고정돼요.</span></label>'
+    : '<label class="cb-field">제목<input name="title" required maxlength="100" value="' + title + '"><span class="cb-count"><span data-count>0</span>/100</span></label>'
   const characterValue = editing && isCharacterId(post.character_id) ? esc(String(post.character_id).trim()) : ''
   const character = story
     ? '<label class="cb-field">캐릭터 ID<input name="character_id" inputmode="numeric" autocomplete="off" maxlength="5" required value="' + characterValue + '" placeholder="10117"><span class="cb-help">플레이어 카드 ID 5자리. 카드 목록에 있는 캐릭터만 등록할 수 있고, 한 캐릭터에 글은 하나예요.</span></label>'
@@ -487,7 +496,7 @@ function composerFormHtml(game, board, post) {
     : ''
   return '<form data-form="post" data-mode="' + (editing ? 'edit' : 'create') + '" data-board="' + esc(board.id) + '" data-post="' + (editing ? esc(post.id) : '') + '" data-game="' + esc(game.id) + '" data-slug="' + esc(board.slug) + '">'
     + character
-    + '<label class="cb-field">제목<input name="title" required maxlength="100" value="' + title + '"><span class="cb-count"><span data-count>0</span>/100</span></label>'
+    + titleField
     + '<label class="cb-field">내용<textarea name="body" required maxlength="10000">' + body + '</textarea><span class="cb-count"><span data-count>0</span>/10000</span></label>'
     + '<label class="cb-field">이미지<input id="cb-files" type="file" accept="image/webp,image/jpeg,image/png,image/gif" multiple><span class="cb-help">webp, jpeg, png, gif · 최대 4장 · 장당 5MB. 글은 10분에 5개까지 올릴 수 있어요.</span></label>'
     + '<div id="cb-previews" class="cb-previews"></div>'
@@ -829,6 +838,7 @@ async function submitPost(form) {
   if (!ensureMember()) return
   const story = form.dataset.slug === 'story'
   let characterId = ''
+  let storyCard = null
   if (story) {
     if (!admin) return showAlert('캐릭터 스토리는 운영자만 쓸 수 있어요.')
     const gate = await checkCharacterField(form, { commit: true })
@@ -837,9 +847,13 @@ async function submitPost(form) {
       return
     }
     characterId = gate.id
+    storyCard = gate.card
     if (form.elements.character_id) form.elements.character_id.value = gate.id
   }
-  const title = validateText(form.elements.title.value, { min: 1, max: 100, empty: '제목을 입력해 주세요.' })
+  const titleSource = story ? storyTitle(storyCard) : form.elements.title.value
+  if (story && !titleSource) return showAlert('캐릭터 이름을 확인하지 못해서 제목을 만들 수 없어요.')
+  if (story && form.elements.title) form.elements.title.value = titleSource
+  const title = validateText(titleSource, { min: 1, max: 100, empty: '제목을 입력해 주세요.' })
   if (!title.ok) return showAlert(title.error)
   const body = validateText(form.elements.body.value, { min: 1, max: 10000, empty: '내용을 입력해 주세요.' })
   if (!body.ok) return showAlert(body.error)
@@ -1172,7 +1186,24 @@ async function loadStoryCard(characterId) {
   } catch {
     failed = true
   }
-  return { html: storyCardHtml(card, id, failed) }
+  return { html: storyCardHtml(card, id, failed), card }
+}
+
+async function withStoryTitles(rows) {
+  const list = Array.isArray(rows) ? rows : []
+  if (!list.some((row) => isCharacterId(row && row.character_id))) return list
+  let pool
+  try {
+    pool = await loadCardPool()
+  } catch {
+    return list
+  }
+  return list.map((row) => {
+    const id = isCharacterId(row.character_id) ? String(row.character_id).trim() : ''
+    const card = id ? pool.get(id) : null
+    const generated = card ? storyTitle(card) : ''
+    return generated ? Object.assign({}, row, { title: generated }) : row
+  })
 }
 
 function storySaveError(error) {
@@ -1259,7 +1290,7 @@ async function checkCharacterField(form, opts) {
       status.append(document.createTextNode(' '))
       const link = document.createElement('a')
       link.href = postPath(form.dataset.game, 'story', taken.id)
-      link.textContent = taken.title ? String(taken.title) : '이 글 보기'
+      link.textContent = storyTitle(card) || (taken.title ? String(taken.title) : '이 글 보기')
       status.append(link)
       paintPreview(card)
     }
@@ -1268,14 +1299,10 @@ async function checkCharacterField(form, opts) {
   paintText('')
   paintPreview(card)
   const title = form.elements.title
-  if (title && card.name && !stale()) {
-    const prev = title.dataset.auto || ''
-    if (!String(title.value || '').trim() || title.value === prev) {
-      title.value = card.name
-      title.dataset.auto = card.name
-      const box = title.parentElement && title.parentElement.querySelector('[data-count]')
-      if (box) box.textContent = String(title.value.length)
-    }
+  const generated = storyTitle(card)
+  if (title && generated && !stale()) {
+    title.value = generated
+    title.readOnly = true
   }
   return { ok: true, id: raw, card }
 }
