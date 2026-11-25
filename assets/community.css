@@ -53,6 +53,30 @@
 .cb-toolbar{display:flex;justify-content:space-between;gap:.8rem;align-items:center;flex-wrap:wrap;margin:0 0 .9rem}
 .cb-post{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1rem}
 .cb-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;color:#e8e8e8;margin:.4rem 0 1rem}
+.cb-story{
+  display:grid;grid-template-columns:minmax(132px,210px) minmax(0,1fr);gap:.9rem 1rem;align-items:center;
+  margin:0 0 1rem;padding:.85rem;border:1px solid var(--line);border-radius:16px;
+  background:radial-gradient(120% 90% at 0% 0%,#e0102a24,transparent 58%),#0c0c0e;
+}
+.cb-story-portrait{display:block;padding:0;border:0;background:transparent;cursor:zoom-in;border-radius:12px}
+.cb-story-portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:12px;background:#111}
+.cb-story-label{
+  font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(1.35rem,3vw,1.85rem);
+  line-height:1.25;overflow-wrap:anywhere;
+}
+.cb-story-label em{font-style:normal;color:var(--gc,#fff)}
+.cb-story-label .el{border:0;padding:0;font:inherit;font-weight:400;color:var(--ec,#fff)}
+.cb-story-sub{color:#c8c8c8;margin-top:.35rem;line-height:1.5}
+.cb-stats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.85rem 0 0}
+.cb-stats div{
+  flex:1 1 4.4rem;min-width:4.2rem;border:1px solid var(--line);border-radius:10px;
+  background:#0008;padding:.4rem .35rem;text-align:center;
+}
+.cb-stats dt{color:var(--mut);font-size:.68rem;font-weight:900;letter-spacing:.04em}
+.cb-stats dd{margin:0;font-variant-numeric:tabular-nums;font-weight:900;font-size:1rem}
+.cb-character-status{margin:.2rem 0 .8rem;line-height:1.55}
+.cb-character-status[hidden]{display:none}
+.cb-character-status a{color:var(--red2);text-decoration:underline;text-underline-offset:3px}
 .cb-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem;margin:0 0 1rem}
 .cb-imgs button{display:block;padding:0;border:0;background:transparent;border-radius:12px;cursor:zoom-in}
 .cb-imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#0c0c0e}
@@ -143,6 +167,8 @@ dialog::backdrop{background:#000c}
   .cb-row{grid-template-columns:56px minmax(0,1fr)}
   .cb-thumb{width:56px;height:56px}
   .cb-post{padding:1rem .9rem}
+  .cb-story{grid-template-columns:112px minmax(0,1fr);gap:.7rem;padding:.7rem}
+  .cb-story-label{font-size:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){
   .cb-board{transition:none}
