@@ -1,2 +1,6 @@
-# Deep community links stay on the board shell. Assets live outside /community.
-/community/* /community/index.html 200
+# Pretty paths land on the query router. The shell itself is /community.
+/community/:game/:board/write /community?game=:game&board=:board&write=1 302
+/community/:game/:board/:post/edit /community?game=:game&board=:board&post=:post&edit=1 302
+/community/:game/:board/:post /community?game=:game&board=:board&post=:post 302
+/community/:game/:board /community?game=:game&board=:board 302
+/community/:game /community?game=:game 302

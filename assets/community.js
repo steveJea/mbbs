@@ -7,7 +7,9 @@ import {
   FALLBACK_BOARDS,
   IMAGE_TYPES,
   MAX_IMAGES,
-  parseCommunityPath,
+  parseCommunityRoute,
+  writePath,
+  editPath,
   pageFromSearch,
   returnUrl,
   withPage,
@@ -25,7 +27,7 @@ import {
   formatKst,
   wasEdited,
   esc,
-} from './community-core.js?v=cb20261125a'
+} from './community-core.js?v=cb20261125d'
 
 const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
@@ -138,7 +140,7 @@ function renderGate() {
 }
 
 async function render() {
-  const route = parseCommunityPath(location.pathname)
+  const route = parseCommunityRoute(location.pathname, location.search)
   const lead = document.querySelector('.cb-lead')
   if (lead) lead.hidden = route.name !== 'home'
   showAlert('')
@@ -255,7 +257,7 @@ async function viewComposer(route, postId) {
   const { game, board, pack } = found
   const editing = postId != null
   setHeading(editing ? '글 수정' : '글쓰기', editing ? '글 수정' : board.name_ko + ' 글쓰기')
-  setCanonical(editing ? postPath(game.id, board.slug, postId) + '/edit' : boardPath(game.id, board.slug) + '/write')
+  setCanonical(editing ? editPath(game.id, board.slug, postId) : writePath(game.id, board.slug))
   let post = null
   if (editing) {
     const detail = await fetchPost(postId)
@@ -315,7 +317,7 @@ function boardChrome(game, board, pack) {
   return crumbs(boardCrumbs(game, board))
     + (pack.fallback ? fallbackNote() : '')
     + (board.is_private ? privateNote() : '')
-    + '<div class="cb-toolbar"><h2>' + esc(board.name_ko) + '</h2><a class="btn red" href="' + esc(boardPath(game.id, board.slug) + '/write') + '">글쓰기</a></div>'
+    + '<div class="cb-toolbar"><h2>' + esc(board.name_ko) + '</h2><a class="btn red" href="' + esc(writePath(game.id, board.slug)) + '">글쓰기</a></div>'
     + writeHint()
 }
 
@@ -344,7 +346,7 @@ function postHtml(post, game, board, liked) {
   const actions = ['<button type="button" class="btn ' + (liked ? 'on' : 'ghost') + '" data-act="like" data-id="' + esc(post.id) + '" data-liked="' + (liked ? '1' : '0') + '" data-count="' + Number(post.like_count || 0) + '">좋아요 ' + Number(post.like_count || 0) + '</button>']
   actions.push('<button type="button" class="btn ghost" data-act="share" data-title="' + esc(post.title) + '" data-url="' + esc(location.origin + postPath(game.id, board.slug, post.id)) + '">공유</button>')
   if (member) actions.push('<button type="button" class="btn ghost" data-act="report" data-type="post" data-id="' + esc(post.id) + '">신고</button>')
-  if (member && mine) actions.push('<a class="btn ghost" href="' + esc(postPath(game.id, board.slug, post.id) + '/edit') + '">수정</a>')
+  if (member && mine) actions.push('<a class="btn ghost" href="' + esc(editPath(game.id, board.slug, post.id)) + '">수정</a>')
   if (admin) {
     actions.push('<button type="button" class="btn ghost" data-act="' + (post.is_hidden ? 'unhide' : 'hide') + '" data-kind="post" data-id="' + esc(post.id) + '">' + (post.is_hidden ? '숨김 해제' : '숨기기') + '</button>')
   }
@@ -738,7 +740,7 @@ async function submitComment(form) {
   const { count } = await sb.from('comment_list').select('id', { count: 'exact' }).eq('post_id', postId).limit(1)
   const total = typeof count === 'number' ? count : 1
   const last = Math.max(1, Math.ceil(total / PAGE_SIZE))
-  const route = parseCommunityPath(location.pathname)
+  const route = parseCommunityRoute(location.pathname, location.search)
   location.assign(withPage(postPath(route.gameId, route.boardSlug, postId), last, 'cpage'))
 }
 

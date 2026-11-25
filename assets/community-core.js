@@ -90,21 +90,60 @@ export function returnUrl(href) {
 }
 
 export function withPage(path, page, key = 'page') {
-  if (!page || page <= 1) return path
-  const join = path.includes('?') ? '&' : '?'
-  return path + join + encodeURIComponent(key) + '=' + page
+  const url = new URL(path, 'https://mbbs.kr')
+  if (!page || page <= 1) url.searchParams.delete(key)
+  else url.searchParams.set(key, String(page))
+  return url.pathname + url.search
 }
 
 export function gamePath(gameId) {
-  return '/community/' + encodeURIComponent(gameId)
+  return '/community?game=' + encodeURIComponent(gameId)
 }
 
 export function boardPath(gameId, boardSlug) {
-  return gamePath(gameId) + '/' + encodeURIComponent(boardSlug)
+  return gamePath(gameId) + '&board=' + encodeURIComponent(boardSlug)
 }
 
 export function postPath(gameId, boardSlug, postId) {
-  return boardPath(gameId, boardSlug) + '/' + encodeURIComponent(String(postId))
+  return boardPath(gameId, boardSlug) + '&post=' + encodeURIComponent(String(postId))
+}
+
+export function writePath(gameId, boardSlug) {
+  return boardPath(gameId, boardSlug) + '&write=1'
+}
+
+export function editPath(gameId, boardSlug, postId) {
+  return postPath(gameId, boardSlug, postId) + '&edit=1'
+}
+
+export function parseCommunityRoute(pathname, search) {
+  let path = String(pathname || '/')
+  try {
+    path = decodeURIComponent(path)
+  } catch {
+    return { name: 'missing' }
+  }
+  path = path.split('?')[0].split('#')[0]
+  if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1)
+  if (path.startsWith('/community/') && path !== '/community/index.html') return parseCommunityPath(path)
+  if (path !== '/community' && path !== '/community.html' && path !== '/community/index.html') {
+    return { name: 'missing' }
+  }
+  const params = new URLSearchParams(typeof search === 'string' ? search : '')
+  const gameId = params.get('game') || ''
+  const boardSlug = params.get('board') || ''
+  const postRaw = params.get('post') || ''
+  if (!gameId) return { name: 'home' }
+  if (!SLUG.test(gameId)) return { name: 'missing' }
+  if (!boardSlug) return { name: 'game', gameId }
+  if (!SLUG.test(boardSlug)) return { name: 'missing' }
+  if (params.get('write') === '1') return { name: 'write', gameId, boardSlug }
+  if (!postRaw) return { name: 'board', gameId, boardSlug }
+  if (!/^[1-9]\d*$/.test(postRaw)) return { name: 'missing' }
+  const postId = Number(postRaw)
+  if (!Number.isSafeInteger(postId)) return { name: 'missing' }
+  if (params.get('edit') === '1') return { name: 'edit', gameId, boardSlug, postId }
+  return { name: 'post', gameId, boardSlug, postId }
 }
 
 export function validateText(value, { min = 1, max, empty }) {
