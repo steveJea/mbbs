@@ -1,0 +1,1080 @@
+/* Staging community board. Publishable key only. PKCE is set because this supabase-js build defaults to implicit. */
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm'
+import {
+  PAGE_SIZE,
+  STAGING_GAME_URL,
+  FALLBACK_GAME,
+  FALLBACK_BOARDS,
+  IMAGE_TYPES,
+  MAX_IMAGES,
+  parseCommunityRoute,
+  writePath,
+  editPath,
+  pageFromSearch,
+  returnUrl,
+  withPage,
+  gamePath,
+  boardPath,
+  postPath,
+  validateText,
+  normalizeImageType,
+  imageFileError,
+  pathOwnedBy,
+  isDisplayPath,
+  safeErrorMessage,
+  authorName,
+  sameId,
+  formatKst,
+  wasEdited,
+  esc,
+} from './community-core.js?v=cb20261125e'
+
+const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
+const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
+const BUCKET = 'community-images'
+const PUBLIC_PREFIX = SUPABASE_URL + '/storage/v1/object/public/' + BUCKET + '/'
+const LIST_COLS = 'id,board_id,game_id,board_slug,board_name,title,excerpt,thumb_path,image_count,like_count,comment_count,is_hidden,created_at,updated_at,author_id,author_nickname'
+const DETAIL_COLS = 'id,board_id,game_id,board_slug,board_name,title,like_count,comment_count,is_hidden,created_at,updated_at,author_id,author_nickname,is_private,body,image_paths,author_avatar_url'
+const COMMENT_COLS = 'id,post_id,body,is_hidden,created_at,updated_at,author_id,author_nickname,author_avatar_url'
+const PROVIDERS = [
+  { id: 'google', label: 'Google로 로그인' },
+  { id: 'kakao', label: '카카오로 로그인' },
+]
+
+const mainEl = document.getElementById('cb-main')
+mainEl.dataset.ready = '1'
+
+if (!SUPABASE_URL.includes('cuyqchmdcnsgzkwyclji') || !SUPABASE_KEY.startsWith('sb_publishable_')) {
+  showAlert('게시판 설정을 확인해 주세요.')
+  throw new Error('community config')
+}
+
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    flowType: 'pkce',
+    persistSession: true,
+    detectSessionInUrl: true,
+    autoRefreshToken: true,
+    debug: false,
+  },
+  db: { schema: 'community' },
+})
+
+let session = null
+let member = false
+let admin = false
+let nickname = ''
+let busy = false
+let catalogCache = null
+const boardsCache = new Map()
+const composer = { existing: [], files: [], original: [] }
+
+document.addEventListener('contextmenu', (event) => {
+  const target = event.target
+  if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return
+  event.preventDefault()
+})
+document.addEventListener('dragstart', (event) => {
+  if (event.target && event.target.tagName === 'IMG') event.preventDefault()
+})
+const zoomDialog = document.getElementById('cb-zoom')
+if (zoomDialog) {
+  zoomDialog.addEventListener('click', (event) => {
+    if (event.target === zoomDialog) zoomDialog.close()
+  })
+}
+
+document.body.addEventListener('click', onClick)
+document.body.addEventListener('submit', onSubmit)
+document.body.addEventListener('change', onChange)
+document.body.addEventListener('input', onInput)
+
+boot().catch(() => {
+  showAlert('게시판을 열지 못했어요. 새로고침해 주세요.')
+  const loading = mainEl && mainEl.querySelector('.cb-loading')
+  if (loading) loading.textContent = '게시판을 열지 못했어요. 새로고침해 주세요.'
+})
+
+async function boot() {
+  const oauthError = oauthErrorFromLocation()
+  const { data, error } = await sb.auth.getSession()
+  session = !error && data ? data.session : null
+  cleanOauthParams()
+  if (session) await loadAccess()
+  renderAuth()
+  renderGate()
+  if (oauthError) showAlert(safeErrorMessage({ message: oauthError }))
+  await render()
+}
+
+function oauthErrorFromLocation() {
+  const params = new URLSearchParams(location.search)
+  return params.get('error_description') || params.get('error') || ''
+}
+
+function cleanOauthParams() {
+  const current = location.origin + location.pathname + location.search
+  const cleaned = returnUrl(location.href)
+  if (cleaned !== current) history.replaceState(null, '', cleaned)
+}
+
+async function loadAccess() {
+  const [memberRes, adminRes] = await Promise.all([
+    sb.rpc('is_member'),
+    sb.rpc('is_admin'),
+  ])
+  member = !memberRes.error && memberRes.data === true
+  admin = !adminRes.error && adminRes.data === true
+  nickname = ''
+  if (!session.user) return
+  const { data, error } = await sb.schema('public').from('profiles').select('nickname').eq('id', session.user.id).limit(1)
+  if (!error && data && data[0] && typeof data[0].nickname === 'string') nickname = data[0].nickname.trim().slice(0, 40)
+}
+
+function renderAuth() {
+  const el = document.getElementById('cb-auth')
+  if (!session) {
+    el.innerHTML = PROVIDERS.map((provider) => {
+      const klass = provider.id === 'google' ? 'btn red' : 'btn ghost'
+      return '<button type="button" class="' + klass + '" data-act="login" data-provider="' + provider.id + '">' + esc(provider.label) + '</button>'
+    }).join('')
+    return
+  }
+  const who = nickname ? esc(nickname) : '로그인됨'
+  const badge = admin ? '<span class="cb-pill">운영</span>' : ''
+  el.innerHTML = '<span class="cb-user">' + who + '</span>' + badge + '<button type="button" class="btn ghost" data-act="logout">로그아웃</button>'
+}
+
+function renderGate() {
+  const el = document.getElementById('cb-gate')
+  if (session && !member) {
+    el.innerHTML = '<p class="cb-warn">로그인은 되어 있는데, 아직 게임 닉네임이 없어요. 글, 댓글, 좋아요, 신고는 게임에서 닉네임을 정한 뒤에 할 수 있어요. <a href="' + esc(STAGING_GAME_URL) + '" target="_blank" rel="noopener">게임에서 닉네임 정하기</a></p>'
+    return
+  }
+  el.innerHTML = ''
+}
+
+async function render() {
+  const route = parseCommunityRoute(location.pathname, location.search)
+  const lead = document.querySelector('.cb-lead')
+  if (lead) lead.hidden = route.name !== 'home'
+  showAlert('')
+  if (route.name === 'home') await viewHome()
+  else if (route.name === 'game') await viewGame(route.gameId)
+  else if (route.name === 'board') await viewBoard(route)
+  else if (route.name === 'post') await viewPost(route)
+  else if (route.name === 'write') await viewComposer(route, null)
+  else if (route.name === 'edit') await viewComposer(route, route.postId)
+  else viewMissing()
+  lockImages(document)
+}
+
+async function viewHome() {
+  setHeading('게시판', 'MBBS 게시판입니다. 어비스게이트를 비롯한 게임 게시판에서 소식을 나누세요.')
+  setCanonical('/community')
+  const cat = await loadCatalog()
+  if (!cat.games.length) {
+    mainEl.innerHTML = '<p class="cb-empty">아직 열린 게시판이 없어요.</p>'
+    return
+  }
+  const blocks = await Promise.all(cat.games.map(async (game) => {
+    const [boards, latest] = await Promise.all([boardsFor(game.id), fetchLatest(game.id)])
+    return { game, boards, latest }
+  }))
+  mainEl.innerHTML = (cat.fallback ? fallbackNote() : '') + blocks.map(gameBlock).join('')
+}
+
+async function viewGame(gameId) {
+  const cat = await loadCatalog()
+  const game = findGame(cat, gameId)
+  if (!game) return viewMissing()
+  setHeading(game.name, game.name + ' 게시판')
+  setCanonical(gamePath(game.id))
+  const [boards, latest] = await Promise.all([boardsFor(game.id), fetchLatest(game.id)])
+  mainEl.innerHTML = crumbs([{ href: '/community', label: '게시판' }, { label: game.name }])
+    + (boards.fallback || cat.fallback ? fallbackNote() : '')
+    + gameBlock({ game, boards, latest }, { hideTitle: true })
+}
+
+async function viewBoard(route) {
+  const found = await resolveBoard(route.gameId, route.boardSlug)
+  if (!found) return viewMissing()
+  const { game, board, pack } = found
+  const page = pageFromSearch(location.search, 'page')
+  setHeading(board.name_ko, game.name + ' ' + board.name_ko)
+  setCanonical(boardPath(game.id, board.slug))
+  const list = await fetchBoard(game, board, page)
+  if (list.error) {
+    mainEl.innerHTML = boardChrome(game, board, pack) + '<p class="cb-alert">' + esc(safeErrorMessage(list.error)) + '</p>'
+    return
+  }
+  const rows = list.rows
+  const hasNext = typeof list.count === 'number' ? page * PAGE_SIZE < list.count : rows.length === PAGE_SIZE
+  mainEl.innerHTML = boardChrome(game, board, pack)
+    + (rows.length ? '<div class="cb-list">' + rows.map((row) => rowHtml(row, { showBoard: false })).join('') + '</div>' : '<p class="cb-empty">아직 글이 없어요.</p>')
+    + pagerHtml({
+      page,
+      count: list.count,
+      hasNext,
+      hrefFor: (n) => withPage(boardPath(game.id, board.slug), n, 'page'),
+    })
+}
+
+async function viewPost(route) {
+  const found = await resolveBoard(route.gameId, route.boardSlug)
+  if (!found) return viewMissing()
+  const { game, board, pack } = found
+  const detail = await fetchPost(route.postId)
+  if (detail.error) {
+    setHeading('게시판')
+    mainEl.innerHTML = '<p class="cb-alert">' + esc(safeErrorMessage(detail.error)) + '</p>'
+    return
+  }
+  const post = detail.post
+  if (!post || String(post.game_id) !== String(game.id) || String(post.board_slug) !== String(board.slug)) {
+    return viewMissing()
+  }
+  setHeading(post.title, post.title)
+  setCanonical(postPath(game.id, board.slug, post.id))
+  const page = pageFromSearch(location.search, 'cpage')
+  const [comments, liked, more] = await Promise.all([
+    fetchComments(post.id, page),
+    member ? fetchLiked(post.id) : Promise.resolve(false),
+    fetchBoardPosts(game, board, 11),
+  ])
+  const commentRows = comments.rows || []
+  const hasNext = typeof comments.count === 'number' ? page * PAGE_SIZE < comments.count : commentRows.length === PAGE_SIZE
+  mainEl.innerHTML = '<div class="cb-read">'
+    + sideNav(game, board, pack.boards)
+    + '<div class="cb-read-main">'
+    + crumbs([
+      { href: '/community', label: '게시판' },
+      { href: gamePath(game.id), label: game.name },
+      { href: boardPath(game.id, board.slug), label: board.name_ko },
+      { label: post.title },
+    ])
+    + (board.is_private ? privateNote() : '')
+    + postHtml(post, game, board, liked)
+    + '<section><h2>댓글</h2>'
+    + (comments.error ? '<p class="cb-alert">' + esc(safeErrorMessage(comments.error)) + '</p>' : '')
+    + (commentRows.length ? '<ul class="cb-comments">' + commentRows.map((row) => commentHtml(row)).join('') + '</ul>' : '<p class="cb-empty">아직 댓글이 없어요.</p>')
+    + pagerHtml({
+      page,
+      count: comments.count,
+      hasNext,
+      hrefFor: (n) => withPage(postPath(game.id, board.slug, post.id), n, 'cpage'),
+    })
+    + writeHint()
+    + (member ? commentFormHtml(post.id) : '')
+    + '</section>'
+    + relatedHtml(game, board, more, post.id)
+    + '</div></div>'
+  refreshCounts()
+}
+
+async function viewComposer(route, postId) {
+  resetComposer()
+  const found = await resolveBoard(route.gameId, route.boardSlug)
+  if (!found) return viewMissing()
+  const { game, board, pack } = found
+  const editing = postId != null
+  setHeading(editing ? '글 수정' : '글쓰기', editing ? '글 수정' : board.name_ko + ' 글쓰기')
+  setCanonical(editing ? editPath(game.id, board.slug, postId) : writePath(game.id, board.slug))
+  let post = null
+  if (editing) {
+    const detail = await fetchPost(postId)
+    post = detail.post
+    if (detail.error || !post || String(post.game_id) !== String(game.id) || String(post.board_slug) !== String(board.slug)) {
+      return viewMissing()
+    }
+    if (!session || !sameId(post.author_id, session.user && session.user.id)) {
+      mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">이 글은 작성자만 수정할 수 있어요.</p>'
+      return
+    }
+    composer.existing = Array.isArray(post.image_paths) ? post.image_paths.filter(isDisplayPath) : []
+    composer.original = composer.existing.slice()
+  }
+  if (!session) {
+    mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">글을 쓰려면 위의 Google 또는 카카오 버튼으로 로그인해 주세요.</p>'
+    return
+  }
+  if (!member) {
+    mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">닉네임을 정하기 전에는 글을 쓸 수 없어요. 위의 안내를 따라 게임에서 닉네임을 정해 주세요.</p>'
+    return
+  }
+  if (pack.fallback || board.id == null) {
+    mainEl.innerHTML = crumbs(boardCrumbs(game, board)) + '<p class="cb-note">게시판 번호를 불러오지 못해서 지금은 글을 저장할 수 없어요.</p>'
+    return
+  }
+  mainEl.innerHTML = crumbs(boardCrumbs(game, board).concat([{ label: editing ? '수정' : '글쓰기' }]))
+    + (board.is_private ? privateNote() : '')
+    + composerFormHtml(game, board, post)
+  renderPreviews()
+  refreshCounts()
+}
+
+function viewMissing() {
+  setHeading('게시판', '페이지를 찾을 수 없습니다.')
+  setCanonical('/community')
+  mainEl.innerHTML = '<p class="cb-note">페이지를 찾을 수 없어요.</p><p><a class="btn red" href="/community">게시판으로</a></p>'
+}
+
+function gameBlock({ game, boards, latest }, opts) {
+  const cards = (boards.boards || []).map((board) => {
+    const href = boardPath(game.id, board.slug)
+    const flag = board.is_private ? '<span class="cb-pill">비공개</span>' : ''
+    return '<a class="cb-board" href="' + esc(href) + '"><b>' + esc(board.name_ko) + '</b>' + flag + '</a>'
+  }).join('')
+  let latestHtml = ''
+  if (latest.error) latestHtml = '<p class="cb-alert">' + esc(safeErrorMessage(latest.error)) + '</p>'
+  else if (!latest.rows.length) latestHtml = '<p class="cb-empty">아직 글이 없어요.</p>'
+  else latestHtml = '<div class="cb-list">' + latest.rows.map((row) => rowHtml(row, { showBoard: true })).join('') + '</div>'
+  const head = opts && opts.hideTitle
+    ? ''
+    : '<div class="cb-game-head"><h2>' + esc(game.name) + '</h2><a class="btn ghost" href="' + esc(gamePath(game.id)) + '">이 게임 게시판</a></div>'
+  return '<section class="cb-game">' + head + '<div class="cb-boards">' + cards + '</div><h2>최신글</h2>' + latestHtml + '</section>'
+}
+
+function boardChrome(game, board, pack) {
+  return crumbs(boardCrumbs(game, board))
+    + (pack.fallback ? fallbackNote() : '')
+    + (board.is_private ? privateNote() : '')
+    + '<div class="cb-toolbar"><h2>' + esc(board.name_ko) + '</h2><a class="btn red" href="' + esc(writePath(game.id, board.slug)) + '">글쓰기</a></div>'
+    + writeHint()
+}
+
+function sideNav(game, board, boards) {
+  const boardLinks = (boards || []).map((item) => {
+    const current = String(item.slug) === String(board.slug)
+    return '<a href="' + esc(boardPath(game.id, item.slug)) + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(item.name_ko) + '</a>'
+  }).join('')
+  return '<nav class="cb-side" aria-label="게시판 이동">'
+    + '<p class="cb-side-label">게시판</p>'
+    + '<a href="/community">게시판 홈</a>'
+    + boardLinks
+    + '<p class="cb-side-label">사이트</p>'
+    + '<a href="/#games">게임</a>'
+    + '<a href="/#news">소식</a>'
+    + '<a href="/#dex">도감</a>'
+    + '<a href="/">허브</a>'
+    + '</nav>'
+}
+
+function relatedHtml(game, board, more, postId) {
+  const moreLink = '<p class="cb-more-link"><a class="btn ghost" href="' + esc(boardPath(game.id, board.slug)) + '">이 게시판 더 보기</a></p>'
+  if (more.error) {
+    return '<section class="cb-more"><h2>' + esc(board.name_ko) + ' 최신글</h2><p class="cb-alert">' + esc(safeErrorMessage(more.error)) + '</p>' + moreLink + '</section>'
+  }
+  const rows = (more.rows || []).filter((row) => String(row.id) !== String(postId)).slice(0, 10)
+  const list = rows.length
+    ? '<div class="cb-list">' + rows.map((row) => rowHtml(row, { showBoard: false })).join('') + '</div>'
+    : '<p class="cb-empty">이 게시판의 다른 글이 없어요.</p>'
+  return '<section class="cb-more"><h2>' + esc(board.name_ko) + ' 최신글</h2>' + list + moreLink + '</section>'
+}
+
+function boardCrumbs(game, board) {
+  return [
+    { href: '/community', label: '게시판' },
+    { href: gamePath(game.id), label: game.name },
+    { href: boardPath(game.id, board.slug), label: board.name_ko },
+  ]
+}
+
+function rowHtml(row, opts) {
+  const href = postPath(row.game_id, row.board_slug, row.id)
+  const thumb = publicUrl(row.thumb_path)
+  const excerpt = row.excerpt && row.excerpt !== row.title ? '<p class="cb-excerpt">' + esc(row.excerpt) + '</p>' : ''
+  return '<article class="cb-row' + (thumb ? '' : ' no-thumb') + (row.is_hidden ? ' is-hidden' : '') + '">'
+    + (thumb ? '<a href="' + esc(href) + '"><img class="cb-thumb" src="' + esc(thumb) + '" alt="" loading="lazy" draggable="false"></a>' : '')
+    + '<div><a class="cb-title" href="' + esc(href) + '">' + esc(row.title) + '</a>' + excerpt
+    + '<p class="cb-meta">' + metaBits(row, opts.showBoard) + '</p></div></article>'
+}
+
+function postHtml(post, game, board, liked) {
+  const uid = session && session.user && session.user.id
+  const mine = sameId(post.author_id, uid)
+  const images = (Array.isArray(post.image_paths) ? post.image_paths : []).map(publicUrl).filter(Boolean)
+  const actions = ['<button type="button" class="btn ' + (liked ? 'on' : 'ghost') + '" data-act="like" data-id="' + esc(post.id) + '" data-liked="' + (liked ? '1' : '0') + '" data-count="' + Number(post.like_count || 0) + '">좋아요 ' + Number(post.like_count || 0) + '</button>']
+  actions.push('<button type="button" class="btn ghost" data-act="share" data-title="' + esc(post.title) + '" data-url="' + esc(location.origin + postPath(game.id, board.slug, post.id)) + '">공유</button>')
+  if (member) actions.push('<button type="button" class="btn ghost" data-act="report" data-type="post" data-id="' + esc(post.id) + '">신고</button>')
+  if (member && mine) actions.push('<a class="btn ghost" href="' + esc(editPath(game.id, board.slug, post.id)) + '">수정</a>')
+  if (admin) {
+    actions.push('<button type="button" class="btn ghost" data-act="' + (post.is_hidden ? 'unhide' : 'hide') + '" data-kind="post" data-id="' + esc(post.id) + '">' + (post.is_hidden ? '숨김 해제' : '숨기기') + '</button>')
+  }
+  if ((member && mine) || admin) actions.push('<button type="button" class="btn danger" data-act="del-post" data-id="' + esc(post.id) + '" data-next="' + esc(boardPath(game.id, board.slug)) + '">삭제</button>')
+  return '<article class="cb-post' + (post.is_hidden ? ' is-hidden' : '') + '">'
+    + '<div class="cb-who">' + avatarHtml(post.author_avatar_url) + '<span>' + esc(authorName(post)) + '</span></div>'
+    + '<p class="cb-meta">' + metaBits(post, false) + '</p>'
+    + (post.is_hidden ? '<p class="cb-note">숨겨진 글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
+    + '<div class="cb-body">' + esc(post.body || '') + '</div>'
+    + (images.length ? '<div class="cb-imgs">' + images.map((src) => '<button type="button" data-act="zoom" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="첨부 이미지" loading="lazy" draggable="false"></button>').join('') + '</div>' : '')
+    + '<div class="cb-actions">' + actions.join('') + '</div></article>'
+}
+
+function commentHtml(row) {
+  const uid = session && session.user && session.user.id
+  const mine = sameId(row.author_id, uid)
+  const actions = []
+  if (member) actions.push('<button type="button" class="btn ghost" data-act="report" data-type="comment" data-id="' + esc(row.id) + '">신고</button>')
+  if (member && mine) actions.push('<button type="button" class="btn ghost" data-act="edit-comment" data-id="' + esc(row.id) + '">수정</button>')
+  if (admin) actions.push('<button type="button" class="btn ghost" data-act="' + (row.is_hidden ? 'unhide' : 'hide') + '" data-kind="comment" data-id="' + esc(row.id) + '">' + (row.is_hidden ? '숨김 해제' : '숨기기') + '</button>')
+  if ((member && mine) || admin) actions.push('<button type="button" class="btn danger" data-act="del-comment" data-id="' + esc(row.id) + '">삭제</button>')
+  return '<li class="cb-comment' + (row.is_hidden ? ' is-hidden' : '') + '" data-comment="' + esc(row.id) + '">'
+    + '<div class="cb-who">' + avatarHtml(row.author_avatar_url) + '<span>' + esc(authorName(row)) + '</span></div>'
+    + '<p class="cb-meta">' + esc(formatKst(row.created_at)) + (wasEdited(row.created_at, row.updated_at) ? '<span class="cb-pill">수정됨</span>' : '') + (row.is_hidden ? '<span class="cb-pill">숨김</span>' : '') + '</p>'
+    + (row.is_hidden ? '<p class="cb-help">숨겨진 댓글이에요.</p>' : '')
+    + '<p class="cb-cbody">' + esc(row.body || '') + '</p>'
+    + (actions.length ? '<div class="cb-actions">' + actions.join('') + '</div>' : '')
+    + '</li>'
+}
+
+function commentFormHtml(postId) {
+  return '<form data-form="comment" data-post="' + esc(postId) + '"><label class="cb-field">댓글<textarea name="body" required maxlength="2000" rows="4"></textarea><span class="cb-count"><span data-count>0</span>/2000</span></label><p class="cb-help">댓글은 10분에 20개까지 올릴 수 있어요.</p><button class="btn red" type="submit">댓글 등록</button></form>'
+}
+
+function composerFormHtml(game, board, post) {
+  const editing = !!post
+  const title = editing ? esc(post.title || '') : ''
+  const body = editing ? esc(post.body || '') : ''
+  return '<form data-form="post" data-mode="' + (editing ? 'edit' : 'create') + '" data-board="' + esc(board.id) + '" data-post="' + (editing ? esc(post.id) : '') + '" data-game="' + esc(game.id) + '" data-slug="' + esc(board.slug) + '">'
+    + '<label class="cb-field">제목<input name="title" required maxlength="100" value="' + title + '"><span class="cb-count"><span data-count>0</span>/100</span></label>'
+    + '<label class="cb-field">내용<textarea name="body" required maxlength="10000">' + body + '</textarea><span class="cb-count"><span data-count>0</span>/10000</span></label>'
+    + '<label class="cb-field">이미지<input id="cb-files" type="file" accept="image/webp,image/jpeg,image/png,image/gif" multiple><span class="cb-help">webp, jpeg, png, gif · 최대 4장 · 장당 5MB. 글은 10분에 5개까지 올릴 수 있어요.</span></label>'
+    + '<div id="cb-previews" class="cb-previews"></div>'
+    + '<div class="cb-actions"><button class="btn red" type="submit">' + (editing ? '저장' : '등록') + '</button><a class="btn ghost" href="' + esc(editing ? postPath(game.id, board.slug, post.id) : boardPath(game.id, board.slug)) + '">취소</a></div>'
+    + '</form>'
+}
+
+function metaBits(row, showBoard) {
+  const bits = []
+  if (showBoard && row.board_name) bits.push(esc(row.board_name))
+  bits.push(esc(authorName(row)))
+  bits.push('좋아요 ' + Number(row.like_count || 0))
+  bits.push('댓글 ' + Number(row.comment_count || 0))
+  const when = formatKst(row.created_at)
+  if (when) bits.push(esc(when))
+  if (wasEdited(row.created_at, row.updated_at)) bits.push('<span class="cb-pill">수정됨</span>')
+  if (row.is_hidden) bits.push('<span class="cb-pill">숨김</span>')
+  return bits.join('<span aria-hidden="true"> · </span>')
+}
+
+function avatarHtml(url) {
+  const safe = safeHttps(url)
+  if (!safe) return ''
+  return '<img class="cb-avatar" src="' + esc(safe) + '" alt="" loading="lazy" draggable="false">'
+}
+
+function pagerHtml({ page, count, hasNext, hrefFor }) {
+  if (page <= 1 && !hasNext) return ''
+  const pages = typeof count === 'number' ? Math.max(1, Math.ceil(count / PAGE_SIZE)) : null
+  const prev = page > 1 ? '<a class="btn ghost" href="' + esc(hrefFor(page - 1)) + '">이전</a>' : '<span class="btn ghost is-off">이전</span>'
+  const next = hasNext ? '<a class="btn ghost" href="' + esc(hrefFor(page + 1)) + '">다음</a>' : '<span class="btn ghost is-off">다음</span>'
+  const label = pages ? page + ' / ' + pages : String(page)
+  return '<nav class="cb-pager" aria-label="페이지">' + prev + '<span class="cb-page-n">' + esc(label) + '</span>' + next + '</nav>'
+}
+
+function privateNote() {
+  return '<p class="cb-note">비공개 게시판이에요. 글은 작성자와 운영자만 볼 수 있어요.</p>'
+}
+
+function writeHint() {
+  if (member || session) return ''
+  return '<p class="cb-note">글을 쓰려면 로그인해 주세요.</p>'
+}
+
+function fallbackNote() {
+  return '<p class="cb-fallback">게시판 목록을 잠시 불러오지 못해서 기본 게시판을 보여 드려요. 글 저장은 목록이 돌아온 뒤에 할 수 있어요.</p>'
+}
+
+function crumbs(items) {
+  return '<nav class="cb-crumbs" aria-label="경로">' + items.map((item, index) => {
+    if (!item.href || index === items.length - 1) return '<span>' + esc(item.label) + '</span>'
+    return '<a href="' + esc(item.href) + '">' + esc(item.label) + '</a><span aria-hidden="true">/</span>'
+  }).join('') + '</nav>'
+}
+
+function setHeading(text, description) {
+  document.getElementById('cb-title-text').textContent = text
+  document.title = text + ' — MBBS.KR'
+  if (!description) return
+  const meta = document.querySelector('meta[name="description"]')
+  if (meta) meta.setAttribute('content', description)
+  const og = document.querySelector('meta[property="og:title"]')
+  if (og) og.setAttribute('content', text + ' — MBBS.KR')
+}
+
+function setCanonical(path) {
+  const href = 'https://mbbs.kr' + path
+  const link = document.querySelector('link[rel="canonical"]')
+  if (link) link.setAttribute('href', href)
+  const og = document.querySelector('meta[property="og:url"]')
+  if (og) og.setAttribute('content', href)
+}
+
+async function loadCatalog() {
+  if (catalogCache) return catalogCache
+  const { data, error } = await sb.from('games').select('id,name,sort,active').eq('active', true).order('sort', { ascending: true }).limit(50)
+  if (error || !Array.isArray(data)) catalogCache = { fallback: true, games: [FALLBACK_GAME] }
+  else catalogCache = { fallback: false, games: data }
+  return catalogCache
+}
+
+async function boardsFor(gameId) {
+  if (boardsCache.has(gameId)) return boardsCache.get(gameId)
+  const { data, error } = await sb.from('boards').select('id,game_id,slug,name_ko,sort,is_private').eq('game_id', gameId).order('sort', { ascending: true }).limit(50)
+  const pack = error || !Array.isArray(data)
+    ? { fallback: true, boards: FALLBACK_BOARDS.map((board) => Object.assign({ game_id: gameId }, board)) }
+    : { fallback: false, boards: data }
+  boardsCache.set(gameId, pack)
+  return pack
+}
+
+function findGame(cat, gameId) {
+  return cat.games.find((game) => String(game.id) === String(gameId)) || null
+}
+
+async function resolveBoard(gameId, boardSlug) {
+  const cat = await loadCatalog()
+  const game = findGame(cat, gameId)
+  if (!game) return null
+  const pack = await boardsFor(game.id)
+  const board = pack.boards.find((item) => String(item.slug) === String(boardSlug))
+  if (!board) return null
+  return { game, board, pack }
+}
+
+async function fetchLatest(gameId) {
+  const { data, error } = await sb.from('post_list').select(LIST_COLS).eq('game_id', gameId).order('created_at', { ascending: false }).order('id', { ascending: false }).limit(PAGE_SIZE)
+  if (error) return { error, rows: [] }
+  return { error: null, rows: data || [] }
+}
+
+async function fetchBoardPosts(game, board, limit) {
+  let query = sb.from('post_list').select(LIST_COLS)
+  if (board.id != null) query = query.eq('board_id', board.id)
+  else query = query.eq('game_id', game.id).eq('board_slug', board.slug)
+  const { data, error } = await query.order('created_at', { ascending: false }).order('id', { ascending: false }).limit(limit)
+  if (error) return { error, rows: [] }
+  return { error: null, rows: data || [] }
+}
+
+async function fetchBoard(game, board, page) {
+  let query = sb.from('post_list').select(LIST_COLS, { count: 'exact' })
+  if (board.id != null) query = query.eq('board_id', board.id)
+  else query = query.eq('game_id', game.id).eq('board_slug', board.slug)
+  const from = (page - 1) * PAGE_SIZE
+  const { data, error, count } = await query.order('created_at', { ascending: false }).order('id', { ascending: false }).range(from, from + PAGE_SIZE - 1).limit(PAGE_SIZE)
+  if (error) return { error, rows: [], count: null }
+  return { error: null, rows: data || [], count }
+}
+
+async function fetchPost(postId) {
+  const { data, error } = await sb.from('post_detail').select(DETAIL_COLS).eq('id', postId).limit(1)
+  if (error) return { error, post: null }
+  return { error: null, post: data && data[0] ? data[0] : null }
+}
+
+async function fetchComments(postId, page) {
+  const from = (page - 1) * PAGE_SIZE
+  const { data, error, count } = await sb.from('comment_list').select(COMMENT_COLS, { count: 'exact' }).eq('post_id', postId).order('created_at', { ascending: true }).order('id', { ascending: true }).range(from, from + PAGE_SIZE - 1).limit(PAGE_SIZE)
+  if (error) return { error, rows: [], count: null }
+  return { error: null, rows: data || [], count }
+}
+
+async function fetchLiked(postId) {
+  const { data, error } = await sb.from('likes').select('post_id').eq('post_id', postId).limit(1)
+  if (error) return false
+  return !!(data && data.length)
+}
+
+function publicUrl(path) {
+  if (!isDisplayPath(path)) return ''
+  const { data } = sb.storage.from(BUCKET).getPublicUrl(path)
+  const url = data && data.publicUrl
+  if (!url || url.indexOf(PUBLIC_PREFIX) !== 0) return ''
+  return url
+}
+
+function safeHttps(url) {
+  if (!url || typeof url !== 'string') return ''
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol !== 'https:') return ''
+    return parsed.href
+  } catch {
+    return ''
+  }
+}
+
+function ensureMember() {
+  if (!session) {
+    showAlert('로그인한 뒤에 할 수 있어요.')
+    document.getElementById('cb-auth').scrollIntoView({ block: 'center' })
+    return false
+  }
+  if (!member) {
+    showAlert('게임에서 닉네임을 정한 뒤에 할 수 있어요.')
+    document.getElementById('cb-gate').scrollIntoView({ block: 'center' })
+    return false
+  }
+  return true
+}
+
+async function onClick(event) {
+  const button = event.target.closest('[data-act]')
+  if (!button || button.disabled) return
+  const act = button.dataset.act
+  if (act === 'login') {
+    event.preventDefault()
+    await signIn(button)
+    return
+  }
+  if (act === 'logout') {
+    event.preventDefault()
+    await signOut()
+    return
+  }
+  if (act === 'zoom') {
+    event.preventDefault()
+    openZoom(button.dataset.src || '')
+    return
+  }
+  if (act === 'share') {
+    event.preventDefault()
+    await shareLink(button.dataset.url || location.href, button.dataset.title || document.title)
+    return
+  }
+  if (act === 'report') {
+    event.preventDefault()
+    openReport(button.dataset.type, button.dataset.id)
+    return
+  }
+  if (act === 'report-close' || act === 'zoom-close') {
+    event.preventDefault()
+    const dialog = button.closest('dialog')
+    if (dialog) dialog.close()
+    return
+  }
+  if (act === 'edit-comment') {
+    event.preventDefault()
+    if (!ensureMember()) return
+    beginCommentEdit(button)
+    return
+  }
+  if (act === 'edit-comment-cancel') {
+    event.preventDefault()
+    location.reload()
+    return
+  }
+  if (act === 'drop-existing' || act === 'drop-file') {
+    event.preventDefault()
+    dropPreview(act, button.dataset.key)
+    return
+  }
+  if (busy) return
+  if (act === 'like') {
+    event.preventDefault()
+    await toggleLike(button)
+    return
+  }
+  if (act === 'hide' || act === 'unhide') {
+    event.preventDefault()
+    await setHidden(button, act === 'hide')
+    return
+  }
+  if (act === 'del-post' || act === 'del-comment') {
+    event.preventDefault()
+    await removeRow(button)
+  }
+}
+
+async function onSubmit(event) {
+  const form = event.target
+  if (!(form instanceof HTMLFormElement) || !form.dataset.form) return
+  event.preventDefault()
+  if (busy) return
+  busy = true
+  form.querySelectorAll('button[type="submit"]').forEach((node) => { node.disabled = true })
+  try {
+    if (form.dataset.form === 'post') await submitPost(form)
+    else if (form.dataset.form === 'comment') await submitComment(form)
+    else if (form.dataset.form === 'comment-edit') await submitCommentEdit(form)
+    else if (form.dataset.form === 'report') await submitReport(form)
+  } finally {
+    busy = false
+    form.querySelectorAll('button[type="submit"]').forEach((node) => { node.disabled = false })
+  }
+}
+
+function onChange(event) {
+  const input = event.target
+  if (!(input instanceof HTMLInputElement) || input.type !== 'file' || input.id !== 'cb-files') return
+  const errors = []
+  Array.from(input.files || []).forEach((file) => {
+    const type = normalizeImageType(file)
+    const err = imageFileError({ type, size: file.size, name: file.name }, composer.existing.length + composer.files.length)
+    if (err) {
+      errors.push(err)
+      return
+    }
+    composer.files.push({ file, type, url: URL.createObjectURL(file), key: crypto.randomUUID() })
+  })
+  input.value = ''
+  if (errors.length) showAlert(errors[0])
+  else showAlert('')
+  renderPreviews()
+}
+
+function onInput(event) {
+  const field = event.target
+  if (!field || !field.maxLength || field.maxLength < 0) return
+  const box = field.parentElement && field.parentElement.querySelector('[data-count]')
+  if (box) box.textContent = String(field.value.length)
+}
+
+async function signIn(button) {
+  const provider = button.dataset.provider
+  if (provider !== 'google' && provider !== 'kakao') return
+  const { data } = await sb.auth.getSession()
+  if (data.session) return
+  button.disabled = true
+  const { error } = await sb.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: returnUrl(location.href) },
+  })
+  if (error) {
+    button.disabled = false
+    showAlert(safeErrorMessage(error))
+  }
+}
+
+async function signOut() {
+  await sb.auth.signOut({ scope: 'local' })
+  location.assign('/community')
+}
+
+async function submitPost(form) {
+  if (!ensureMember()) return
+  const title = validateText(form.elements.title.value, { min: 1, max: 100, empty: '제목을 입력해 주세요.' })
+  if (!title.ok) return showAlert(title.error)
+  const body = validateText(form.elements.body.value, { min: 1, max: 10000, empty: '내용을 입력해 주세요.' })
+  if (!body.ok) return showAlert(body.error)
+  const uid = session.user.id
+  if (composer.existing.length + composer.files.length > MAX_IMAGES) return showAlert('이미지는 글당 4장까지예요.')
+  if (composer.existing.some((path) => !pathOwnedBy(path, uid))) return showAlert('이미지 경로가 계정과 맞지 않아 저장할 수 없어요.')
+  const boardId = Number(form.dataset.board)
+  if (!Number.isSafeInteger(boardId)) return showAlert('게시판 번호를 불러오지 못해서 저장할 수 없어요.')
+  let uploaded = []
+  try {
+    uploaded = await uploadAll(composer.files, uid)
+  } catch (error) {
+    showAlert(safeErrorMessage(error))
+    return
+  }
+  const imagePaths = composer.existing.concat(uploaded)
+  const editing = form.dataset.mode === 'edit'
+  const payload = { title: title.value, body: body.value, image_paths: imagePaths }
+  const write = editing
+    ? sb.from('posts').update(payload).eq('id', Number(form.dataset.post))
+    : sb.from('posts').insert(Object.assign({ board_id: boardId }, payload)).select('id').limit(1)
+  const { data, error } = await write
+  if (error) {
+    await removeQuiet(uploaded)
+    showAlert(safeErrorMessage(error))
+    return
+  }
+  const dropped = composer.original.filter((path) => imagePaths.indexOf(path) === -1 && pathOwnedBy(path, uid))
+  await removeQuiet(dropped)
+  const nextId = editing ? Number(form.dataset.post) : data && data[0] && data[0].id
+  const next = nextId ? postPath(form.dataset.game, form.dataset.slug, nextId) : boardPath(form.dataset.game, form.dataset.slug)
+  location.assign(next)
+}
+
+async function submitComment(form) {
+  if (!ensureMember()) return
+  const body = validateText(form.elements.body.value, { min: 1, max: 2000, empty: '댓글을 입력해 주세요.' })
+  if (!body.ok) return showAlert(body.error)
+  const postId = Number(form.dataset.post)
+  const { error } = await sb.from('comments').insert({ post_id: postId, body: body.value })
+  if (error) return showAlert(safeErrorMessage(error))
+  const { count } = await sb.from('comment_list').select('id', { count: 'exact' }).eq('post_id', postId).limit(1)
+  const total = typeof count === 'number' ? count : 1
+  const last = Math.max(1, Math.ceil(total / PAGE_SIZE))
+  const route = parseCommunityRoute(location.pathname, location.search)
+  location.assign(withPage(postPath(route.gameId, route.boardSlug, postId), last, 'cpage'))
+}
+
+async function submitCommentEdit(form) {
+  if (!ensureMember()) return
+  const body = validateText(form.elements.body.value, { min: 1, max: 2000, empty: '댓글을 입력해 주세요.' })
+  if (!body.ok) return showAlert(body.error)
+  const { error } = await sb.from('comments').update({ body: body.value }).eq('id', Number(form.dataset.id))
+  if (error) return showAlert(safeErrorMessage(error))
+  location.reload()
+}
+
+async function submitReport(form) {
+  if (!ensureMember()) return
+  const reason = validateText(form.elements.reason.value, { min: 1, max: 500, empty: '신고 이유를 입력해 주세요.' })
+  const dialog = document.getElementById('cb-report')
+  const errorEl = dialog.querySelector('[data-report-error]')
+  if (!reason.ok) {
+    errorEl.hidden = false
+    errorEl.textContent = reason.error
+    return
+  }
+  const type = dialog.dataset.type
+  const id = Number(dialog.dataset.id)
+  if ((type !== 'post' && type !== 'comment') || !Number.isSafeInteger(id)) return
+  const { error } = await sb.from('reports').insert({ target_type: type, target_id: id, reason: reason.value })
+  if (error) {
+    errorEl.hidden = false
+    errorEl.textContent = safeErrorMessage(error)
+    return
+  }
+  dialog.close()
+  errorEl.hidden = true
+  toast('신고를 접수했어요. 감사합니다.')
+}
+
+async function toggleLike(button) {
+  if (!ensureMember()) return
+  busy = true
+  button.disabled = true
+  const postId = Number(button.dataset.id)
+  const liked = button.dataset.liked === '1'
+  try {
+    const result = liked
+      ? await sb.from('likes').delete().eq('post_id', postId)
+      : await sb.from('likes').insert({ post_id: postId })
+    if (result.error && result.error.code === '23505') {
+      paintLike(button, true, false)
+      return
+    }
+    if (result.error) {
+      showAlert(safeErrorMessage(result.error))
+      return
+    }
+    paintLike(button, !liked, true)
+  } finally {
+    busy = false
+    button.disabled = false
+  }
+}
+
+function paintLike(button, liked, adjust) {
+  const current = Number(button.dataset.count || 0)
+  let count = current
+  if (adjust && liked && button.dataset.liked !== '1') count = current + 1
+  if (adjust && !liked && button.dataset.liked === '1') count = Math.max(0, current - 1)
+  button.dataset.liked = liked ? '1' : '0'
+  button.dataset.count = String(count)
+  button.classList.toggle('on', liked)
+  button.classList.toggle('ghost', !liked)
+  button.textContent = '좋아요 ' + count
+}
+
+async function setHidden(button, hidden) {
+  if (!admin) return
+  const noun = button.dataset.kind === 'comment' ? '댓글' : '글'
+  if (!confirm(hidden ? '이 ' + noun + '을 숨길까요?' : '숨김을 해제할까요?')) return
+  busy = true
+  const table = button.dataset.kind === 'comment' ? 'comments' : 'posts'
+  const { error } = await sb.from(table).update({ is_hidden: hidden }).eq('id', Number(button.dataset.id))
+  busy = false
+  if (error) return showAlert(safeErrorMessage(error))
+  location.reload()
+}
+
+async function removeRow(button) {
+  const comment = button.dataset.act === 'del-comment'
+  if (!confirm(comment ? '이 댓글을 지울까요?' : '이 글을 지울까요? 댓글도 함께 지워질 수 있어요.')) return
+  busy = true
+  const table = comment ? 'comments' : 'posts'
+  const { error } = await sb.from(table).delete().eq('id', Number(button.dataset.id))
+  busy = false
+  if (error) return showAlert(safeErrorMessage(error))
+  if (comment) location.reload()
+  else location.assign(button.dataset.next || '/community')
+}
+
+async function uploadAll(files, uid) {
+  const paths = []
+  try {
+    for (const item of files) {
+      const ext = IMAGE_TYPES[item.type]
+      const path = uid + '/' + crypto.randomUUID() + '.' + ext
+      const { error } = await sb.storage.from(BUCKET).upload(path, item.file, {
+        contentType: item.type,
+        upsert: false,
+      })
+      if (error) throw error
+      paths.push(path)
+    }
+    return paths
+  } catch (error) {
+    await removeQuiet(paths)
+    throw error
+  }
+}
+
+async function removeQuiet(paths) {
+  const own = (paths || []).filter((path) => session && session.user && pathOwnedBy(path, session.user.id))
+  if (!own.length) return
+  await sb.storage.from(BUCKET).remove(own)
+}
+
+function resetComposer() {
+  composer.files.forEach((item) => URL.revokeObjectURL(item.url))
+  composer.existing = []
+  composer.files = []
+  composer.original = []
+}
+
+function renderPreviews() {
+  const box = document.getElementById('cb-previews')
+  if (!box) return
+  box.replaceChildren()
+  composer.existing.forEach((path) => box.append(previewFigure(publicUrl(path), '첨부 이미지', 'drop-existing', path)))
+  composer.files.forEach((item) => box.append(previewFigure(item.url, '올릴 이미지', 'drop-file', item.key)))
+}
+
+function previewFigure(src, alt, act, key) {
+  const figure = document.createElement('figure')
+  const img = document.createElement('img')
+  img.alt = alt
+  img.draggable = false
+  if (src) img.src = src
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'btn ghost'
+  button.dataset.act = act
+  button.dataset.key = key
+  button.textContent = '빼기'
+  figure.append(img, button)
+  return figure
+}
+
+function dropPreview(act, key) {
+  if (act === 'drop-existing') composer.existing = composer.existing.filter((path) => path !== key)
+  if (act === 'drop-file') {
+    const item = composer.files.find((file) => file.key === key)
+    if (item) URL.revokeObjectURL(item.url)
+    composer.files = composer.files.filter((file) => file.key !== key)
+  }
+  renderPreviews()
+}
+
+function beginCommentEdit(button) {
+  const item = button.closest('[data-comment]')
+  if (!item || item.querySelector('form')) return
+  const body = item.querySelector('.cb-cbody')
+  const text = body ? body.textContent : ''
+  const form = document.createElement('form')
+  form.dataset.form = 'comment-edit'
+  form.dataset.id = item.dataset.comment
+  const label = document.createElement('label')
+  label.className = 'cb-field'
+  label.append('댓글')
+  const area = document.createElement('textarea')
+  area.name = 'body'
+  area.required = true
+  area.maxLength = 2000
+  area.rows = 4
+  area.value = text
+  const count = document.createElement('span')
+  count.className = 'cb-count'
+  const num = document.createElement('span')
+  num.dataset.count = '1'
+  num.textContent = String(text.length)
+  count.append(num, '/2000')
+  label.append(area, count)
+  const actions = document.createElement('div')
+  actions.className = 'cb-actions'
+  const save = document.createElement('button')
+  save.className = 'btn red'
+  save.type = 'submit'
+  save.textContent = '저장'
+  const cancel = document.createElement('button')
+  cancel.className = 'btn ghost'
+  cancel.type = 'button'
+  cancel.dataset.act = 'edit-comment-cancel'
+  cancel.textContent = '취소'
+  actions.append(save, cancel)
+  form.append(label, actions)
+  if (body) body.replaceWith(form)
+  area.focus()
+}
+
+function openReport(type, id) {
+  if (type !== 'post' && type !== 'comment') return
+  if (!/^[1-9]\d*$/.test(String(id))) return
+  if (!ensureMember()) return
+  const dialog = document.getElementById('cb-report')
+  dialog.dataset.type = type
+  dialog.dataset.id = String(id)
+  const area = dialog.querySelector('textarea')
+  area.value = ''
+  const errorEl = dialog.querySelector('[data-report-error]')
+  errorEl.hidden = true
+  errorEl.textContent = ''
+  const count = dialog.querySelector('[data-count]')
+  if (count) count.textContent = '0'
+  dialog.showModal()
+}
+
+function openZoom(src) {
+  if (!src || src.indexOf(PUBLIC_PREFIX) !== 0) return
+  const img = document.getElementById('cb-zoom-img')
+  img.src = src
+  img.draggable = false
+  document.getElementById('cb-zoom').showModal()
+}
+
+function lockImages(root) {
+  const scope = root || document
+  scope.querySelectorAll('img').forEach((img) => { img.draggable = false })
+}
+
+async function shareLink(url, title) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, url })
+      return
+    } catch (error) {
+      if (error && error.name === 'AbortError') return
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url)
+    toast('링크를 복사했어요.')
+  } catch {
+    toast('링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요.')
+  }
+}
+
+function showAlert(message) {
+  const el = document.getElementById('cb-alert')
+  if (!message) {
+    el.hidden = true
+    el.textContent = ''
+    return
+  }
+  el.hidden = false
+  el.textContent = message
+}
+
+let toastTimer = 0
+function toast(message) {
+  const el = document.getElementById('cb-toast')
+  el.hidden = false
+  el.textContent = message
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => { el.hidden = true }, 2800)
+}
+
+function refreshCounts() {
+  document.querySelectorAll('#cb-main textarea, #cb-main input[maxlength], #cb-report textarea').forEach((field) => {
+    field.dispatchEvent(new Event('input', { bubbles: true }))
+  })
+}
