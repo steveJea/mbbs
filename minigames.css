@@ -1,0 +1,55 @@
+/* Hub entrance and the /minigames catalog page. Shared nav tweak for the extra link. */
+.nav a[aria-current="page"]{color:var(--red2)}
+
+.mg-entry{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;
+  align-items:center;
+  gap:1rem 1.3rem;
+  margin-top:1.15rem;
+  padding:.8rem .9rem .8rem .8rem;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(105deg,#141418 0%,#101014 48%,#2a0a12 100%);
+  transition:border-color .2s,transform .2s;
+}
+.mg-entry:hover{border-color:var(--red);transform:translateY(-3px)}
+.mg-entry:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.mg-entry-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;min-width:0}
+.mg-entry-shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#0c0c0e;border:1px solid #ffffff14}
+.mg-entry-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-width:0}
+.mg-entry-copy .kicker{margin:0}
+.mg-entry-copy strong{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15}
+.mg-entry-lead{color:#c8c8c8;font-size:.95rem;line-height:1.55}
+.mg-entry-go{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:.7rem 1.15rem;border-radius:999px;
+  background:var(--red);border:1px solid var(--red);box-shadow:0 6px 24px #e0102a55;
+  font-weight:900;font-size:.92rem;white-space:nowrap;
+}
+.mg-entry:hover .mg-entry-go{background:var(--red2);border-color:var(--red2)}
+
+.mg-page{padding-top:7rem}
+.mg-page h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin-bottom:.35rem}
+
+@media(max-width:800px){
+  .mg-entry{grid-template-columns:1fr auto;padding:1rem}
+  .mg-entry-shots{grid-column:1 / -1}
+  .mg-entry-go{align-self:end}
+}
+@media(max-width:600px){
+  .nav{padding-inline:.85rem}
+  .nav nav{gap:.55rem;font-size:.78rem}
+  .brand{font-size:1.1rem;gap:.4rem}
+  .mg-page{padding-top:5.4rem}
+  .mg-entry-go{padding:.65rem .9rem}
+}
+@media(max-width:380px){
+  .nav nav{gap:.4rem;font-size:.7rem}
+  .mg-entry{grid-template-columns:1fr}
+  .mg-entry-go{justify-self:start}
+}
+@media (prefers-reduced-motion: reduce){
+  .mg-entry{transition:none}
+  .mg-entry:hover{transform:none}
+}
