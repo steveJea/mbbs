@@ -1,0 +1,68 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게시판 — MBBS.KR</title>
+<meta name="description" content="MBBS 게시판입니다. 어비스게이트를 비롯한 게임 게시판에서 소식을 나누세요.">
+<link rel="canonical" href="https://mbbs.kr/community">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/community">
+<meta property="og:title" content="게시판 — MBBS.KR">
+<meta property="og:description" content="MBBS 게시판입니다. 어비스게이트를 비롯한 게임 게시판에서 소식을 나누세요.">
+<meta property="og:image" content="https://mbbs.kr/img/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="게시판 — MBBS.KR">
+<meta name="twitter:description" content="MBBS 게시판입니다. 어비스게이트를 비롯한 게임 게시판에서 소식을 나누세요.">
+<meta name="twitter:image" content="https://mbbs.kr/img/og-share.jpg">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=81176b71cd31">
+<link rel="stylesheet" href="/assets/community.css?v=cb20261125e">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9WVC443VE6');</script>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zbawtgawtd");</script>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale" draggable="false"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/community" aria-current="page">게시판</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="cb-page" id="top"><div class="wrap">
+<div class="cb-head">
+<div>
+<p class="kicker">Community</p>
+<h1 id="cb-title"><span id="cb-title-text">게시판</span> <span class="cb-badge">테스트 게시판</span></h1>
+</div>
+<div id="cb-auth" class="cb-auth">확인 중</div>
+</div>
+<p class="cb-lead">Violence Royale 커뮤니티입니다. 어비스게이트 등 Violence Royale 시리즈의 계정으로 로그인 하세요!</p>
+<p id="cb-alert" class="cb-alert" hidden></p>
+<div id="cb-gate"></div>
+<div id="cb-main"><p class="cb-loading">게시판을 불러오는 중이에요.</p></div>
+<noscript><p class="cb-note">게시판을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode" draggable="false"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p>
+</div></footer>
+<div id="cb-toast" class="cb-toast" hidden role="status"></div>
+<dialog id="cb-zoom" class="cb-zoom">
+<button type="button" class="cb-zoom-x" data-act="zoom-close" aria-label="닫기">×</button>
+<img id="cb-zoom-img" alt="첨부 이미지 크게 보기" draggable="false">
+</dialog>
+<dialog id="cb-report" class="cb-report">
+<form data-form="report">
+<h3>신고</h3>
+<p class="cb-help">이유만 전달돼요.</p>
+<label class="cb-field">신고 이유<textarea name="reason" required maxlength="500" rows="5"></textarea><span class="cb-count"><span data-count>0</span>/500</span></label>
+<div class="cb-actions"><button class="btn red" type="submit">접수</button><button class="btn ghost" type="button" data-act="report-close">닫기</button></div>
+<p class="cb-form-error" data-report-error hidden></p>
+</form>
+</dialog>
+<script src="/assets/track.js?v=f74cc2121931" defer></script>
+<script type="module" src="/assets/community.js?v=cb20261125e"></script>
+<script>setTimeout(function(){var el=document.getElementById('cb-main');if(el&&el.dataset.ready!=='1')el.textContent='게시판 스크립트를 불러오지 못했어요. 새로고침해 주세요.';},8000);</script>
+</body></html>
