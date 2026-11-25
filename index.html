@@ -23,12 +23,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=7b7f7fe33135">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9WVC443VE6');</script>
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zbawtgawtd");</script>
+<script src="/assets/analytics.js?v=csp1"></script>
 <link rel="stylesheet" href="minigames.css?v=91f43d6f8506">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mbbs.kr/#website","url":"https://mbbs.kr/","name":"MBBS.KR","description":"MBBS.KR은 VR 브루탈 시티의 플레이어 허브입니다. 게임 허브와 미니게임, 소식판, 캐릭터 도감을 한곳에서 만나 보세요.","inLanguage":"ko-KR","publisher":{"@id":"https://entincode.co.kr/#organization"}},{"@type":"Organization","@id":"https://entincode.co.kr/#organization","name":"Ent.incode","url":"https://entincode.co.kr/","sameAs":["https://violenceroyale.com/","https://entincode.co.kr/"]}]}</script>
 </head><body>
-<script>document.addEventListener("DOMContentLoaded",function(){var n=document.querySelector("header.nav nav");if(!n||n.querySelector('a[href="/minigames"]'))return;var a=document.createElement("a");a.href="/minigames";a.textContent="미니게임";var news=n.querySelector('a[href="#news"]');if(news)n.insertBefore(a,news);else n.appendChild(a);});</script>
+<script src="/assets/nav-minigames.js?v=csp1"></script>
 <header class="nav"><a class="brand" href="#top"><img src="assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
 <nav><a href="#games">게임</a><a href="/community">게시판</a><a href="#news">소식</a><a href="#dex">도감</a></nav></header>
 <section class="hero" id="top">
@@ -39,24 +38,7 @@
 <p class="lead">게임 바로가기, 최신 소식, 캐릭터 도감까지.<br>브루탈 시티의 모든 플레이어를 위한 허브.</p>
 <div class="cta"><a class="btn red" href="https://tcg.mbbs.kr" target="_blank" rel="noopener">The Abyss Gate 플레이</a><a class="btn ghost" href="#dex">캐릭터 도감</a></div>
 </div>
-<script>
-(function () {
-  var v = document.getElementById('heroVideo');
-  if (!v) return;
-  var portrait = window.matchMedia('(orientation: portrait), (max-aspect-ratio: 4/5)').matches;
-  v.poster = portrait ? 'assets/img/hero-poster-portrait.webp' : 'assets/img/hero-poster-landscape.webp';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var save = navigator.connection && navigator.connection.saveData;
-  if (reduce || save) return;
-  var src = document.createElement('source');
-  src.src = portrait ? 'assets/video/hero-portrait.mp4' : 'assets/video/hero-landscape.mp4';
-  src.type = 'video/mp4';
-  v.appendChild(src);
-  v.preload = 'metadata';
-  var play = v.play();
-  if (play && play.catch) play.catch(function () {});
-})();
-</script>
+<script src="/assets/hero-video.js?v=csp1"></script>
 </section>
 
 <section class="sec" id="games"><div class="wrap">
