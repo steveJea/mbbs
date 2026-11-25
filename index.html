@@ -41,7 +41,7 @@
 (function () {
   var v = document.getElementById('heroVideo');
   if (!v) return;
-  var portrait = window.matchMedia('(orientation: portrait), (max-width: 768px)').matches;
+  var portrait = window.matchMedia('(orientation: portrait), (max-aspect-ratio: 4/5)').matches;
   v.poster = portrait ? 'assets/img/hero-poster-portrait.webp' : 'assets/img/hero-poster-landscape.webp';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var save = navigator.connection && navigator.connection.saveData;
