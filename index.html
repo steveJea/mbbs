@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=81176b71cd31">
+<link rel="stylesheet" href="style.css?v=7b7f7fe33135">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9WVC443VE6');</script>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zbawtgawtd");</script>
@@ -29,12 +29,33 @@
 </head><body>
 <header class="nav"><a class="brand" href="#top"><img src="assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
 <nav><a href="#games">게임</a><a href="#news">소식</a><a href="#dex">도감</a></nav></header>
-<section class="hero" id="top"><div class="hero-in">
+<section class="hero" id="top">
+<video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster-landscape.webp" aria-hidden="true"></video>
+<div class="hero-in">
 <p class="kicker">VR(Violence Royale) The Brutal City</p>
 <h1>플레이어들이<br><em>모이는 곳</em></h1>
 <p class="lead">게임 바로가기, 최신 소식, 캐릭터 도감까지.<br>브루탈 시티의 모든 플레이어를 위한 허브.</p>
 <div class="cta"><a class="btn red" href="https://tcg.mbbs.kr" target="_blank" rel="noopener">The Abyss Gate 플레이</a><a class="btn ghost" href="#dex">캐릭터 도감</a></div>
-</div></section>
+</div>
+<script>
+(function () {
+  var v = document.getElementById('heroVideo');
+  if (!v) return;
+  var portrait = window.matchMedia('(orientation: portrait), (max-width: 768px)').matches;
+  v.poster = portrait ? 'assets/img/hero-poster-portrait.webp' : 'assets/img/hero-poster-landscape.webp';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  if (reduce || save) return;
+  var src = document.createElement('source');
+  src.src = portrait ? 'assets/video/hero-portrait.mp4' : 'assets/video/hero-landscape.mp4';
+  src.type = 'video/mp4';
+  v.appendChild(src);
+  v.preload = 'metadata';
+  var play = v.play();
+  if (play && play.catch) play.catch(function () {});
+})();
+</script>
+</section>
 
 <section class="sec" id="games"><div class="wrap">
 <p class="kicker">GAME HUB</p><h2>지금 플레이</h2>
@@ -78,8 +99,6 @@
 </div>
 <h3 class="sub">커뮤니티</h3>
 <div class="more">
- <a href="https://cafe.naver.com/vroyale" target="_blank" rel="noopener"><img src="img/btn_cafe1.webp" alt="" loading="lazy"><span>VR 공식카페</span></a>
- <a href="https://cafe.naver.com/brutalcity" target="_blank" rel="noopener"><img src="img/btn_cafe2.webp" alt="" loading="lazy"><span>캐릭터 인터뷰 카페</span></a>
  <a href="https://www.youtube.com/@mbbs_music" target="_blank" rel="noopener"><img src="img/yt_btn.webp" alt="" loading="lazy"><span>YouTube 채널</span></a>
 </div></div></section>
 
@@ -99,5 +118,5 @@
 <p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
 <p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
 <p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
-<script src="data/news.js"></script><script src="data/characters.js"></script><script src="data/minigames.js?v=8e021a2e8b73"></script><script src="minigames.js?v=b08b2ced1158"></script><script src="main.js"></script><script src="assets/track.js?v=f74cc2121931" defer></script>
+<script src="data/news.js"></script><script src="data/characters.js"></script><script src="data/minigames.js?v=8e021a2e8b73"></script><script src="minigames.js?v=b08b2ced1158"></script><script src="main.js"></script><script src="assets/track.js?v=0c065d5f960e" defer></script>
 </body></html>

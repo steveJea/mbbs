@@ -6,8 +6,10 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.25rem;background:linear-gradient(#000c,#0000)}
 .brand{display:flex;align-items:center;gap:.6rem;font-family:'Black Han Sans';font-size:1.3rem;letter-spacing:.08em}.brand img{height:34px}
 .nav nav{display:flex;gap:1.2rem;font-weight:700;font-size:.95rem}.nav nav a:hover{color:var(--red2)}
-.hero{min-height:92vh;display:flex;align-items:flex-end;background:linear-gradient(0deg,var(--bg) 4%,#0008 50%,#0006),url(assets/img/bg-tower_boss_pc.webp) center/cover}
-.hero-in{max-width:1180px;width:100%;margin:0 auto;padding:0 1.25rem 12vh}
+.hero{position:relative;overflow:hidden;min-height:92vh;display:flex;align-items:flex-end;background:linear-gradient(0deg,var(--bg) 4%,#0008 50%,#0006),url(assets/img/bg-tower_boss_pc.webp) center/cover}
+.hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--bg) 4%,#0008 50%,#0006)}
+.hero-in{position:relative;z-index:2;max-width:1180px;width:100%;margin:0 auto;padding:0 1.25rem 12vh}
 .kicker{color:var(--red2);font-weight:900;letter-spacing:.22em;font-size:.78rem;text-transform:uppercase;margin-bottom:.8rem}
 h1{font-family:'Black Han Sans';font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.05;font-weight:400}h1 em{font-style:normal;color:var(--red2);text-shadow:0 0 30px #e0102a88}
 .lead{color:#ccc;margin:1.2rem 0 2rem;line-height:1.7;font-size:1.05rem}
@@ -46,8 +48,8 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:clamp(2rem,5vw,3rem);m
 .mg-empty a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.7rem;padding:.4rem 1rem;border-radius:999px;background:var(--red);font-weight:900}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .more a:hover{border-color:var(--red);transform:translateY(-3px)}
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
-.more a{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#111;transition:.2s}.more img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.more{display:flex;flex-wrap:wrap;gap:.8rem}
+.more a{flex:0 1 280px;width:min(100%,280px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#111;transition:.2s}.more img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .more span{display:block;padding:.6rem;font-size:.82rem;font-weight:700;text-align:center}
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
 .tabs button,.flt button{font:inherit;font-weight:700;font-size:.85rem;color:#ccc;background:#ffffff0d;border:1px solid var(--line);padding:.45rem 1rem;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -75,8 +77,8 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:clamp(2rem,5vw,3rem);m
 @media(max-width:900px){.feat{grid-template-columns:1fr}.feat img{min-height:200px}}
 @media(max-width:600px){.sec{padding:4rem 0}.nav nav{gap:.9rem;font-size:.85rem}.brand img{height:28px}
 .dex{grid-template-columns:repeat(2,1fr);gap:.6rem}.cc figcaption{padding:2rem .55rem .6rem;gap:.3rem}.cc b{font-size:.88rem}.cc .el{font-size:.58rem}
-.more{grid-template-columns:repeat(2,1fr)}.mg-card h4{font-size:1.2rem}.mg-d{font-size:.88rem}
+.mg-card h4{font-size:1.2rem}.mg-d{font-size:.88rem}
 .flt{align-items:flex-start;flex-direction:column;gap:.4rem}.feat>div{padding:1.4rem}.feat h3{font-size:1.7rem}}
 @media(max-width:640px){.mg-grid{grid-template-columns:1fr}.mg-body{padding:.9rem .9rem 1rem}}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.mg-card,.mg-tab,.plat,.btn,.more a{transition:none}.mg-card:hover,.btn:hover,.more a:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.hero-video{display:none}.mg-card,.mg-tab,.plat,.btn,.more a{transition:none}.mg-card:hover,.btn:hover,.more a:hover{transform:none}}
 img{-webkit-user-drag:none;-webkit-touch-callout:none}
