@@ -124,10 +124,6 @@
       return;
     }
 
-    if (host === 'cafe.naver.com') {
-      send('community_click', { channel: 'naver_cafe' });
-      return;
-    }
     if (host === 'youtube.com' || host === 'youtu.be' || host === 'm.youtube.com' || host === 'www.youtube.com') {
       send('community_click', { channel: 'youtube' });
       return;
