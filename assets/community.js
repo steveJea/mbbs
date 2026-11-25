@@ -27,7 +27,7 @@ import {
   formatKst,
   wasEdited,
   esc,
-} from './community-core.js?v=cb20261125d'
+} from './community-core.js?v=cb20261125e'
 
 const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
@@ -68,6 +68,21 @@ let busy = false
 let catalogCache = null
 const boardsCache = new Map()
 const composer = { existing: [], files: [], original: [] }
+
+document.addEventListener('contextmenu', (event) => {
+  const target = event.target
+  if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return
+  event.preventDefault()
+})
+document.addEventListener('dragstart', (event) => {
+  if (event.target && event.target.tagName === 'IMG') event.preventDefault()
+})
+const zoomDialog = document.getElementById('cb-zoom')
+if (zoomDialog) {
+  zoomDialog.addEventListener('click', (event) => {
+    if (event.target === zoomDialog) zoomDialog.close()
+  })
+}
 
 document.body.addEventListener('click', onClick)
 document.body.addEventListener('submit', onSubmit)
@@ -144,13 +159,14 @@ async function render() {
   const lead = document.querySelector('.cb-lead')
   if (lead) lead.hidden = route.name !== 'home'
   showAlert('')
-  if (route.name === 'home') return viewHome()
-  if (route.name === 'game') return viewGame(route.gameId)
-  if (route.name === 'board') return viewBoard(route)
-  if (route.name === 'post') return viewPost(route)
-  if (route.name === 'write') return viewComposer(route, null)
-  if (route.name === 'edit') return viewComposer(route, route.postId)
-  viewMissing()
+  if (route.name === 'home') await viewHome()
+  else if (route.name === 'game') await viewGame(route.gameId)
+  else if (route.name === 'board') await viewBoard(route)
+  else if (route.name === 'post') await viewPost(route)
+  else if (route.name === 'write') await viewComposer(route, null)
+  else if (route.name === 'edit') await viewComposer(route, route.postId)
+  else viewMissing()
+  lockImages(document)
 }
 
 async function viewHome() {
@@ -207,7 +223,7 @@ async function viewBoard(route) {
 async function viewPost(route) {
   const found = await resolveBoard(route.gameId, route.boardSlug)
   if (!found) return viewMissing()
-  const { game, board } = found
+  const { game, board, pack } = found
   const detail = await fetchPost(route.postId)
   if (detail.error) {
     setHeading('게시판')
@@ -221,18 +237,22 @@ async function viewPost(route) {
   setHeading(post.title, post.title)
   setCanonical(postPath(game.id, board.slug, post.id))
   const page = pageFromSearch(location.search, 'cpage')
-  const [comments, liked] = await Promise.all([
+  const [comments, liked, more] = await Promise.all([
     fetchComments(post.id, page),
     member ? fetchLiked(post.id) : Promise.resolve(false),
+    fetchBoardPosts(game, board, 11),
   ])
   const commentRows = comments.rows || []
   const hasNext = typeof comments.count === 'number' ? page * PAGE_SIZE < comments.count : commentRows.length === PAGE_SIZE
-  mainEl.innerHTML = crumbs([
-    { href: '/community', label: '게시판' },
-    { href: gamePath(game.id), label: game.name },
-    { href: boardPath(game.id, board.slug), label: board.name_ko },
-    { label: post.title },
-  ])
+  mainEl.innerHTML = '<div class="cb-read">'
+    + sideNav(game, board, pack.boards)
+    + '<div class="cb-read-main">'
+    + crumbs([
+      { href: '/community', label: '게시판' },
+      { href: gamePath(game.id), label: game.name },
+      { href: boardPath(game.id, board.slug), label: board.name_ko },
+      { label: post.title },
+    ])
     + (board.is_private ? privateNote() : '')
     + postHtml(post, game, board, liked)
     + '<section><h2>댓글</h2>'
@@ -247,6 +267,8 @@ async function viewPost(route) {
     + writeHint()
     + (member ? commentFormHtml(post.id) : '')
     + '</section>'
+    + relatedHtml(game, board, more, post.id)
+    + '</div></div>'
   refreshCounts()
 }
 
@@ -321,6 +343,35 @@ function boardChrome(game, board, pack) {
     + writeHint()
 }
 
+function sideNav(game, board, boards) {
+  const boardLinks = (boards || []).map((item) => {
+    const current = String(item.slug) === String(board.slug)
+    return '<a href="' + esc(boardPath(game.id, item.slug)) + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(item.name_ko) + '</a>'
+  }).join('')
+  return '<nav class="cb-side" aria-label="게시판 이동">'
+    + '<p class="cb-side-label">게시판</p>'
+    + '<a href="/community">게시판 홈</a>'
+    + boardLinks
+    + '<p class="cb-side-label">사이트</p>'
+    + '<a href="/#games">게임</a>'
+    + '<a href="/#news">소식</a>'
+    + '<a href="/#dex">도감</a>'
+    + '<a href="/">허브</a>'
+    + '</nav>'
+}
+
+function relatedHtml(game, board, more, postId) {
+  const moreLink = '<p class="cb-more-link"><a class="btn ghost" href="' + esc(boardPath(game.id, board.slug)) + '">이 게시판 더 보기</a></p>'
+  if (more.error) {
+    return '<section class="cb-more"><h2>' + esc(board.name_ko) + ' 최신글</h2><p class="cb-alert">' + esc(safeErrorMessage(more.error)) + '</p>' + moreLink + '</section>'
+  }
+  const rows = (more.rows || []).filter((row) => String(row.id) !== String(postId)).slice(0, 10)
+  const list = rows.length
+    ? '<div class="cb-list">' + rows.map((row) => rowHtml(row, { showBoard: false })).join('') + '</div>'
+    : '<p class="cb-empty">이 게시판의 다른 글이 없어요.</p>'
+  return '<section class="cb-more"><h2>' + esc(board.name_ko) + ' 최신글</h2>' + list + moreLink + '</section>'
+}
+
 function boardCrumbs(game, board) {
   return [
     { href: '/community', label: '게시판' },
@@ -334,7 +385,7 @@ function rowHtml(row, opts) {
   const thumb = publicUrl(row.thumb_path)
   const excerpt = row.excerpt && row.excerpt !== row.title ? '<p class="cb-excerpt">' + esc(row.excerpt) + '</p>' : ''
   return '<article class="cb-row' + (thumb ? '' : ' no-thumb') + (row.is_hidden ? ' is-hidden' : '') + '">'
-    + (thumb ? '<a href="' + esc(href) + '"><img class="cb-thumb" src="' + esc(thumb) + '" alt="" loading="lazy"></a>' : '')
+    + (thumb ? '<a href="' + esc(href) + '"><img class="cb-thumb" src="' + esc(thumb) + '" alt="" loading="lazy" draggable="false"></a>' : '')
     + '<div><a class="cb-title" href="' + esc(href) + '">' + esc(row.title) + '</a>' + excerpt
     + '<p class="cb-meta">' + metaBits(row, opts.showBoard) + '</p></div></article>'
 }
@@ -356,7 +407,7 @@ function postHtml(post, game, board, liked) {
     + '<p class="cb-meta">' + metaBits(post, false) + '</p>'
     + (post.is_hidden ? '<p class="cb-note">숨겨진 글이에요. 다른 회원에게는 보이지 않아요.</p>' : '')
     + '<div class="cb-body">' + esc(post.body || '') + '</div>'
-    + (images.length ? '<div class="cb-imgs">' + images.map((src) => '<button type="button" data-act="zoom" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="첨부 이미지" loading="lazy"></button>').join('') + '</div>' : '')
+    + (images.length ? '<div class="cb-imgs">' + images.map((src) => '<button type="button" data-act="zoom" data-src="' + esc(src) + '"><img src="' + esc(src) + '" alt="첨부 이미지" loading="lazy" draggable="false"></button>').join('') + '</div>' : '')
     + '<div class="cb-actions">' + actions.join('') + '</div></article>'
 }
 
@@ -410,7 +461,7 @@ function metaBits(row, showBoard) {
 function avatarHtml(url) {
   const safe = safeHttps(url)
   if (!safe) return ''
-  return '<img class="cb-avatar" src="' + esc(safe) + '" alt="" loading="lazy">'
+  return '<img class="cb-avatar" src="' + esc(safe) + '" alt="" loading="lazy" draggable="false">'
 }
 
 function pagerHtml({ page, count, hasNext, hrefFor }) {
@@ -494,6 +545,15 @@ async function resolveBoard(gameId, boardSlug) {
 
 async function fetchLatest(gameId) {
   const { data, error } = await sb.from('post_list').select(LIST_COLS).eq('game_id', gameId).order('created_at', { ascending: false }).order('id', { ascending: false }).limit(PAGE_SIZE)
+  if (error) return { error, rows: [] }
+  return { error: null, rows: data || [] }
+}
+
+async function fetchBoardPosts(game, board, limit) {
+  let query = sb.from('post_list').select(LIST_COLS)
+  if (board.id != null) query = query.eq('board_id', board.id)
+  else query = query.eq('game_id', game.id).eq('board_slug', board.slug)
+  const { data, error } = await query.order('created_at', { ascending: false }).order('id', { ascending: false }).limit(limit)
   if (error) return { error, rows: [] }
   return { error: null, rows: data || [] }
 }
@@ -883,6 +943,7 @@ function previewFigure(src, alt, act, key) {
   const figure = document.createElement('figure')
   const img = document.createElement('img')
   img.alt = alt
+  img.draggable = false
   if (src) img.src = src
   const button = document.createElement('button')
   button.type = 'button'
@@ -966,7 +1027,13 @@ function openZoom(src) {
   if (!src || src.indexOf(PUBLIC_PREFIX) !== 0) return
   const img = document.getElementById('cb-zoom-img')
   img.src = src
+  img.draggable = false
   document.getElementById('cb-zoom').showModal()
+}
+
+function lockImages(root) {
+  const scope = root || document
+  scope.querySelectorAll('img').forEach((img) => { img.draggable = false })
 }
 
 async function shareLink(url, title) {
