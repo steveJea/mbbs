@@ -49,6 +49,35 @@
   .mg-entry{grid-template-columns:1fr}
   .mg-entry-go{justify-self:start}
 }
+/* Desktop Toss play: scan the play URL (intoss:// now, https share link later) from a phone. */
+.toss-qr{
+  width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:1rem;
+  border:none;background:transparent;color:var(--fg);
+  display:flex;align-items:center;justify-content:center;
+}
+.toss-qr::backdrop{background:#000c}
+.toss-qr-card{
+  width:min(100%,22rem);max-height:calc(100vh - 2rem);overflow:auto;
+  background:#111;border:1px solid var(--line);border-radius:18px;
+  padding:1.35rem 1.25rem 1.15rem;text-align:center;box-shadow:0 18px 50px #000c;
+}
+.toss-qr-card .kicker{margin:0 0 .35rem}
+.toss-qr-card h2{font-size:1.85rem;margin:0 0 .35rem}
+.toss-qr-lead{color:#c8c8c8;font-size:.92rem;line-height:1.55}
+.toss-qr-code{
+  width:220px;height:220px;margin:.95rem auto .15rem;background:#fff;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.toss-qr-code svg{width:100%;height:100%;display:block}
+.toss-qr-err{color:#bbb;font-size:.85rem;line-height:1.5;margin-top:.7rem}
+.toss-qr-err[hidden]{display:none}
+.toss-qr-close{
+  font:inherit;font-weight:900;font-size:.92rem;color:#fff;cursor:pointer;
+  background:var(--red);border:1px solid var(--red);border-radius:999px;
+  min-height:44px;padding:.55rem 1.3rem;margin-top:.85rem;
+}
+.toss-qr-close:hover{background:var(--red2);border-color:var(--red2)}
+.toss-qr-close:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 @media (prefers-reduced-motion: reduce){
   .mg-entry{transition:none}
   .mg-entry:hover{transform:none}

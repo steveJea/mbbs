@@ -1,6 +1,7 @@
 /* mbbs.kr click tracker (same shared tracker).
    Markup it expects: .mg-card[data-id][data-cat] + a.plat, a.mg-tab[data-cat],
    a.feat / hero .btn to tcg.mbbs.kr, .more community links, footer hub links.
+   A Toss play control (.p-toss, or a toss / intoss URL) also emits toss_play_click.
    Shared click tracker for violenceroyale.com, entincode.co.kr, mbbs.kr.
    Calls gtag only when window.gtag exists. Never prevents default or stops navigation.
    No personal data is collected. */
@@ -106,12 +107,22 @@
     if (card && isPlayLink(a)) {
       var url = parseUrl(href);
       var nameEl = card.querySelector('h3, h4');
+      var gameId = card.getAttribute('data-id') || '';
+      var gameName = nameEl ? nameEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      var platform = platformOf(a, url);
       send('minigame_click', {
-        game_id: card.getAttribute('data-id') || '',
-        game_name: nameEl ? nameEl.textContent.replace(/\s+/g, ' ').trim() : '',
-        platform: platformOf(a, url),
+        game_id: gameId,
+        game_name: gameName,
+        platform: platform,
         genre: card.getAttribute('data-cat') || ''
       });
+      if (platform === 'toss') {
+        send('toss_play_click', {
+          game_id: gameId,
+          game_name: gameName,
+          action: a.getAttribute('data-toss-action') || 'link'
+        });
+      }
       return;
     }
 

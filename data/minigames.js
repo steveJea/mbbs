@@ -1,8 +1,15 @@
 /* Minigame catalog. Counts and filters are derived from this list.
    A platform is shown only when public is true and url is https.
-   Toss is supported by the type field, but unpublished Toss URLs must not be added.
+   Toss may also use an intoss:// app link until an https share URL exists.
+   That play URL is TOSS_OTHELLO_URL — change this one string later.
+   Unpublished Toss URLs must not be added.
    Planned games stay out until they have a real public link. */
 (function (root) {
+  /* Official VR 오델로 play link. intoss:// opens in the Toss app.
+     Replace this string with the https share URL when Toss publishes it.
+     Do not add Toss links for any other game. */
+  var TOSS_OTHELLO_URL = "intoss://vr-abyss-othello";
+  root.MBBS_TOSS_OTHELLO_URL = TOSS_OTHELLO_URL;
   root.MBBS_MG_CATEGORIES = [
     { id: "all", label: "전체" },
     { id: "puzzle", label: "퍼즐" },
@@ -18,7 +25,8 @@
       description: "여섯 명의 스킬로 판을 뒤집는 VR 오델로",
       image: "assets/img/mg-othello.webp",
       platforms: [
-        { type: "telegram", url: "https://t.me/abyss_othello_bot", public: true }
+        { type: "telegram", url: "https://t.me/abyss_othello_bot", public: true },
+        { type: "toss", url: TOSS_OTHELLO_URL, public: true }
       ]
     },
     {
