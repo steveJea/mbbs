@@ -49,6 +49,10 @@
   .mg-entry{grid-template-columns:1fr}
   .mg-entry-go{justify-self:start}
 }
+/* Toss play pill only. Other .plat buttons stay on the site red. */
+.mg-plats .plat.p-toss{background:#3182F6;border-color:#3182F6;color:#fff}
+.mg-plats .plat.p-toss:hover,.mg-plats .plat.p-toss:focus-visible{background:#2272EB;border-color:#2272EB;color:#fff}
+.mg-plats .plat.p-toss:focus-visible{outline:2px solid #8EBEFF;outline-offset:3px}
 /* Desktop Toss play: scan the play URL (intoss:// now, https share link later) from a phone. */
 .toss-qr{
   width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:1rem;
