@@ -19,6 +19,17 @@
   ];
   root.MBBS_MINIGAMES = [
     {
+      id: "janggi",
+      title: "VR 장기",
+      category: "versus",
+      description: "VR 캐릭터들과 두는 장기.",
+      image: "assets/img/mg-janggi.webp",
+      platforms: [
+        { type: "telegram", url: "https://t.me/abyss_othello_bot/janggi", public: true },
+        { type: "web", url: "https://vr-janggi.pages.dev", public: true }
+      ]
+    },
+    {
       id: "othello",
       title: "VR 오델로",
       category: "versus",
