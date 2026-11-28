@@ -423,6 +423,66 @@ export function characterLabel(card) {
   return cls && head ? head + ' · ' + cls : head
 }
 
+const AWAKENED_PREFIX = /^\s*\[\s*각성\s*\]\s*/i
+
+export const CHARACTER_SUGGEST_LIMIT = 8
+
+export function normalizeCharacterName(value) {
+  return String(value ?? '').normalize('NFKC').replace(/\s+/g, '').toLowerCase()
+}
+
+export function characterCoreName(value) {
+  const text = String(value ?? '').normalize('NFKC').replace(AWAKENED_PREFIX, '')
+  return normalizeCharacterName(text)
+}
+
+function characterRows(cards) {
+  const list = []
+  const push = (card) => {
+    if (!card || card.id == null || card.name == null) return
+    if (!String(card.id).trim() || !String(card.name).trim()) return
+    list.push(card)
+  }
+  if (cards instanceof Map) cards.forEach(push)
+  else if (Array.isArray(cards)) cards.forEach(push)
+  return list
+}
+
+function compactCharacterName(value) {
+  return normalizeCharacterName(value).replace(/[\[\]]/g, '')
+}
+
+/* 이름 비교는 앞뒤·가운데 공백과 대소문자를 무시한다.
+   [각성] 은 같은 이름의 다른 등급이라, 그 이름만 치면 목록에서 고른다. */
+export function matchCharactersByName(cards, query) {
+  const q = normalizeCharacterName(query)
+  const list = characterRows(cards)
+  if (!q) return { kind: 'empty', cards: [] }
+  const exact = list.filter((card) => normalizeCharacterName(card.name) === q)
+  const sameCore = list.filter((card) => characterCoreName(card.name) === q)
+  const compact = list.filter((card) => compactCharacterName(card.name) === q)
+  if (sameCore.length > 1) return { kind: 'choose', cards: sameCore }
+  if (exact.length > 1) return { kind: 'choose', cards: exact }
+  if (exact.length === 1) return { kind: 'exact', cards: exact }
+  if (compact.length === 1) return { kind: 'exact', cards: compact }
+  if (compact.length > 1) return { kind: 'choose', cards: compact }
+  if (sameCore.length === 1) return { kind: 'exact', cards: sameCore }
+  const ranked = []
+  for (const card of list) {
+    const full = normalizeCharacterName(card.name)
+    const core = characterCoreName(card.name)
+    const folded = compactCharacterName(card.name)
+    const starts = full.startsWith(q) || core.startsWith(q) || folded.startsWith(q)
+    const hit = starts || full.includes(q) || core.includes(q) || folded.includes(q)
+    if (!hit) continue
+    ranked.push({ card, starts })
+  }
+  ranked.sort((a, b) => Number(b.starts) - Number(a.starts))
+  const picked = ranked.slice(0, CHARACTER_SUGGEST_LIMIT).map((row) => row.card)
+  if (!picked.length) return { kind: 'none', cards: [] }
+  return { kind: 'partial', cards: picked }
+}
+
 const AVATAR_HOST_SUFFIXES = ['googleusercontent.com', 'kakaocdn.net']
 const AVATAR_HOSTS = new Set([
   'pbs.twimg.com',
