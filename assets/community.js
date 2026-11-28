@@ -36,9 +36,12 @@ import {
   isCardImageSrc,
   storyCardHtml,
   storyTitle,
+  characterLabel,
+  normalizeCharacterName,
+  matchCharactersByName,
   isAvatarUrl,
   avatarInitial,
-} from './community-core.js?v=cb20261125j'
+} from './community-core.js?v=cb20261128a'
 
 const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
@@ -78,7 +81,11 @@ let nickname = ''
 let busy = false
 let catalogCache = null
 let cardPoolPromise = null
+let cardPool = null
 let characterSeq = 0
+let characterTimer = 0
+let characterNameGen = 0
+const CHARACTER_LOOKUP_DEBOUNCE = 250
 const boardsCache = new Map()
 const composer = { existing: [], files: [], original: [] }
 
@@ -490,7 +497,8 @@ function composerFormHtml(game, board, post) {
     : '<label class="cb-field">제목<input name="title" required maxlength="100" value="' + title + '"><span class="cb-count"><span data-count>0</span>/100</span></label>'
   const characterValue = editing && isCharacterId(post.character_id) ? esc(String(post.character_id).trim()) : ''
   const character = story
-    ? '<label class="cb-field">캐릭터 ID<input name="character_id" inputmode="numeric" autocomplete="off" maxlength="5" required value="' + characterValue + '" placeholder="10117"><span class="cb-help">플레이어 카드 ID 5자리. 카드 목록에 있는 캐릭터만 등록할 수 있고, 한 캐릭터에 글은 하나예요.</span></label>'
+    ? '<label class="cb-field">캐릭터<input name="character_id" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="40" required value="' + characterValue + '" placeholder="캐릭터 아이디 또는 이름" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cb-char-picks"><span class="cb-help">아이디 5자리 또는 이름을 입력하면 카드 정보가 채워져요. 같은 이름이 여러 등급이면 목록에서 고르세요. 한 캐릭터에 글은 하나예요.</span></label>'
+      + '<ul id="cb-char-picks" class="cb-char-picks" data-character-picks role="listbox" hidden></ul>'
       + '<p class="cb-character-status cb-alert" data-character-status role="status" hidden></p>'
       + '<div data-character-preview></div>'
     : ''
@@ -747,6 +755,18 @@ async function onClick(event) {
     dropPreview(act, button.dataset.key)
     return
   }
+  if (act === 'pick-character') {
+    event.preventDefault()
+    if (busy) return
+    const form = button.closest('form')
+    const input = form && form.elements.character_id
+    const id = String(button.dataset.id || '').trim()
+    if (!form || !input || !isCharacterId(id)) return
+    input.dataset.resolvedId = id
+    input.dataset.resolvedQuery = normalizeCharacterName(input.value)
+    checkCharacterField(form)
+    return
+  }
   if (busy) return
   if (act === 'like') {
     event.preventDefault()
@@ -805,7 +825,7 @@ function onInput(event) {
   const field = event.target
   if (!field || !field.form) return
   if (field.name === 'character_id') {
-    if (!busy) checkCharacterField(field.form)
+    if (!busy) scheduleCharacterCheck(field.form, field)
     return
   }
   if (!field.maxLength || field.maxLength < 0) return
@@ -841,6 +861,8 @@ async function submitPost(form) {
   let storyCard = null
   if (story) {
     if (!admin) return showAlert('캐릭터 스토리는 운영자만 쓸 수 있어요.')
+    clearTimeout(characterTimer)
+    characterNameGen += 1
     const gate = await checkCharacterField(form, { commit: true })
     if (!gate.ok) {
       if (gate.error) showAlert(gate.error)
@@ -1166,10 +1188,12 @@ function loadCardPool() {
         if (!res.ok) throw new Error('cards')
         const parsed = parseCardsCsv(await res.text())
         if (!parsed.ok) throw new Error('cards')
+        cardPool = parsed.cards
         return parsed.cards
       })
       .catch((error) => {
         cardPoolPromise = null
+        cardPool = null
         throw error
       })
   }
@@ -1214,13 +1238,50 @@ function storySaveError(error) {
   return safeErrorMessage(error)
 }
 
+function characterDigits(value) {
+  return String(value || '').trim().replace(/\s+/g, '')
+}
+
+function clearGeneratedTitle(form) {
+  const title = form.elements.title
+  if (title && title.readOnly) title.value = ''
+}
+
+function scheduleCharacterCheck(form, field) {
+  clearTimeout(characterTimer)
+  const token = ++characterNameGen
+  const raw = String(field.value || '').trim()
+  const digits = characterDigits(raw)
+  if (!raw || /^\d+$/.test(digits)) {
+    checkCharacterField(form)
+    return
+  }
+  const valueNow = field.value
+  const afterPool = (pool) => {
+    if (token !== characterNameGen || field.value !== valueNow) return
+    const match = pool ? matchCharactersByName(pool, valueNow) : { kind: 'none' }
+    if (match.kind === 'exact' || match.kind === 'choose') {
+      if (!busy) checkCharacterField(form)
+      return
+    }
+    characterTimer = setTimeout(() => {
+      if (token !== characterNameGen || busy || field.value !== valueNow) return
+      checkCharacterField(form)
+    }, CHARACTER_LOOKUP_DEBOUNCE)
+  }
+  if (cardPool) afterPool(cardPool)
+  else loadCardPool().then(afterPool).catch(() => afterPool(null))
+}
+
 async function checkCharacterField(form, opts) {
   const commit = !!(opts && opts.commit)
   const status = form.querySelector('[data-character-status]')
   const preview = form.querySelector('[data-character-preview]')
+  const picks = form.querySelector('[data-character-picks]')
   const input = form.elements.character_id
-  if (!status || !preview || !input) return { ok: false, error: '캐릭터 ID를 입력해 주세요.' }
+  if (!status || !preview || !input) return { ok: false, error: '캐릭터 아이디 또는 이름을 입력해 주세요.' }
   const raw = String(input.value || '').trim()
+  const digits = characterDigits(raw)
   const seq = ++characterSeq
   const stale = () => !commit && seq !== characterSeq
   const paintText = (message) => {
@@ -1231,80 +1292,173 @@ async function checkCharacterField(form, opts) {
   }
   const paintPreview = (card) => {
     if (stale()) return
-    preview.innerHTML = card ? storyCardHtml(card, raw, false) : ''
+    const id = card && isCharacterId(card.id) ? String(card.id).trim() : ''
+    preview.innerHTML = id ? storyCardHtml(card, id, false) : ''
     bindCardImages(preview)
   }
-  if (!isCharacterId(raw)) {
-    const message = raw ? '캐릭터 ID는 5자리 숫자예요.' : '캐릭터 ID를 입력해 주세요.'
-    paintText(raw.length >= 5 ? message : '')
-    if (!stale()) preview.replaceChildren()
-    return { ok: false, error: message }
+  const clearPicks = () => {
+    if (stale()) return
+    if (picks) {
+      picks.hidden = true
+      picks.replaceChildren()
+    }
+    input.setAttribute('aria-expanded', 'false')
   }
-  paintText('확인 중이에요.')
+  const paintPicks = (cards, selectedId) => {
+    if (stale() || !picks) return
+    picks.replaceChildren()
+    if (!cards.length) {
+      picks.hidden = true
+      input.setAttribute('aria-expanded', 'false')
+      return
+    }
+    cards.forEach((card) => {
+      const item = document.createElement('li')
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'cb-char-pick' + (String(card.id) === selectedId ? ' is-on' : '')
+      button.dataset.act = 'pick-character'
+      button.dataset.id = String(card.id)
+      button.setAttribute('role', 'option')
+      button.setAttribute('aria-selected', String(card.id) === selectedId ? 'true' : 'false')
+      button.textContent = characterLabel(card) || String(card.name || '')
+      item.append(button)
+      picks.append(item)
+    })
+    picks.hidden = false
+    input.setAttribute('aria-expanded', 'true')
+  }
+  const queryKey = normalizeCharacterName(raw)
+  if (input.dataset.resolvedQuery && input.dataset.resolvedQuery !== queryKey) {
+    delete input.dataset.resolvedId
+    delete input.dataset.resolvedQuery
+  }
+  const confirmCharacter = async (card, flags) => {
+    if (!(flags && flags.keepPicks)) clearPicks()
+    const id = String(card.id).trim()
+    paintText('확인 중이에요.')
+    const boardId = Number(form.dataset.board)
+    const currentId = Number(form.dataset.post)
+    if (!Number.isSafeInteger(boardId)) {
+      const message = '게시판 번호를 불러오지 못해서 확인할 수 없어요.'
+      paintText(message)
+      paintPreview(card)
+      return { ok: false, error: message }
+    }
+    let query = sb.from('posts').select('id,title').eq('board_id', boardId).eq('character_id', id).limit(1)
+    if (Number.isSafeInteger(currentId) && currentId > 0) query = query.neq('id', currentId)
+    const found = await query
+    if (stale()) return { ok: false, error: '' }
+    if (found.error) {
+      const message = /permission denied/i.test(String(found.error.message || ''))
+        ? '캐릭터 ID를 확인하거나 저장할 권한이 없어 등록할 수 없어요.'
+        : missingCharacterColumn(found.error)
+        ? '캐릭터 ID를 저장할 준비가 아직 안 됐어요.'
+        : '이미 등록됐는지 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'
+      paintText(message)
+      paintPreview(card)
+      return { ok: false, error: message }
+    }
+    const taken = found.data && found.data[0]
+    if (taken) {
+      if (!stale()) {
+        status.hidden = false
+        status.replaceChildren()
+        status.append(document.createTextNode(STORY_TAKEN_COPY))
+        status.append(document.createTextNode(' '))
+        const link = document.createElement('a')
+        link.href = postPath(form.dataset.game, 'story', taken.id)
+        link.textContent = storyTitle(card) || (taken.title ? String(taken.title) : '이 글 보기')
+        status.append(link)
+        paintPreview(card)
+      }
+      return { ok: false, error: STORY_TAKEN_COPY, taken: true }
+    }
+    paintText('')
+    paintPreview(card)
+    const title = form.elements.title
+    const generated = storyTitle(card)
+    if (title && generated && !stale()) {
+      title.value = generated
+      title.readOnly = true
+    }
+    return { ok: true, id, card }
+  }
+  if (/^\d+$/.test(digits)) {
+    clearPicks()
+    delete input.dataset.resolvedId
+    delete input.dataset.resolvedQuery
+    if (!isCharacterId(digits)) {
+      const message = '캐릭터 ID는 5자리 숫자예요.'
+      paintText(digits.length >= 5 ? message : '')
+      if (!stale()) preview.replaceChildren()
+      return { ok: false, error: message }
+    }
+    paintText('확인 중이에요.')
+    let pool
+    try {
+      pool = await loadCardPool()
+    } catch {
+      if (stale()) return { ok: false, error: '' }
+      const message = '캐릭터 목록을 불러오지 못해서 ID를 확인할 수 없어요.'
+      paintText(message)
+      if (!stale()) preview.replaceChildren()
+      return { ok: false, error: message }
+    }
+    if (stale()) return { ok: false, error: '' }
+    const card = pool.get(digits)
+    if (!card) {
+      const message = '카드 목록에 없는 캐릭터예요.'
+      paintText(message)
+      if (!stale()) preview.replaceChildren()
+      return { ok: false, error: message }
+    }
+    return confirmCharacter(card)
+  }
+  if (!raw) {
+    clearPicks()
+    delete input.dataset.resolvedId
+    delete input.dataset.resolvedQuery
+    paintText('')
+    if (!stale()) preview.replaceChildren()
+    return { ok: false, error: '캐릭터 아이디 또는 이름을 입력해 주세요.' }
+  }
   let pool
   try {
     pool = await loadCardPool()
   } catch {
     if (stale()) return { ok: false, error: '' }
-    const message = '캐릭터 목록을 불러오지 못해서 ID를 확인할 수 없어요.'
+    clearPicks()
+    const message = '캐릭터 목록을 불러오지 못해서 이름을 확인할 수 없어요.'
     paintText(message)
     if (!stale()) preview.replaceChildren()
     return { ok: false, error: message }
   }
   if (stale()) return { ok: false, error: '' }
-  const card = pool.get(raw)
-  if (!card) {
-    const message = '카드 목록에 없는 캐릭터예요.'
-    paintText(message)
+  const match = matchCharactersByName(pool, raw)
+  if (match.kind === 'exact' && match.cards[0]) {
+    clearPicks()
+    return confirmCharacter(match.cards[0])
+  }
+  if (match.kind === 'choose' || match.kind === 'partial') {
+    const selected = String(input.dataset.resolvedId || '')
+    const chosen = match.cards.find((card) => String(card.id) === selected) || null
+    paintPicks(match.cards, chosen ? String(chosen.id) : '')
+    if (chosen) return confirmCharacter(chosen, { keepPicks: true })
+    const message = match.kind === 'choose'
+      ? '같은 이름이 여러 등급이에요. 목록에서 골라 주세요.'
+      : '목록에서 캐릭터를 골라 주세요.'
+    paintText(match.kind === 'choose' || commit ? message : '')
     if (!stale()) preview.replaceChildren()
+    if (!stale()) clearGeneratedTitle(form)
     return { ok: false, error: message }
   }
-  const boardId = Number(form.dataset.board)
-  const currentId = Number(form.dataset.post)
-  if (!Number.isSafeInteger(boardId)) {
-    const message = '게시판 번호를 불러오지 못해서 확인할 수 없어요.'
-    paintText(message)
-    paintPreview(card)
-    return { ok: false, error: message }
-  }
-  let query = sb.from('posts').select('id,title').eq('board_id', boardId).eq('character_id', raw).limit(1)
-  if (Number.isSafeInteger(currentId) && currentId > 0) query = query.neq('id', currentId)
-  const found = await query
-  if (stale()) return { ok: false, error: '' }
-  if (found.error) {
-    const message = /permission denied/i.test(String(found.error.message || ''))
-      ? '캐릭터 ID를 확인하거나 저장할 권한이 없어 등록할 수 없어요.'
-      : missingCharacterColumn(found.error)
-      ? '캐릭터 ID를 저장할 준비가 아직 안 됐어요.'
-      : '이미 등록됐는지 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'
-    paintText(message)
-    paintPreview(card)
-    return { ok: false, error: message }
-  }
-  const taken = found.data && found.data[0]
-  if (taken) {
-    if (!stale()) {
-      status.hidden = false
-      status.replaceChildren()
-      status.append(document.createTextNode(STORY_TAKEN_COPY))
-      status.append(document.createTextNode(' '))
-      const link = document.createElement('a')
-      link.href = postPath(form.dataset.game, 'story', taken.id)
-      link.textContent = storyTitle(card) || (taken.title ? String(taken.title) : '이 글 보기')
-      status.append(link)
-      paintPreview(card)
-    }
-    return { ok: false, error: STORY_TAKEN_COPY, taken: true }
-  }
-  paintText('')
-  paintPreview(card)
-  const title = form.elements.title
-  const generated = storyTitle(card)
-  if (title && generated && !stale()) {
-    title.value = generated
-    title.readOnly = true
-  }
-  return { ok: true, id: raw, card }
+  clearPicks()
+  const message = '카드 목록에 없는 캐릭터예요.'
+  paintText(message)
+  if (!stale()) preview.replaceChildren()
+  if (!stale()) clearGeneratedTitle(form)
+  return { ok: false, error: message }
 }
 
 function bindAvatars(root) {
