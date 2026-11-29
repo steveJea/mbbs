@@ -31,7 +31,8 @@ import {
   isCharacterId,
   STORY_TAKEN_COPY,
   LIVE_CARD_CSV,
-  parseCardsCsv,
+  LIVE_NPC_CARD_CSV,
+  assembleCardPool,
   cardImageUrls,
   isCardImageSrc,
   storyCardHtml,
@@ -41,7 +42,7 @@ import {
   matchCharactersByName,
   isAvatarUrl,
   avatarInitial,
-} from './community-core.js?v=cb20261128a'
+} from './community-core.js?v=cb20261129a'
 
 const SUPABASE_URL = 'https://cuyqchmdcnsgzkwyclji.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_N3rWy8v7bsWu8CdgHJM0Hg_6dGqsKn-'
@@ -1180,16 +1181,26 @@ async function shareLink(url, title) {
   }
 }
 
+function loadNpcCardText() {
+  return fetch(LIVE_NPC_CARD_CSV, { credentials: 'omit', cache: 'no-store' })
+    .then(async (res) => (res.ok ? res.text() : ''))
+    .catch(() => '')
+}
+
 function loadCardPool() {
-  // Live player cards only. Do not fetch npc_cards.csv or the staging card host.
+  // Live host only. Read cards.csv and npc_cards.csv, then merge them.
+  // A shared id keeps the cards.csv row. If npc_cards.csv fails, player lookup still works.
+  // Do not use the staging card host.
   if (!cardPoolPromise) {
     cardPoolPromise = fetch(LIVE_CARD_CSV, { credentials: 'omit', cache: 'no-store' })
       .then(async (res) => {
         if (!res.ok) throw new Error('cards')
-        const parsed = parseCardsCsv(await res.text())
-        if (!parsed.ok) throw new Error('cards')
-        cardPool = parsed.cards
-        return parsed.cards
+        const playerText = await res.text()
+        const npcText = await loadNpcCardText()
+        const assembled = assembleCardPool(playerText, npcText)
+        if (!assembled.ok) throw new Error('cards')
+        cardPool = assembled.cards
+        return assembled.cards
       })
       .catch((error) => {
         cardPoolPromise = null
