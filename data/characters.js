@@ -1,6 +1,12 @@
 /* 캐릭터 도감 데이터 — violenceroyale.com 공개 캐릭터 기준.
-   grade: N R HR SR UR MR / cls: fire(불) wind(바람) ice(얼음) dark(DARK) light(빛) abyss(ABYSS) */
+   grade: N R HR SR UR MR LR / cls: fire(불) wind(바람) ice(얼음) dark(DARK) light(빛) abyss(ABYSS) void(VOID) */
 window.VR_CHARACTERS = [
+ {
+  "img": "char-10334.webp",
+  "name": "장서아",
+  "grade": "LR",
+  "cls": "void"
+ },
  {
   "img": "char-10060.webp",
   "name": "김성진",
@@ -20,6 +26,12 @@ window.VR_CHARACTERS = [
   "cls": "abyss"
  },
  {
+  "img": "char-10335.webp",
+  "name": "장서현",
+  "grade": "MR",
+  "cls": "abyss"
+ },
+ {
   "img": "char-10322.webp",
   "name": "임규리",
   "grade": "UR",
@@ -30,6 +42,12 @@ window.VR_CHARACTERS = [
   "name": "정아람",
   "grade": "UR",
   "cls": "ice"
+ },
+ {
+  "img": "char-10440.webp",
+  "name": "하지혜",
+  "grade": "UR",
+  "cls": "wind"
  },
  {
   "img": "char-10024.webp",
@@ -72,6 +90,12 @@ window.VR_CHARACTERS = [
   "name": "민홍기",
   "grade": "SR",
   "cls": "fire"
+ },
+ {
+  "img": "char-10127.webp",
+  "name": "박인영",
+  "grade": "SR",
+  "cls": "light"
  },
  {
   "img": "char-10213.webp",
@@ -122,6 +146,12 @@ window.VR_CHARACTERS = [
   "cls": "ice"
  },
  {
+  "img": "char-10267.webp",
+  "name": "유가을",
+  "grade": "HR",
+  "cls": "ice"
+ },
+ {
   "img": "char-10442.webp",
   "name": "한겨울",
   "grade": "HR",
@@ -146,6 +176,12 @@ window.VR_CHARACTERS = [
   "cls": "wind"
  },
  {
+  "img": "char-10367.webp",
+  "name": "정지선",
+  "grade": "R",
+  "cls": "ice"
+ },
+ {
   "img": "char-10466.webp",
   "name": "황예은",
   "grade": "R",
@@ -168,5 +204,11 @@ window.VR_CHARACTERS = [
   "name": "반지아",
   "grade": "N",
   "cls": "wind"
+ },
+ {
+  "img": "char-10355.webp",
+  "name": "정미선",
+  "grade": "N",
+  "cls": "ice"
  }
 ];
