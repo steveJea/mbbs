@@ -24,6 +24,7 @@ export const STORY_BOARD_SLUG = 'story'
 export const STORY_TAKEN_COPY = '이미 등록된 캐릭터예요'
 export const LIVE_CARD_ORIGIN = 'https://tcg.mbbs.kr'
 export const LIVE_CARD_CSV = LIVE_CARD_ORIGIN + '/data/cards.csv'
+export const LIVE_NPC_CARD_CSV = LIVE_CARD_ORIGIN + '/data/npc_cards.csv'
 
 const GRADES = {
   NORMAL: { code: 'N', ko: '노멀', css: 'n' },
@@ -42,6 +43,7 @@ const CLASS_CSS = {
   DARK: 'dark',
   LIGHT: 'light',
   ABYSS: 'abyss',
+  VOID: 'void',
 }
 
 const ROLES = {
@@ -343,11 +345,30 @@ function cardNumber(value) {
   return Number.isSafeInteger(n) ? n : null
 }
 
+const CARD_HEADER_ALIAS = {
+  id: 'id',
+  name: 'name',
+  region: 'region',
+  grade: 'grade',
+  class: 'class',
+  attribute: 'attribute',
+  power: 'power',
+  hp: 'HP',
+  atk: 'ATK',
+  def: 'DEF',
+  cost: 'cost',
+}
+
+function canonicalCardHeader(name) {
+  const raw = String(name || '').trim()
+  return CARD_HEADER_ALIAS[raw.toLowerCase()] || raw
+}
+
 export function parseCardsCsv(text) {
   const table = parseCsv(text)
   const cards = new Map()
   if (!table.length) return { ok: false, error: 'empty', cards }
-  const header = table[0].map((cell) => String(cell || '').trim())
+  const header = table[0].map((cell) => canonicalCardHeader(cell))
   const idx = {}
   header.forEach((name, i) => { idx[name] = i })
   const required = ['id', 'name', 'region', 'grade', 'class', 'attribute', 'power', 'HP', 'ATK', 'DEF', 'cost']
@@ -370,6 +391,38 @@ export function parseCardsCsv(text) {
       cost: cardNumber(line[idx.cost]),
     })
   }
+  if (!cards.size) return { ok: false, error: 'empty', cards }
+  return { ok: true, cards }
+}
+
+/* cards.csv wins when the same id is in both files. npc_cards.csv adds an `npc`
+   column and may use different header case; parseCardsCsv maps the shared columns. */
+export function mergeCardPools(primary, extra) {
+  const cards = new Map()
+  const put = (card, id) => {
+    const key = String(id || (card && card.id) || '').trim()
+    if (!isCharacterId(key) || !card) return
+    cards.set(key, card)
+  }
+  if (primary && typeof primary.forEach === 'function') primary.forEach((card, id) => put(card, id))
+  if (extra && typeof extra.forEach === 'function') {
+    extra.forEach((card, id) => {
+      const key = String(id || (card && card.id) || '').trim()
+      if (!cards.has(key)) put(card, id)
+    })
+  }
+  return cards
+}
+
+export function assembleCardPool(playerText, npcText) {
+  const parsed = parseCardsCsv(playerText)
+  if (!parsed.ok) return { ok: false, error: parsed.error || 'cards', cards: parsed.cards }
+  let extra = new Map()
+  if (npcText != null && String(npcText).trim()) {
+    const npc = parseCardsCsv(npcText)
+    if (npc.ok) extra = npc.cards
+  }
+  const cards = mergeCardPools(parsed.cards, extra)
   if (!cards.size) return { ok: false, error: 'empty', cards }
   return { ok: true, cards }
 }
@@ -541,7 +594,7 @@ export function storyCardHtml(card, characterId, failed) {
   const grade = card ? gradeInfo(card.grade) : null
   const code = card ? classCode(card.class) : ''
   const css = card ? classCss(card.class) : ''
-  const gradeClass = grade && /^(n|r|hr|sr|ur|mr)$/.test(grade.css) ? ' class="gr gr-' + grade.css + '"' : ''
+  const gradeClass = grade && /^(n|r|hr|sr|ur|mr|lr)$/.test(grade.css) ? ' class="gr gr-' + grade.css + '"' : ''
   const gradeHtml = grade && grade.code ? '<em' + gradeClass + '>[' + esc(grade.code) + ']</em> ' : ''
   const classHtml = code ? ' · <span' + (css ? ' class="el el-' + css + '"' : '') + '>' + esc(code) + '</span>' : ''
   const bits = card ? [grade && grade.ko, roleLabel(card.attribute), displayRegion(card.region)].filter(Boolean) : []
