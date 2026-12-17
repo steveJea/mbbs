@@ -27,9 +27,9 @@
 <link rel="stylesheet" href="minigames.css?v=094a2feb2aa0">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mbbs.kr/#website","url":"https://mbbs.kr/","name":"MBBS.KR","description":"MBBS.KR은 VR 브루탈 시티의 플레이어 허브입니다. 게임 허브와 미니게임, 소식판, 캐릭터 도감을 한곳에서 만나 보세요.","inLanguage":"ko-KR","publisher":{"@id":"https://entincode.co.kr/#organization"}},{"@type":"Organization","@id":"https://entincode.co.kr/#organization","name":"Ent.incode","url":"https://entincode.co.kr/","sameAs":["https://violenceroyale.com/","https://entincode.co.kr/"]}]}</script>
 </head><body>
-<script src="/assets/nav-minigames.js?v=csp1"></script>
+<script src="/assets/nav-minigames.js?v=nav2"></script>
 <header class="nav"><a class="brand" href="#top"><img src="assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
-<nav><a href="#games">게임</a><a href="/community">게시판</a><a href="#news">소식</a><a href="#dex">도감</a></nav></header>
+<nav><a href="#news">소식</a><a href="#games">게임</a><a href="/community">게시판</a><a href="#dex">도감</a></nav></header>
 <section class="hero" id="top">
 <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster-landscape.webp" aria-hidden="true"></video>
 <div class="hero-in">
@@ -40,6 +40,12 @@
 </div>
 <script src="/assets/hero-video.js?v=herofix1"></script>
 </section>
+
+<section class="sec dark" id="news"><div class="wrap">
+<p class="kicker">NEWS BOARD</p><h2>소식판</h2>
+<div class="tabs" id="newsTabs"><button data-t="all" class="on">전체</button><button data-t="update">업데이트</button><button data-t="event">이벤트</button><button data-t="patch">패치노트</button></div>
+<ul class="news" id="newsList"></ul>
+<p class="news-all"><a class="btn ghost" href="/news/">소식 · 개발자 노트 전체 보기 →</a></p></div></section>
 
 <section class="sec" id="games"><div class="wrap">
 <p class="kicker">GAME HUB</p><h2>지금 플레이</h2>
@@ -53,12 +59,6 @@
 <div class="more">
  <a href="https://www.youtube.com/@mbbs_music" target="_blank" rel="noopener"><img src="img/yt_btn.webp" alt="" loading="lazy"><span>YouTube 채널</span></a>
 </div></div></section>
-
-<section class="sec dark" id="news"><div class="wrap">
-<p class="kicker">NEWS BOARD</p><h2>소식판</h2>
-<div class="tabs" id="newsTabs"><button data-t="all" class="on">전체</button><button data-t="update">업데이트</button><button data-t="event">이벤트</button><button data-t="patch">패치노트</button></div>
-<ul class="news" id="newsList"></ul>
-<p class="news-all"><a class="btn ghost" href="/news/">소식 · 개발자 노트 전체 보기 →</a></p></div></section>
 
 <section class="sec" id="dex"><div class="wrap">
 <p class="kicker">CHARACTER DEX</p><h2>캐릭터 도감</h2>

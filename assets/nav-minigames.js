@@ -5,6 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
   a.href = '/minigames';
   a.textContent = '미니게임';
   var news = n.querySelector('a[href="#news"]');
-  if (news) n.insertBefore(a, news);
+  if (news) n.insertBefore(a, news.nextSibling);
   else n.appendChild(a);
 });
