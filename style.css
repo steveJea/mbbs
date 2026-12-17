@@ -111,3 +111,5 @@ button.cc:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 @media(max-width:640px){.mg-grid{grid-template-columns:1fr}.mg-body{padding:.9rem .9rem 1rem}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.hero-video{display:none}.mg-card,.mg-tab,.plat,.btn,.more a{transition:none}.mg-card:hover,.btn:hover,.more a:hover{transform:none}}
 img{-webkit-user-drag:none;-webkit-touch-callout:none}
+.ft-links a{color:inherit}.ft-links span{color:var(--mut);opacity:.7}
+.news-all{margin:1.4rem 0 0;text-align:center}

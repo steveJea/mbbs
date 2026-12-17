@@ -29,5 +29,20 @@
     <lastmod>2026-11-25</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://mbbs.kr/news/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mbbs.kr/about</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://mbbs.kr/contact</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.4</priority>
+  </url>
   <!-- mbbs.kr에 추가 페이지가 있다면 여기에 -->
 </urlset>
