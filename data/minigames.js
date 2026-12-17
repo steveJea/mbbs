@@ -31,12 +31,13 @@
     },
     {
       id: "othello",
-      title: "VR 오델로",
+      title: "어비스 게이트 오셀로",
       category: "versus",
-      description: "여섯 명의 스킬로 판을 뒤집는 VR 오델로",
+      description: "안전지대 귀족들 vs 배척지 소녀들, 10명의 SD 캐릭터와 필살기로 즐기는 전략 오셀로.",
       image: "assets/img/mg-othello.webp",
       platforms: [
         { type: "telegram", url: "https://t.me/abyss_othello_bot", public: true },
+        { type: "web", url: "https://vr-othello.pages.dev", public: true },
         { type: "toss", url: TOSS_OTHELLO_URL, public: true }
       ]
     },
@@ -68,7 +69,8 @@
       description: "VR 캐릭터 22장이 오늘의 운세를 알려준다",
       image: "assets/img/mg-tarot.webp",
       platforms: [
-        { type: "telegram", url: "https://t.me/VR_tarot_bot/play", public: true }
+        { type: "telegram", url: "https://t.me/VR_tarot_bot/play", public: true },
+        { type: "web", url: "https://vr-tarot.pages.dev", public: true }
       ]
     },
     {
