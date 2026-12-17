@@ -113,10 +113,15 @@ button.cc:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .ft-links a{color:inherit}.ft-links span{color:var(--mut);opacity:.7}
 .news-all{margin:1.4rem 0 0;text-align:center}
-.share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1.6rem 0 .2rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
-.share-bar .share-label{font-weight:900;font-size:.88rem;color:#ddd;margin-right:.3rem}
-.share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.4rem .95rem;border:1px solid var(--line);border-radius:999px;background:#141416;color:#eee;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:none;transition:border-color .15s,color .15s}
-.share-btn:hover{border-color:var(--red2,var(--red));color:#fff}
+.share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:1.6rem 0 .2rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:14px;background:#ffffff08}
+.share-bar .share-label{font-weight:900;font-size:.85rem;color:#bbb;margin-right:.25rem;letter-spacing:.02em}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:#161618;color:#ddd;cursor:pointer;text-decoration:none;transition:border-color .15s,color .15s,background .15s,transform .15s}
+.share-btn svg{width:18px;height:18px;display:block;pointer-events:none}
+.share-btn.share-x svg{width:16px;height:16px}
+.share-btn:hover{border-color:var(--red2,var(--red));color:#fff;background:#1f1f22;transform:translateY(-1px)}
 .share-btn:focus-visible{outline:2px solid var(--red2,var(--red));outline-offset:2px}
 .share-btn.is-done{border-color:var(--red);background:var(--red);color:#fff}
+.share-btn.is-fail{border-color:#888}
+.share-feedback{display:none;font-size:.82rem;font-weight:700;color:#fff;pointer-events:none;white-space:nowrap;margin-left:-.1rem}
+.share-feedback.is-show{display:inline}
 .share-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
