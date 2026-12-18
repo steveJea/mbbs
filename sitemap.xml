@@ -15,6 +15,16 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://mbbs.kr/news/devnote-ag-20261218</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mbbs.kr/news/devnote-mog-20261218</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mbbs.kr/news/devnote-ag-20261217</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.6</priority>
@@ -41,7 +51,7 @@
   </url>
   <url>
     <loc>https://mbbs.kr/news/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
