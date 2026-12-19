@@ -25,7 +25,21 @@ main.page{padding:6.5rem 0 4rem}
 .links a{min-height:44px}
 @media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
 </style>
-</head><body>
+<style id="ag-coming-soon-css">/* 어비스게이트 오픈 준비 중 (차주 정식 오픈 시 이 블록과 data-launch-href 처리된 링크를 원래대로 복원) */
+.ag-soon,.ag-soon *{cursor:default!important}
+a.btn.ag-soon,a.cta.ag-soon{background:#3a3a3a!important;color:#cfcfcf!important;transform:none!important}
+a.ec.ag-soon:hover{transform:none;border-color:#ffffff1a;box-shadow:none}
+a.ec.ag-soon:hover .ec-bg{transform:none}
+a.ec.ag-soon .ec-cta,a.ec.ag-soon:hover .ec-cta{background:#3a3a3a;color:#cfcfcf}
+a.ec.ag-soon:hover .ec-cta i{transform:none}
+a.feat.ag-soon{cursor:default}
+a.link-arrow.ag-soon{border-bottom-style:dashed}
+a.link-arrow.ag-soon::after{content:none}
+span.ag-soon{color:inherit;text-decoration:none}
+a.ag-soon:not(.btn):not(.cta):not(.feat):not(.ec){text-decoration:none!important;opacity:.7}
+a.feat.ag-soon .btn.red{background:#3a3a3a!important;border-color:#3a3a3a!important;box-shadow:none!important;color:#cfcfcf!important}
+a.btn.ghost.ag-soon{background:transparent!important;color:#aaa!important;border-color:#555!important}
+</style></head><body>
 <header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
 <nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
 <main class="sec page"><div class="wrap">
@@ -43,7 +57,7 @@ main.page{padding:6.5rem 0 4rem}
 <section class="block" id="address">
 <h2>🌐 새 주소</h2>
 <ul>
-<li>게임 공식 주소가 <a href="https://ag.violenceroyale.com" target="_blank" rel="noopener">https://ag.violenceroyale.com</a> 으로 바뀝니다. 기존 tcg.mbbs.kr 도 당분간 그대로 열립니다.</li>
+<li>게임 공식 주소가 <!-- ag-coming-soon: 원래 링크 https://ag.violenceroyale.com --><span class="ag-soon" data-launch-href="https://ag.violenceroyale.com">https://ag.violenceroyale.com</span><!-- /ag-coming-soon --> 으로 바뀝니다. 기존 tcg.mbbs.kr 도 당분간 그대로 열립니다.</li>
 <li>로그인 계정의 진행도·재화·보유 인재·설정은 새 주소에서도 그대로입니다. 비로그인 게스트 기록은 주소별로 따로 저장되니 로그인 후 이용을 권장합니다.</li>
 </ul>
 </section>
