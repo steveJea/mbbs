@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 어비스 게이트 — 아케이드 신규 캐릭터 43종 &amp; 대규모 업데이트 준비 완료 (12월 19일) — MBBS.KR</title>
+<meta name="description" content="어비스 게이트 아케이드 신규 캐릭터 43종과 도감 개편, 스킬 보이스 v2 리뉴얼, 증표 v2·영혼석 상점 등 오늘 밤 적용을 앞둔 대규모 업데이트 준비 소식과 정식 등급 의무표시·스토어 출시 준비를 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-ag-20261219">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-ag-20261219">
+<meta property="og:title" content="[개발자 노트] 어비스 게이트 — 아케이드 신규 캐릭터 43종 &amp; 대규모 업데이트 준비 완료 (12월 19일) — MBBS.KR">
+<meta property="og:description" content="어비스 게이트 아케이드 신규 캐릭터 43종과 도감 개편, 스킬 보이스 v2 리뉴얼, 증표 v2·영혼석 상점 등 오늘 밤 적용을 앞둔 대규모 업데이트 준비 소식과 정식 등급 의무표시·스토어 출시 준비를 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261219.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 어비스 게이트 — 아케이드 신규 캐릭터 43종 &amp; 대규모 업데이트 준비 완료 (12월 19일) — MBBS.KR">
+<meta name="twitter:description" content="어비스 게이트 아케이드 신규 캐릭터 43종과 도감 개편, 스킬 보이스 v2 리뉴얼, 증표 v2·영혼석 상점 등 오늘 밤 적용을 앞둔 대규모 업데이트 준비 소식과 정식 등급 의무표시·스토어 출시 준비를 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261219.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 어비스 게이트 — 아케이드 신규 캐릭터 43종 &amp; 대규모 업데이트 준비 완료 (12월 19일)</h1>
+<p class="when">2026년 12월 19일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261219.webp" width="1280" height="722" alt="어비스 게이트 스토어 피처 그래픽. 붉은 조명의 고딕 복도에서 와인잔을 든 임유리와 「어비스게이트 / VIOLENCE ROYALE : THE ABYSS GATE」 타이틀">
+</figure>
+
+<section class="block" id="intro">
+<h2>🌙 오늘 밤, 대규모 업데이트를 앞두고</h2>
+<ul>
+<li>어비스 게이트가 <strong>오늘(12월 19일) 밤 10시</strong> 대규모 업데이트를 앞두고 <strong>최종 준비를 마쳤어요</strong>.</li>
+<li>새 캐릭터와 새로워진 목소리, 성장·수집 콘텐츠까지 한 번에 만나보실 수 있도록 마지막 점검을 진행하고 있습니다. 곧 정식 서버에서 적용될 예정이에요.</li>
+</ul>
+</section>
+
+<section class="block" id="arcade">
+<h2>🃏 아케이드 신규 캐릭터 43종 대거 추가 &amp; 도감 개편</h2>
+<ul>
+<li><strong>아케이드 모드</strong>에 <strong>신규 캐릭터 43종</strong>이 도감과 게임 데이터에 대거 추가됩니다.</li>
+<li>도감은 <strong>등급별 탭</strong>으로 정리돼, 원하는 등급의 캐릭터를 훨씬 편하게 찾아볼 수 있어요.</li>
+<li>새로운 얼굴들과 함께 아케이드 전투의 재미도 한층 풍성해질 거예요.</li>
+</ul>
+</section>
+
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261219-ingame.webp" width="928" height="808" alt="어비스 게이트 인재 소환 화면과 UR 김기림 카드 획득 화면" loading="lazy">
+<figcaption>왼쪽: 인재 소환 화면 · 오른쪽: UR 카드 획득 화면</figcaption>
+</figure>
+
+<section class="block" id="voice">
+<h2>🎙️ 스킬 보이스 v2 대규모 리뉴얼</h2>
+<ul>
+<li><strong>영어·일본어 스킬 보이스 314종</strong>을 전면 업그레이드했어요.</li>
+<li>스킬이 발동될 때 함께 나오는 <strong>한글 자막</strong>과 스킬 연출의 완성도도 함께 높였습니다.</li>
+<li>일부 캐릭터의 장식은 우리만의 <strong>오리지널 디자인</strong>으로 새로 다듬었어요.</li>
+</ul>
+</section>
+
+<section class="block" id="growth">
+<h2>💠 신규 성장·수집 콘텐츠 — 증표 v2 · 영혼석 상점 · 거래소 정비</h2>
+<ul>
+<li><strong>증표(시질) v2</strong>: 증표를 소환하고, 성장시키고, 해제하는 새로운 시스템을 준비했어요.</li>
+<li><strong>영혼석 상점</strong>이 새로 추가돼 모은 영혼석을 알차게 쓸 수 있어요.</li>
+<li><strong>거래소</strong>는 운영 규칙을 정비해 더 쾌적하게 이용할 수 있도록 다듬었습니다.</li>
+<li>캐릭터를 모으고 키우는 흐름이 더 자연스럽고 즐거워질 거예요.</li>
+</ul>
+</section>
+
+<section class="block" id="rating">
+<h2>🛡️ 정식 등급분류 의무표시 적용 &amp; 스토어 출시 준비</h2>
+<ul>
+<li>어제(12월 18일) 받은 <strong>청소년이용불가</strong> 등급(내용정보: 폭력성, 등급분류번호 <strong>제 GC-CC-NP-261218-018 호</strong>)에 맞춰, 게임 내 <strong>의무표시 3종</strong>과 <strong>성인 인증 흐름</strong>을 정비했어요.</li>
+<li>임유리 버전의 <strong>새 스토어 피처 그래픽</strong>도 제작을 마치는 등, 스토어 출시 준비를 본격적으로 진행하고 있습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>이번 대규모 업데이트는 <strong>준비가 완료된 상태</strong>이며, 오늘 밤 10시 정식 서버 적용을 앞두고 있어요. 적용이 끝나면 다시 소식 전해 드릴게요.</li>
+</ul>
+</section>
+
+<section class="block" id="play">
+<h2>🔗 직접 해보기</h2>
+<ul>
+<li>어비스 게이트 플레이: <a href="https://ag.violenceroyale.com" target="_blank" rel="noopener">https://ag.violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="https://ag.violenceroyale.com" target="_blank" rel="noopener">어비스 게이트 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
