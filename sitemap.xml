@@ -15,6 +15,11 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://mbbs.kr/news/devnote-ag-20261220</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mbbs.kr/news/devnote-ag-20261219</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.6</priority>
@@ -61,7 +66,7 @@
   </url>
   <url>
     <loc>https://mbbs.kr/news/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <priority>0.7</priority>
   </url>
   <url>

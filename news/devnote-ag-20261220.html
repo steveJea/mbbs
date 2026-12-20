@@ -1,0 +1,129 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 어비스 게이트 — 새 고화질 로그인 인트로 &amp; 더 편해진 모바일 플레이 (12월 20일)</title>
+<meta name="description" content="PC 로그인 화면을 새 고화질 인트로 영상으로 교체하고, 모바일 세로 모드 고정, 공식 고화질 이용등급 표시와 스토리 연출 마감, 정식 오픈을 앞둔 상점·결제 막바지 준비 소식을 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-ag-20261220">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-ag-20261220">
+<meta property="og:title" content="[개발자 노트] 어비스 게이트 — 새 고화질 로그인 인트로 &amp; 더 편해진 모바일 플레이 (12월 20일)">
+<meta property="og:description" content="PC 로그인 화면을 새 고화질 인트로 영상으로 교체하고, 모바일 세로 모드 고정, 공식 고화질 이용등급 표시와 스토리 연출 마감, 정식 오픈을 앞둔 상점·결제 막바지 준비 소식을 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261220.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 어비스 게이트 — 새 고화질 로그인 인트로 &amp; 더 편해진 모바일 플레이 (12월 20일)">
+<meta name="twitter:description" content="PC 로그인 화면을 새 고화질 인트로 영상으로 교체하고, 모바일 세로 모드 고정, 공식 고화질 이용등급 표시와 스토리 연출 마감, 정식 오픈을 앞둔 상점·결제 막바지 준비 소식을 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261220.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 어비스 게이트 — 아케이드 신규 캐릭터 43종 &amp; 대규모 업데이트 준비 완료 (12월 19일)</h1>
+<p class="when">2026년 12월 20일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261220.webp" width="1280" height="720" alt="새로워진 어비스 게이트 PC 로그인 배경 인트로 영상의 한 장면. 붉은 촛불이 켜진 고딕풍 홀의 벨벳 소파에 앉은 푸른 머리 캐릭터 주위로 빛나는 붉은 궤적이 휘감겨 있다">
+<figcaption>새로워진 PC 로그인 배경 고화질 인트로 영상의 한 장면</figcaption>
+</figure>
+
+<section class="block" id="intro">
+<h2>🌙 정식 오픈을 앞두고, 마지막 다듬기</h2>
+<ul>
+<li>안녕하세요, 어비스 게이트 개발팀입니다. 오늘은 정식 오픈을 앞두고 <strong>게임을 처음 만나는 순간의 인상</strong>과 <strong>플레이 중 느끼는 편안함</strong>을 중심으로 다듬은 내용을 전해 드려요.</li>
+<li>어비스 게이트는 차주 정식 오픈을 목표로 결제·상점 세팅까지 마무리하는 단계에 있습니다. 조금만 기다려 주세요!</li>
+</ul>
+</section>
+
+<section class="block" id="login">
+<h2>🎬 PC 로그인 화면, 새 고화질 인트로 영상으로 전면 교체</h2>
+<ul>
+<li>게임에 접속하면 가장 먼저 마주하는 <strong>PC 로그인 화면의 배경 영상</strong>을 새로운 <strong>고화질 인트로 영상</strong>으로 바꿨어요.</li>
+<li>더 선명해진 화면과 풍부한 연출 덕분에 로그인하는 순간부터 어비스 게이트의 세계관에 자연스럽게 빠져들 수 있습니다.</li>
+<li>첫인상이 좋아지면 게임 전체에 대한 기대감도 커지니까요. 접속하실 때 한 번 눈여겨봐 주세요.</li>
+</ul>
+</section>
+
+<section class="block" id="mobile">
+<h2>📱 모바일 세로 모드 고정으로 더 편해진 한 손 플레이</h2>
+<ul>
+<li>스마트폰으로 플레이하는 동안 화면이 <strong>의도치 않게 가로로 돌아가던 불편함</strong>을 줄이기 위해 <strong>세로 모드</strong>를 안정적으로 고정했어요.</li>
+<li>이동 중이나 누워서 플레이할 때도 화면이 흔들리지 않아, 한 손으로도 훨씬 편안하게 조작할 수 있습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="rating">
+<h2>🛡️ 공식 고화질 이용등급 표시 &amp; 스토리 연출 마감</h2>
+<ul>
+<li>정식 등급분류필증 기준에 맞춘 <strong>고화질 청소년이용불가 등급·폭력성 아이콘</strong>으로 교체하고, 화면 <strong>우측 상단</strong>의 배치를 깔끔하게 다듬었어요.</li>
+<li><strong>스토리 리플레이</strong>에서 보이는 캐릭터 초상화와 <strong>챕터 4</strong> 연출도 세세하게 손봐 완성도를 끌어올렸습니다.</li>
+<li>다시 보는 이야기까지 처음 볼 때처럼 몰입하실 수 있도록 작은 부분까지 챙겼어요.</li>
+</ul>
+</section>
+
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261220-shop.webp" width="1280" height="1280" alt="어비스 게이트 유료 상품 안내 페이지. 시즌패스 상품별 가격과 구성, 구매 한도가 정리되어 있다" loading="lazy">
+<figcaption>로그인 없이 확인할 수 있는 유료 상품 안내 페이지</figcaption>
+</figure>
+
+<section class="block" id="shop">
+<h2>💠 정식 오픈을 앞둔 상점·결제 막바지 준비</h2>
+<ul>
+<li><strong>영혼석·심연석 상점</strong>의 구성을 정리하고, 상품 안내와 <strong>확률형 아이템 확률 공개</strong> 체계를 정비했어요.</li>
+<li>상품의 가격과 구성, 확률 정보를 누구나 미리 확인할 수 있도록 안내 페이지를 마련해, 더 투명하고 안심하고 이용할 수 있게 준비하고 있습니다.</li>
+<li>안전한 정식 결제 서비스를 위한 <strong>심사와 행정 절차도 모두 접수</strong>를 마쳤어요. 심사가 마무리되는 대로 정식 오픈 소식으로 찾아뵙겠습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>어비스 게이트는 정식 오픈을 앞두고 <strong>마지막 다듬기</strong>를 진행 중입니다. 새로운 소식은 이곳 소식 페이지를 통해 가장 먼저 전해 드릴게요.</li>
+</ul>
+</section>
+
+<section class="block" id="links">
+<h2>🔗 소식 더 보기</h2>
+<ul>
+<li>어비스 게이트 개발자 노트 모아보기: <a href="/news/">https://mbbs.kr/news/</a></li>
+<li>바이올런스 로얄 세계관 · 게임 소개: <a href="https://violenceroyale.com" target="_blank" rel="noopener">https://violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+<a class="btn ghost" href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
