@@ -1,0 +1,113 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 어비스 게이트 — 게임 용어 '카드'로 통일 &amp; 공정한 경쟁·거래 환경 정비 (12월 21일)</title>
+<meta name="description" content="어비스 게이트 게임 내 메뉴와 안내 문구를 카드 소환·카드 목록 등 카드 중심으로 통일하고, 순위·보상·거래소에서 운영·테스트 계정을 분리해 공정한 경쟁·거래 환경을 정비했으며, 원스토어 등급이 정식 청소년이용불가 등급과 일치하도록 반영을 마친 소식을 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-ag-20261221">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-ag-20261221">
+<meta property="og:title" content="[개발자 노트] 어비스 게이트 — 게임 용어 '카드'로 통일 &amp; 공정한 경쟁·거래 환경 정비 (12월 21일)">
+<meta property="og:description" content="어비스 게이트 게임 내 메뉴와 안내 문구를 카드 소환·카드 목록 등 카드 중심으로 통일하고, 순위·보상·거래소에서 운영·테스트 계정을 분리해 공정한 경쟁·거래 환경을 정비했으며, 원스토어 등급이 정식 청소년이용불가 등급과 일치하도록 반영을 마친 소식을 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261221.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 어비스 게이트 — 게임 용어 '카드'로 통일 &amp; 공정한 경쟁·거래 환경 정비 (12월 21일)">
+<meta name="twitter:description" content="어비스 게이트 게임 내 메뉴와 안내 문구를 카드 소환·카드 목록 등 카드 중심으로 통일하고, 순위·보상·거래소에서 운영·테스트 계정을 분리해 공정한 경쟁·거래 환경을 정비했으며, 원스토어 등급이 정식 청소년이용불가 등급과 일치하도록 반영을 마친 소식을 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261221.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 어비스 게이트 — 게임 용어 '카드'로 통일 &amp; 공정한 경쟁·거래 환경 정비 (12월 21일)</h1>
+<p class="when">2026년 12월 21일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261221.webp" width="1280" height="720" alt="어비스 게이트 소환 화면 두 장면. 왼쪽은 보랏빛 균열이 갈라진 던전 복도를 배경으로 한 일반 소환 화면, 오른쪽은 소환 결과로 등장한 카드">
+<figcaption>왼쪽: 일반 소환 화면 · 오른쪽: 소환 결과 카드</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>🌙 정식 오픈을 앞두고, 더 직관적이고 공정하게</h2>
+<ul>
+<li>안녕하세요, 어비스 게이트 개발팀입니다. 오늘은 정식 오픈을 앞두고 <strong>게임 용어를 더 알기 쉽게 정리</strong>하고, <strong>모두가 공정하게 겨루고 거래할 수 있는 환경</strong>을 다듬은 소식, 그리고 <strong>스토어 출시 준비</strong> 소식을 전해 드려요.</li>
+</ul>
+</section>
+
+<section class="block" id="terms">
+<h2>🃏 게임 전반 용어를 '카드'로 통일</h2>
+<ul>
+<li>어비스 게이트는 카드를 모으고 키워 가는 게임인 만큼, 게임 곳곳의 표현도 한눈에 이해되도록 정리했어요.</li>
+<li>게임 내 메뉴와 안내 문구를 <strong>'카드 소환'</strong>, <strong>'카드 목록'</strong>처럼 <strong>'카드'</strong> 중심으로 깔끔하게 통일했습니다.</li>
+<li>처음 오신 분도 어떤 메뉴에서 무엇을 할 수 있는지 더 쉽게 파악하실 수 있을 거예요.</li>
+</ul>
+</section>
+
+<section class="block" id="fair">
+<h2>⚖️ 공정한 경쟁·거래 환경 정비</h2>
+<ul>
+<li><strong>PvP 매칭과 시즌 랭킹</strong>, <strong>아케이드·시련의 탑·스토리·조직 레이드</strong>의 순위와 보상, 그리고 <strong>거래소</strong> 전체에서 운영·테스트용 계정이 자동으로 분리되도록 정비했어요.</li>
+<li>이제 순위표와 거래소에서는 <strong>일반 플레이어끼리만</strong> 겨루고 거래하게 되어, 노력한 만큼 정당하게 순위와 보상을 받을 수 있습니다.</li>
+<li>이번 정비는 테스트 서버에 먼저 적용했으며, 점검을 마친 뒤 실서버에도 반영할 예정이에요.</li>
+</ul>
+</section>
+
+<section class="block" id="store">
+<h2>🛡️ 원스토어 19세 등급, 정식 등급과 일치 완료</h2>
+<ul>
+<li>원스토어의 IARC 등급이 게임콘텐츠등급분류위원회(GCRB)에서 받은 정식 <strong>청소년이용불가(폭력성)</strong> 등급분류필증(제 GC-CC-NP-261218-018 호)과 일치하도록 <strong>공식 반영이 완료</strong>되었어요.</li>
+<li>등급 정보가 스토어마다 똑같이 맞춰지면서, 스토어 출시 준비가 한층 매끄러워졌습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>어비스 게이트는 정식 오픈을 앞두고 <strong>마지막 준비</strong>를 이어 가고 있습니다. 새로운 소식은 이곳 소식 페이지를 통해 가장 먼저 전해 드릴게요.</li>
+</ul>
+</section>
+
+<section class="block" id="links">
+<h2>🔗 소식 더 보기</h2>
+<ul>
+<li>어비스 게이트 개발자 노트 모아보기: <a href="/news/">https://mbbs.kr/news/</a></li>
+<li>바이올런스 로얄 세계관 · 게임 소개: <a href="https://violenceroyale.com" target="_blank" rel="noopener">https://violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+<a class="btn ghost" href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
