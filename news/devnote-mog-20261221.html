@@ -1,0 +1,116 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 마스터 오브 갱스터즈 — 모바일 세로 전용 대개편! 넓어진 전장 &amp; 한 손 엄지 존 (12월 21일) — MBBS.KR</title>
+<meta name="description" content="마스터 오브 갱스터즈를 스마트폰 한 손 플레이에 맞춘 세로 전용 화면으로 개편했습니다. 미니맵을 덜어내고 상단 상태 바를 한 줄로 줄여 전장이 넓어졌고, 하단 액션 시트·카드 트레이·퀵 버튼을 엄지 영역에 맞춰 정리했습니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-mog-20261221">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-mog-20261221">
+<meta property="og:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 모바일 세로 전용 대개편! 넓어진 전장 &amp; 한 손 엄지 존 (12월 21일) — MBBS.KR">
+<meta property="og:description" content="마스터 오브 갱스터즈를 스마트폰 한 손 플레이에 맞춘 세로 전용 화면으로 개편했습니다. 미니맵을 덜어내고 상단 상태 바를 한 줄로 줄여 전장이 넓어졌고, 하단 액션 시트·카드 트레이·퀵 버튼을 엄지 영역에 맞춰 정리했습니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261221.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 모바일 세로 전용 대개편! 넓어진 전장 &amp; 한 손 엄지 존 (12월 21일) — MBBS.KR">
+<meta name="twitter:description" content="마스터 오브 갱스터즈를 스마트폰 한 손 플레이에 맞춘 세로 전용 화면으로 개편했습니다. 미니맵을 덜어내고 상단 상태 바를 한 줄로 줄여 전장이 넓어졌고, 하단 액션 시트·카드 트레이·퀵 버튼을 엄지 영역에 맞춰 정리했습니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261221.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 마스터 오브 갱스터즈 — 모바일 세로 전용 대개편! 넓어진 전장 &amp; 한 손 엄지 존 (12월 21일)</h1>
+<p class="when">2026년 12월 21일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20261221.webp" width="1280" height="720" alt="마스터 오브 갱스터즈 세로 전용 전투 화면. 왼쪽은 스마트폰 꽉 찬 세로 화면, 오른쪽은 PC에서 중앙 세로 프레임으로 표시된 같은 전투 화면. 상단 상태 바는 한 줄로 정리되고 우측 상단에 확대·축소·본거지 버튼이 모여 있다">
+<figcaption>왼쪽: 스마트폰 세로 화면 · 오른쪽: PC에서도 중앙 세로 프레임으로 동일하게 표시</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>📱 스마트폰 한 손 플레이에 딱 맞춘 세로 전용 화면</h2>
+<ul>
+<li>안녕하세요, 마스터 오브 갱스터즈 개발팀입니다. 오늘은 모바일에서 더 편하고 시원하게 즐길 수 있도록 진행한 <strong>세로 전용 1단계 대개편</strong> 소식을 전해 드려요.</li>
+</ul>
+</section>
+
+<section class="block" id="portrait">
+<h2>📲 모바일 세로 전용 1단계 대개편</h2>
+<ul>
+<li>스마트폰 <strong>한 손 플레이</strong>에 100% 맞춘 <strong>세로 전용 화면</strong>으로 개편했습니다.</li>
+<li>모바일에서는 화면을 꽉 채운 세로 화면으로, PC에서 접속해도 <strong>중앙의 세로 프레임</strong>으로 표시돼 어디서나 같은 화면 비율과 조작감을 느낄 수 있어요.</li>
+<li>이번 개편은 테스트 서버에 먼저 적용해 확인하고 있습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="hud">
+<h2>🔭 HUD 슬림화 &amp; 넓어진 전장 시야</h2>
+<ul>
+<li>화면을 가리던 <strong>미니맵을 덜어내고</strong>, 확대·축소·본거지 버튼을 <strong>우측 상단</strong>으로 깔끔하게 모았어요.</li>
+<li>상단 상태 바도 <strong>한 줄로 슬림하게</strong> 정리해, 전장이 훨씬 시원하게 보입니다.</li>
+</ul>
+</section>
+
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20261221-ux.webp" width="1200" height="760" alt="마스터 오브 갱스터즈 세로 화면의 하단 조작 영역. 왼쪽은 유닛 선택 시 뜨는 하단 액션 시트와 유닛 정보, 오른쪽은 하단 신규 모집 카드 트레이. 두 화면 모두 우측 하단에 다음 유닛 퀵 버튼이 있다" loading="lazy">
+<figcaption>왼쪽: 유닛 선택 시 하단 액션 시트 · 오른쪽: 소환 시 하단 카드 트레이</figcaption>
+</figure>
+
+<section class="block" id="thumb">
+<h2>👍 하단 엄지 존 통일</h2>
+<ul>
+<li>유닛을 선택하면 <strong>하단 액션 시트</strong>, 소환할 때는 <strong>하단 카드 트레이</strong>가 나타나요.</li>
+<li>우측 하단의 <strong>「다음 유닛 / 턴 종료」 퀵 버튼</strong>과 서로 겹치지 않도록 배치해, 한 손 엄지가 닿는 영역 안에서 모든 조작이 자연스럽게 이어집니다.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>이번 세로 전용 개편은 현재 테스트 서버에서 검증 중이에요. 검증을 마친 뒤 실서버에 반영할 예정입니다.</li>
+</ul>
+</section>
+
+<section class="block" id="play">
+<h2>🔗 직접 해보기</h2>
+<ul>
+<li>마스터 오브 갱스터즈 플레이: <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">https://mg.violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
