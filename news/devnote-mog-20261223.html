@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 마스터 오브 갱스터즈 — [본부] 세로 드롭다운 메뉴 &amp; 빠른 소환 카드 줄 개편 (12월 23일)</title>
+<meta name="description" content="마스터 오브 갱스터즈 [본부] 버튼을 세로 드롭다운 메뉴로 개편하고, 하단 좌우 스크롤 카드 줄과 빠른 소환, 모집 가능 유닛 우선 정렬, 모바일 브라우저 당겨서 새로고침 방지를 적용한 소식을 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-mog-20261223">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-mog-20261223">
+<meta property="og:title" content="[개발자 노트] 마스터 오브 갱스터즈 — [본부] 세로 드롭다운 메뉴 &amp; 빠른 소환 카드 줄 개편 (12월 23일)">
+<meta property="og:description" content="마스터 오브 갱스터즈 [본부] 버튼을 세로 드롭다운 메뉴로 개편하고, 하단 좌우 스크롤 카드 줄과 빠른 소환, 모집 가능 유닛 우선 정렬, 모바일 브라우저 당겨서 새로고침 방지를 적용한 소식을 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261223.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 마스터 오브 갱스터즈 — [본부] 세로 드롭다운 메뉴 &amp; 빠른 소환 카드 줄 개편 (12월 23일)">
+<meta name="twitter:description" content="마스터 오브 갱스터즈 [본부] 버튼을 세로 드롭다운 메뉴로 개편하고, 하단 좌우 스크롤 카드 줄과 빠른 소환, 모집 가능 유닛 우선 정렬, 모바일 브라우저 당겨서 새로고침 방지를 적용한 소식을 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261223.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 마스터 오브 갱스터즈 — [본부] 세로 드롭다운 메뉴 &amp; 빠른 소환 카드 줄 개편 (12월 23일)</h1>
+<p class="when">2026년 12월 23일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20261223.webp" width="1280" height="720" alt="마스터 오브 갱스터즈 모바일 전투 화면 3컷. 왼쪽은 [본부] 버튼 아래로 신규 모집·인재풀·보스 스킬이 세로로 펼쳐진 드롭다운 메뉴, 가운데는 하단에 열린 신규 모집 좌우 스크롤 카드 줄, 오른쪽은 카드를 탭해 배치할 칸이 표시된 배치 모드">
+<figcaption>왼쪽: [본부] 세로 드롭다운 · 가운데: 좌우 스크롤 카드 줄 · 오른쪽: 탭 배치 모드</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>🏰 본부 메뉴를 더 빠르고 깔끔하게</h2>
+<ul>
+<li>안녕하세요, 마스터 오브 갱스터즈 개발팀입니다. 오늘은 전투 중 <strong>유닛을 모집하고 배치하는 과정</strong>을 훨씬 빠르고 편하게 만든 <strong>[본부] 메뉴 개편</strong> 소식을 전해 드려요.</li>
+</ul>
+</section>
+
+<section class="block" id="dropdown">
+<h2>📂 [본부] 세로 드롭다운 메뉴 개편</h2>
+<ul>
+<li><strong>[본부]</strong> 버튼을 누르면 바로 아래로 <strong>신규 모집 · 인재풀 · 보스 스킬</strong> 메뉴가 <strong>세로로 깔끔하게</strong> 펼쳐집니다.</li>
+<li>다시 누르거나 <strong>빈 맵을 탭</strong>하면 메뉴가 즉시 접혀, <strong>전장 시야를 가리지 않아요</strong>.</li>
+</ul>
+</section>
+
+<section class="block" id="strip">
+<h2>🃏 하단 좌우 스크롤 카드 줄 &amp; 빠른 소환</h2>
+<ul>
+<li><strong>신규 모집</strong>이나 <strong>인재풀</strong>을 열면(맵의 <strong>아군 본부 타일</strong>을 눌러도 똑같이 열립니다) 버튼 아래쪽에 <strong>좌우로 부드럽게 넘기는 유닛 카드 줄</strong>이 열립니다.</li>
+<li>원하는 카드를 <strong>탭하거나 드래그</strong>하면 바로 전장에 배치할 수 있어요.</li>
+</ul>
+</section>
+
+<section class="block" id="sort">
+<h2>⚡ 모집 가능 유닛 우선 정렬</h2>
+<ul>
+<li>현재 보유한 <strong>상납금</strong>과 <strong>등급 한도</strong>로 <strong>지금 바로 소환할 수 있는 유닛</strong>을 <strong>등급 순</strong>으로 앞쪽에 먼저 보여 줍니다.</li>
+<li>조건이 부족한 유닛은 뒤로 자동 정리되어, <strong>전투 중 판단이 훨씬 빨라졌어요</strong>.</li>
+</ul>
+</section>
+
+<section class="block" id="refresh">
+<h2>📲 모바일 브라우저 당겨서 새로고침 방지</h2>
+<ul>
+<li>스마트폰에서 전장을 아래로 끌어 내리다 <strong>실수로 페이지가 새로고침</strong>되던 불편을 막았습니다.</li>
+<li><strong>세로 작전 지도 스크롤</strong>과 <strong>카드 가로 스와이프</strong>는 그대로 부드럽게 동작해요.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>이번 [본부] 메뉴와 소환 개선은 테스트 서버에 먼저 적용해 검증하고 있어요. 검증을 마치는 대로 곧 실서버에도 반영할 예정입니다.</li>
+</ul>
+</section>
+
+<section class="block" id="play">
+<h2>🔗 직접 해보기</h2>
+<ul>
+<li>마스터 오브 갱스터즈 플레이: <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">https://mg.violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
