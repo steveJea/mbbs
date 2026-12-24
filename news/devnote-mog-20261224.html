@@ -1,0 +1,114 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 마스터 오브 갱스터즈 — 전투 연출 &amp; 타격감 1단계 대규모 업그레이드 (12월 24일)</title>
+<meta name="description" content="마스터 오브 갱스터즈 실전 전투 효과음 8종 전면 리뉴얼, 무기·공격 타입별 맞춤 타격 연출, 크리티컬과 막타(KO) 피니시 및 카메라 펀치 연출로 전투 연출과 타격감을 1단계 대규모 업그레이드한 소식을 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-mog-20261224">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-mog-20261224">
+<meta property="og:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 전투 연출 &amp; 타격감 1단계 대규모 업그레이드 (12월 24일)">
+<meta property="og:description" content="마스터 오브 갱스터즈 실전 전투 효과음 8종 전면 리뉴얼, 무기·공격 타입별 맞춤 타격 연출, 크리티컬과 막타(KO) 피니시 및 카메라 펀치 연출로 전투 연출과 타격감을 1단계 대규모 업그레이드한 소식을 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261224.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 전투 연출 &amp; 타격감 1단계 대규모 업그레이드 (12월 24일)">
+<meta name="twitter:description" content="마스터 오브 갱스터즈 실전 전투 효과음 8종 전면 리뉴얼, 무기·공격 타입별 맞춤 타격 연출, 크리티컬과 막타(KO) 피니시 및 카메라 펀치 연출로 전투 연출과 타격감을 1단계 대규모 업그레이드한 소식을 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261224.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 마스터 오브 갱스터즈 — 전투 연출 &amp; 타격감 1단계 대규모 업그레이드 (12월 24일)</h1>
+<p class="when">2026년 12월 24일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20261224.webp" width="1280" height="720" alt="마스터 오브 갱스터즈 모바일 전투 화면 3컷. 왼쪽은 크리티컬 타격 연출, 가운데는 붉은 예고 표시와 함께 펼쳐지는 보스 광역 스킬, 오른쪽은 K.O. 임팩트와 크리티컬 피해 숫자가 표시된 막타 피니시">
+<figcaption>왼쪽: 크리티컬 타격 · 가운데: 보스 광역 스킬 폭발 · 오른쪽: K.O. 막타 피니시</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>💥 전투가 더 묵직하고 시원해졌어요</h2>
+<ul>
+<li>안녕하세요, 마스터 오브 갱스터즈 개발팀입니다. 오늘은 전투의 손맛을 확 끌어올린 <strong>전투 연출 &amp; 타격감 1단계 대규모 업그레이드</strong> 소식을 전해 드려요.</li>
+</ul>
+</section>
+
+<section class="block" id="sfx">
+<h2>🔊 실전 전투 효과음 8종 전면 리뉴얼</h2>
+<ul>
+<li><strong>둔기·주먹 타격, 칼 베기, 총성, 크리티컬 굉음, KO 막타, 보스 스킬 발동·폭발, 회피</strong>까지 총 <strong>8종</strong>의 전투 효과음을 <strong>묵직한 사운드</strong>로 전면 교체했습니다.</li>
+<li>연타할 때도 <strong>기계처럼 똑같이 반복되지 않도록</strong> 미세한 톤 변화를 더해 <strong>타격감</strong>을 살렸어요.</li>
+</ul>
+</section>
+
+<section class="block" id="weaponfx">
+<h2>⚔️ 무기·공격 타입별 맞춤 타격 연출</h2>
+<ul>
+<li><strong>주먹·둔기</strong>: 충격파 링과 밀림 반동으로 묵직한 타격을 표현합니다.</li>
+<li><strong>칼·날붙이</strong>: 사선으로 번쩍이는 베기 섬광이 지나갑니다.</li>
+<li><strong>총기·원거리</strong>: 총구 섬광과 함께 날아가는 발광 탄환 궤적이 보이며, <strong>연발</strong>도 지원합니다.</li>
+<li><strong>보스 광역 스킬</strong>: 전장이 잠시 어두워지고 <strong>붉은 예고선</strong>이 나타난 뒤, 범위 전체가 <strong>동시에 폭발</strong>합니다.</li>
+<li>이제 어떤 무기로 공격하는지 <strong>눈으로도 확연히</strong> 구분할 수 있어요.</li>
+</ul>
+</section>
+
+<section class="block" id="finish">
+<h2>🎯 크리티컬 &amp; 막타(KO) 피니시 + 카메라 펀치</h2>
+<ul>
+<li><strong>크리티컬</strong>이 터지는 순간 짧은 <strong>히트스톱</strong>(순간 정지)과 함께 <strong>화면 플래시 · 카메라 흔들림</strong>이 들어가 결정타의 쾌감을 살렸습니다.</li>
+<li>적을 쓰러뜨리는 <strong>막타</strong> 순간에는 <strong>다크 비네트</strong>와 함께 적이 튕겨 나가며, 강렬한 <strong>K.O.</strong> 임팩트 버스트가 터집니다.</li>
+<li>이 연출은 <strong>전투 화면 ON/OFF 양쪽 모두</strong> 적용되며, 연출이 끝나면 카메라는 <strong>원래 위치로 매끄럽게 복귀</strong>합니다.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>이번 전투 연출 &amp; 타격감 업그레이드는 <strong>테스트 서버에 먼저 적용</strong>해 검증하고 있어요. 검증을 마치는 대로 <strong>곧 실서버에도 반영</strong>할 예정입니다.</li>
+</ul>
+</section>
+
+<section class="block" id="play">
+<h2>🔗 직접 해보기</h2>
+<ul>
+<li>마스터 오브 갱스터즈 플레이: <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">https://mg.violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
