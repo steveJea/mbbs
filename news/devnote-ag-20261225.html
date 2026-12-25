@@ -1,0 +1,114 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 어비스 게이트 — 전투 아나운서 여성 보이스 88종 &amp; 쿼드라킬·펜타킬 콜아웃, 「파우스트」 최종 다듬기 (12월 25일)</title>
+<meta name="description" content="어비스 게이트에 여성 전투 아나운서 보이스 88종을 더하고 설정에서 남성·여성 아나운서를 고를 수 있게 했으며, 쿼드라킬·펜타킬 전용 콜아웃과 오픈 기념 이벤트 「파우스트」의 모바일 배너 스와이프·엔딩 영상 연결·스토리 일러스트 12컷 디테일 보정 소식을 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-ag-20261225">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-ag-20261225">
+<meta property="og:title" content="[개발자 노트] 어비스 게이트 — 전투 아나운서 여성 보이스 88종 &amp; 쿼드라킬·펜타킬 콜아웃, 「파우스트」 최종 다듬기 (12월 25일)">
+<meta property="og:description" content="어비스 게이트에 여성 전투 아나운서 보이스 88종을 더하고 설정에서 남성·여성 아나운서를 고를 수 있게 했으며, 쿼드라킬·펜타킬 전용 콜아웃과 오픈 기념 이벤트 「파우스트」의 모바일 배너 스와이프·엔딩 영상 연결·스토리 일러스트 12컷 디테일 보정 소식을 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261225.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 어비스 게이트 — 전투 아나운서 여성 보이스 88종 &amp; 쿼드라킬·펜타킬 콜아웃, 「파우스트」 최종 다듬기 (12월 25일)">
+<meta name="twitter:description" content="어비스 게이트에 여성 전투 아나운서 보이스 88종을 더하고 설정에서 남성·여성 아나운서를 고를 수 있게 했으며, 쿼드라킬·펜타킬 전용 콜아웃과 오픈 기념 이벤트 「파우스트」의 모바일 배너 스와이프·엔딩 영상 연결·스토리 일러스트 12컷 디테일 보정 소식을 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261225.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 어비스 게이트 — 전투 아나운서 여성 보이스 88종 &amp; 쿼드라킬·펜타킬 콜아웃, 「파우스트」 최종 다듬기 (12월 25일)</h1>
+<p class="when">2026년 12월 25일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261225.webp" width="1280" height="720" alt="어비스 게이트 오픈 기념 이벤트 「파우스트」 스토리 일러스트 3컷. 왼쪽은 깨진 가족 사진, 가운데는 거울 앞에 선 인물, 오른쪽은 거대한 그림자 앞의 두 인물">
+<figcaption>오픈 기념 이벤트 「파우스트」 스토리 일러스트</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>🎙️ 전투의 순간을 목소리로 더 짜릿하게</h2>
+<ul>
+<li>안녕하세요, 어비스 게이트 개발팀입니다. 오늘은 전투 아나운서에 <strong>여성 보이스</strong>를 더하고, 연속 제압의 쾌감을 살려 주는 <strong>쿼드라킬·펜타킬 콜아웃</strong>을 준비한 소식과, 오픈 기념 이벤트 <strong>「파우스트」</strong>의 최종 다듬기 소식을 전해 드려요.</li>
+</ul>
+</section>
+
+<section class="block" id="voice">
+<h2>🎧 전투 아나운서 여성 보이스 88종 추가 &amp; 남/여 선택</h2>
+<ul>
+<li>기존 <strong>남성 아나운서</strong>에 더해, 새롭게 <strong>여성 아나운서 보이스 88종</strong>을 추가했습니다.</li>
+<li><strong>설정 화면</strong>에서 원하는 아나운서 목소리(<strong>남성 · 여성</strong>)를 취향대로 고를 수 있어요.</li>
+<li>전투의 흐름을 알려 주는 아나운서 목소리를 내 스타일에 맞게 바꿔 즐겨 보세요.</li>
+</ul>
+</section>
+
+<section class="block" id="multikill">
+<h2>🔥 쿼드라킬·펜타킬 아나운서 콜아웃 추가</h2>
+<ul>
+<li>연달아 상대를 제압하는 짜릿한 순간을 살려 주는 <strong>쿼드라킬 · 펜타킬</strong> 전용 아나운서 콜아웃을 더했습니다.</li>
+<li>연속 제압이 이어질수록 아나운서의 외침이 전투의 쾌감을 한층 끌어올려 줄 거예요.</li>
+</ul>
+</section>
+
+<section class="block" id="faust">
+<h2>🎭 오픈 기념 이벤트 「파우스트」 최종 다듬기</h2>
+<ul>
+<li>이벤트 스토리 배너를 모바일에서 부드럽게 넘길 수 있는 <strong>좌우 스와이프</strong> 방식으로 개편했습니다.</li>
+<li>스페셜 스토리 <strong>챕터별 엔딩 영상</strong> 연결을 마쳤습니다.</li>
+<li>스토리 일러스트 <strong>12컷</strong>의 디테일 보정도 마쳤어요.</li>
+<li>이번 「파우스트」 다듬기는 <strong>테스트 서버에 먼저 적용</strong>했으며, 정식 오픈 때 함께 만나보실 수 있습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>어비스 게이트는 정식 오픈을 앞두고 전투 연출과 이벤트 콘텐츠의 마지막 다듬기를 이어 가고 있습니다. 새로운 소식은 이곳 소식 페이지를 통해 가장 먼저 전해 드릴게요.</li>
+</ul>
+</section>
+
+<section class="block" id="links">
+<h2>🔗 소식 더 보기</h2>
+<ul>
+<li>어비스 게이트 개발자 노트 모아보기: <a href="/news/">https://mbbs.kr/news/</a></li>
+<li>바이올런스 로얄 세계관 · 게임 소개: <a href="https://violenceroyale.com" target="_blank" rel="noopener">https://violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+<a class="btn ghost" href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
