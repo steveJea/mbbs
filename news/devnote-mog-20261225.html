@@ -1,0 +1,110 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 마스터 오브 갱스터즈 — 인게임 우편함·쿠폰 코드 &amp; 7일 출석부·일일 미션 신설 (12월 25일)</title>
+<meta name="description" content="마스터 오브 갱스터즈에 개별·일괄 수령이 가능한 인게임 우편함과 쿠폰 입력 탭, 7일 누적 출석부, 일일 미션 4종과 전체 완료 보너스를 새로 마련하고, PVP 조직 계급 휘장 배지 5종과 우편함·출석부·일일 미션 로비 아이콘 3종 아트워크를 완성한 소식을 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-mog-20261225">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-mog-20261225">
+<meta property="og:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 인게임 우편함·쿠폰 코드 &amp; 7일 출석부·일일 미션 신설 (12월 25일)">
+<meta property="og:description" content="마스터 오브 갱스터즈에 개별·일괄 수령이 가능한 인게임 우편함과 쿠폰 입력 탭, 7일 누적 출석부, 일일 미션 4종과 전체 완료 보너스를 새로 마련하고, PVP 조직 계급 휘장 배지 5종과 우편함·출석부·일일 미션 로비 아이콘 3종 아트워크를 완성한 소식을 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261225.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 인게임 우편함·쿠폰 코드 &amp; 7일 출석부·일일 미션 신설 (12월 25일)">
+<meta name="twitter:description" content="마스터 오브 갱스터즈에 개별·일괄 수령이 가능한 인게임 우편함과 쿠폰 입력 탭, 7일 누적 출석부, 일일 미션 4종과 전체 완료 보너스를 새로 마련하고, PVP 조직 계급 휘장 배지 5종과 우편함·출석부·일일 미션 로비 아이콘 3종 아트워크를 완성한 소식을 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261225.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 마스터 오브 갱스터즈 — 인게임 우편함·쿠폰 코드 &amp; 7일 출석부·일일 미션 신설 (12월 25일)</h1>
+<p class="when">2026년 12월 25일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20261225.webp" width="1280" height="720" alt="마스터 오브 갱스터즈 PVP 조직 계급 휘장 5종(행동대장·중간보스·조직 간부·구역 보스·언더월드 킹)과 우편함·출석부·일일 미션 로비 아이콘 3종, 7일 누적 출석부와 일일 미션 화면">
+<figcaption>왼쪽: PVP 조직 계급 휘장 5종과 로비 아이콘 3종 · 오른쪽: 7일 누적 출석부와 일일 미션</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>🎁 매일 접속하는 재미, 보상 받는 즐거움</h2>
+<ul>
+<li>안녕하세요, 마스터 오브 갱스터즈 개발팀입니다. 오늘은 이벤트 보상과 기념 선물을 받아 볼 수 있는 <strong>인게임 우편함 · 쿠폰 코드</strong>, 매일 들르고 싶어지는 <strong>7일 누적 출석부 · 일일 미션</strong>, 그리고 새롭게 완성한 <strong>PVP 계급 휘장과 로비 아이콘</strong> 소식을 전해 드려요.</li>
+</ul>
+</section>
+
+<section class="block" id="mailbox">
+<h2>📬 인게임 우편함 &amp; 쿠폰 코드 시스템 신설</h2>
+<ul>
+<li>받은 보상을 <strong>하나씩</strong> 또는 <strong>한 번에</strong> 받을 수 있는 <strong>우편함</strong>을 새로 마련했습니다.</li>
+<li>우편함 안에 <strong>쿠폰 입력 탭</strong>도 함께 두어, 앞으로 다양한 이벤트 보상과 기념 선물을 손쉽게 받아 보실 수 있어요.</li>
+</ul>
+</section>
+
+<section class="block" id="daily">
+<h2>📅 신규 7일 누적 출석부 &amp; 일일 미션</h2>
+<ul>
+<li>하루 한 번 접속만 해도 <strong>7일간 누적 보상</strong>을 받을 수 있는 <strong>출석부</strong>를 추가했습니다.</li>
+<li><strong>출석 · 스테이지 · 소환 · PVP</strong> 플레이에 맞춰 자동으로 집계되는 <strong>일일 미션 4종</strong>과, 미션을 모두 마치면 받는 <strong>전체 완료 보너스</strong>도 함께 준비했어요.</li>
+</ul>
+</section>
+
+<section class="block" id="art">
+<h2>🏅 PVP 조직 계급 휘장 배지 5종 &amp; 로비 아이콘 3종 아트워크 완성</h2>
+<ul>
+<li><strong>행동대장 · 중간보스 · 조직 간부 · 구역 보스 · 언더월드 킹</strong>으로 이어지는 <strong>5단계 PVP 계급 휘장 배지</strong>를 새롭게 제작했습니다.</li>
+<li><strong>먹색 · 금테 · 밀랍 봉인</strong> 콘셉트의 <strong>우편함 · 출석부 · 일일 미션</strong> 로비 아이콘 3종도 함께 완성했어요.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>이번 우편함 · 출석부 · 일일 미션과 새 아트워크는 <strong>테스트 서버에 먼저 적용</strong>해 검증하고 있어요. 검증을 마치는 대로 <strong>곧 실서버에도 반영</strong>할 예정입니다.</li>
+</ul>
+</section>
+
+<section class="block" id="play">
+<h2>🔗 직접 해보기</h2>
+<ul>
+<li>마스터 오브 갱스터즈 플레이: <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">https://mg.violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
