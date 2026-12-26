@@ -1,0 +1,113 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 어비스 게이트 — 카드 소환 화면 전면 리뉴얼 &amp; 전투 타깃 지정 일괄공격, 갤러리 MR·LR 스킬 일러스트 (12월 26일)</title>
+<meta name="description" content="어비스 게이트 카드 소환 화면에 움직이는 2D NPC와 다크 우드 타로 테이블 구도를 도입한 전면 리뉴얼, 전투 중 타깃 지정 일괄공격과 별 2개 이상 소탕 규칙, 갤러리에서 MR·LR 등급 카드 7명의 3:4 스킬 일러스트 31장을 감상하는 기능 소식을 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-ag-20261226">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-ag-20261226">
+<meta property="og:title" content="[개발자 노트] 어비스 게이트 — 카드 소환 화면 전면 리뉴얼 &amp; 전투 타깃 지정 일괄공격, 갤러리 MR·LR 스킬 일러스트 (12월 26일)">
+<meta property="og:description" content="어비스 게이트 카드 소환 화면에 움직이는 2D NPC와 다크 우드 타로 테이블 구도를 도입한 전면 리뉴얼, 전투 중 타깃 지정 일괄공격과 별 2개 이상 소탕 규칙, 갤러리에서 MR·LR 등급 카드 7명의 3:4 스킬 일러스트 31장을 감상하는 기능 소식을 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261226.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 어비스 게이트 — 카드 소환 화면 전면 리뉴얼 &amp; 전투 타깃 지정 일괄공격, 갤러리 MR·LR 스킬 일러스트 (12월 26일)">
+<meta name="twitter:description" content="어비스 게이트 카드 소환 화면에 움직이는 2D NPC와 다크 우드 타로 테이블 구도를 도입한 전면 리뉴얼, 전투 중 타깃 지정 일괄공격과 별 2개 이상 소탕 규칙, 갤러리에서 MR·LR 등급 카드 7명의 3:4 스킬 일러스트 31장을 감상하는 기능 소식을 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261226.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 어비스 게이트 — 카드 소환 화면 전면 리뉴얼 &amp; 전투 타깃 지정 일괄공격, 갤러리 MR·LR 스킬 일러스트 (12월 26일)</h1>
+<p class="when">2026년 12월 26일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261226.webp" width="1280" height="720" alt="어비스 게이트 갤러리 MR·LR 스킬 일러스트 3장. 왼쪽은 빛줄기 아래 날개를 펼친 캐릭터, 가운데는 노을빛 보호막 앞으로 손을 뻗은 캐릭터, 오른쪽은 보랏빛 에너지를 손끝으로 다루는 캐릭터">
+<figcaption>갤러리에서 크게 감상할 수 있는 MR·LR 스킬 일러스트</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>🃏 카드를 만나는 순간부터, 전투의 손맛까지</h2>
+<ul>
+<li>안녕하세요, 어비스 게이트 개발팀입니다. 오늘은 <strong>카드 소환 화면의 전면 리뉴얼</strong>, 전투 중 <strong>타깃 지정 일괄공격</strong>과 <strong>소탕 규칙 정리</strong>, 그리고 갤러리에서 감상할 수 있게 된 <strong>MR·LR 스킬 일러스트</strong> 소식을 전해 드려요.</li>
+</ul>
+</section>
+
+<section class="block" id="summon">
+<h2>🔮 카드 소환 화면 전면 리뉴얼 — 움직이는 2D NPC &amp; 타로 테이블 구도</h2>
+<ul>
+<li><strong>프리미엄 카드 소환</strong>(김희원), <strong>일반 소환</strong>(이혜경), <strong>스페셜 소환</strong>(하지혜)에 생동감 있게 움직이는 <strong>2D NPC</strong>와 <strong>다크 우드 타로 테이블</strong> 구도를 도입했습니다.</li>
+<li><strong>10연 뽑기 결과</strong>가 한 화면에 깔끔하게 들어오도록 배치를 다듬었어요.</li>
+<li><strong>심연석 상점 버튼</strong>과 <strong>배너 좌우 스와이프 전환</strong>도 모바일에서 한 손으로 편하게 조작할 수 있도록 개선했습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="battle">
+<h2>🎯 전투 타깃 지정 일괄공격 &amp; 2성 이상 소탕 규칙</h2>
+<ul>
+<li>전투 중 <strong>적 카드나 본진을 탭</strong>하면 우선 공격할 타깃을 지정하고, 그 대상에게 <strong>일괄공격</strong>을 날릴 수 있도록 개선했습니다.</li>
+<li>카드를 <strong>길게 누르면</strong> 카드 상세 정보를 확인할 수 있어요.</li>
+<li><strong>일반 스토리</strong>와 <strong>스페셜 스테이지</strong>는 <strong>별 2개 이상</strong>으로 클리어했을 때 <strong>소탕</strong> 기능이 열리도록 규칙을 명확히 정리했습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="gallery">
+<h2>🖼️ 갤러리 MR·LR 스킬 일러스트 31장 감상 기능</h2>
+<ul>
+<li>갤러리에서 <strong>MR·LR 등급 카드 7명</strong>의 스킬을 누르면, <strong>3:4 고화질 스킬 일러스트 31장</strong>을 크게 감상할 수 있게 되었습니다.</li>
+<li>전투 중의 <strong>전용 스킬 영상</strong>과 <strong>컷인 연출</strong>은 지금처럼 그대로 유지됩니다.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>어비스 게이트는 정식 오픈을 앞두고 카드 소환과 전투, 갤러리 감상의 즐거움을 차근차근 다듬고 있습니다. 새로운 소식은 이곳 소식 페이지를 통해 가장 먼저 전해 드릴게요.</li>
+</ul>
+</section>
+
+<section class="block" id="links">
+<h2>🔗 소식 더 보기</h2>
+<ul>
+<li>어비스 게이트 개발자 노트 모아보기: <a href="/news/">https://mbbs.kr/news/</a></li>
+<li>바이올런스 로얄 세계관 · 게임 소개: <a href="https://violenceroyale.com" target="_blank" rel="noopener">https://violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+<a class="btn ghost" href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
