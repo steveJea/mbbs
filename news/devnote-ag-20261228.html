@@ -1,0 +1,121 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 어비스 게이트 — 스토리 출전 카드 선택 화면 개선 &amp; EX 합성 안전장치, 거래소 전용 배경음악 (12월 28일)</title>
+<meta name="description" content="어비스 게이트 테스트 서버에서 스토리 출전 카드 선택 화면을 상단 전체 출전 슬롯 바로 정리하고, 키워 둔 EX 카드가 합성 재료로 사라지지 않도록 EX 합성 안전장치를 넣었습니다. 거래소 전용 배경음악 추가와 레벨업 문구 표시 수정 소식도 함께 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-ag-20261228">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-ag-20261228">
+<meta property="og:title" content="[개발자 노트] 어비스 게이트 — 스토리 출전 카드 선택 화면 개선 &amp; EX 합성 안전장치, 거래소 전용 배경음악 (12월 28일)">
+<meta property="og:description" content="어비스 게이트 테스트 서버에서 스토리 출전 카드 선택 화면을 상단 전체 출전 슬롯 바로 정리하고, 키워 둔 EX 카드가 합성 재료로 사라지지 않도록 EX 합성 안전장치를 넣었습니다. 거래소 전용 배경음악 추가와 레벨업 문구 표시 수정 소식도 함께 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261228.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 어비스 게이트 — 스토리 출전 카드 선택 화면 개선 &amp; EX 합성 안전장치, 거래소 전용 배경음악 (12월 28일)">
+<meta name="twitter:description" content="어비스 게이트 테스트 서버에서 스토리 출전 카드 선택 화면을 상단 전체 출전 슬롯 바로 정리하고, 키워 둔 EX 카드가 합성 재료로 사라지지 않도록 EX 합성 안전장치를 넣었습니다. 거래소 전용 배경음악 추가와 레벨업 문구 표시 수정 소식도 함께 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261228.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 어비스 게이트 — 스토리 출전 카드 선택 화면 개선 &amp; EX 합성 안전장치, 거래소 전용 배경음악 (12월 28일)</h1>
+<p class="when">2026년 12월 28일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261228.webp" width="1280" height="720" alt="왼쪽: 어비스 게이트 스토리 출전 카드 선택 화면. 상단 한 줄에 필수 출전 카드와 직접 고른 카드, 빈 칸이 나란히 표시된 출전 슬롯 바 · 오른쪽: 마이카드 상세 팝업 위에 선명하게 표시되는 LEVEL UP 문구">
+<figcaption>왼쪽: 상단 전체 출전 슬롯 바로 정리한 스토리 출전 카드 선택 화면 · 오른쪽: 팝업 위로 올라온 레벨업 문구 (테스트 서버)</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>🃏 출전 카드 고르기가 한눈에, 키운 카드는 안전하게</h2>
+<ul>
+<li>안녕하세요, 어비스 게이트 개발팀입니다. 오늘은 스토리 <strong>출전 카드 선택 화면</strong>을 더 보기 쉽게 다듬고, 어렵게 키운 카드를 실수로 잃지 않도록 <strong>EX 합성 안전장치</strong>를 넣은 소식을 전해 드려요. 아래 내용은 <strong>테스트 서버에 먼저 적용</strong>했으며, 실서버에는 다음 업데이트 때 함께 반영할 예정입니다.</li>
+</ul>
+</section>
+
+<section class="block" id="slots">
+<h2>🧩 스토리 출전 카드 선택, 상단 전체 출전 슬롯 바로 개선</h2>
+<ul>
+<li>스토리 전투의 출전 카드 선택 화면 위쪽에 <strong>이번 전투의 전체 출전 칸(5칸)</strong>이 한 줄로 나란히 표시됩니다.</li>
+<li><strong>필수 출전 카드</strong>(하늘색 테두리와 자물쇠), <strong>직접 고른 카드</strong>(초록 테두리와 ×, 누르면 바로 해제), <strong>빈 칸</strong>(점선 +)이 한 팀처럼 이어져 보여, 지금 누구를 데리고 나가는지 한눈에 알 수 있어요.</li>
+<li>위쪽 배치가 간결해지면서 아래에서 고르는 <strong>카드 목록도 더 넓게</strong> 볼 수 있게 되었습니다.</li>
+<li>아무 챕터에도 배정되지 않아 늘 비활성으로 보이던 <strong>추천 필터 버튼</strong>은 정리해서 화면을 깔끔하게 만들었습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="exguard">
+<h2>🛡️ 키워 둔 EX 카드를 지키는 합성 안전장치</h2>
+<ul>
+<li>카드 합성(진화) 재료로 <strong>EX1 이상 카드는 선택할 수 없도록</strong> 막았습니다. 이제 진화하지 않은 EX0 카드만 재료로 쓸 수 있어, 공들여 키운 EX 카드가 실수로 재료가 되는 일이 없어요.</li>
+<li>같은 카드 중에 이미 <strong>EX1 이상으로 키우는 중인 카드</strong>가 있으면, 다른 EX0 카드에서는 합성이 막히고 키우던 EX 카드에서 합성하라는 안내가 표시됩니다.</li>
+<li>화면과 서버 양쪽에서 함께 막도록 적용했습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="tradebgm">
+<h2>🎵 거래소 전용 배경음악 추가</h2>
+<ul>
+<li><strong>거래소</strong>에 들어가면 이제 거래소만의 전용 배경음악이 흘러나옵니다.</li>
+<li>거래소 안에서 도움말·판매 등록·지정 거래 화면을 열어도 음악이 끊기지 않고, 거래소를 닫으면 직전 화면의 음악으로 자연스럽게 돌아갑니다.</li>
+</ul>
+</section>
+
+<section class="block" id="levelup">
+<h2>✨ 레벨업 문구 표시 수정</h2>
+<ul>
+<li>마이카드에서 레벨업할 때 <strong>LEVEL UP 문구가 상세 팝업 뒤에 가려지던 문제</strong>를 고쳐, 팝업 위에 선명하게 보이도록 했습니다. 스킬 레벨업·EX 합성·플레이어 레벨업 문구도 함께 바로잡았어요.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>📌 안내</h2>
+<ul>
+<li>어비스 게이트는 <strong>2027년 1월 21일</strong> 정식 오픈을 앞두고 있습니다. 공식 사전예약 페이지 <a href="https://violenceroyale.com/ag/" target="_blank" rel="noopener">https://violenceroyale.com/ag/</a> 에서 사전예약과 티저 영상을 만나 보세요.</li>
+</ul>
+</section>
+
+<section class="block" id="links">
+<h2>🔗 소식 더 보기</h2>
+<ul>
+<li>어비스 게이트 개발자 노트 모아보기: <a href="/news/">https://mbbs.kr/news/</a></li>
+<li>어비스 게이트 공식 사전예약: <a href="https://violenceroyale.com/ag/" target="_blank" rel="noopener">https://violenceroyale.com/ag/</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+<a class="btn ghost" href="https://violenceroyale.com/ag/" target="_blank" rel="noopener">어비스 게이트 사전예약</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>

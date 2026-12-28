@@ -1,0 +1,105 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 마스터 오브 갱스터즈 — 첫 전투 튜토리얼 &amp; 초보자 가이드 미션 추가 (12월 28일)</title>
+<meta name="description" content="마스터 오브 갱스터즈 테스트 서버에 첫 전투에서 핵심 흐름을 짧게 익히는 실전형 튜토리얼과 로비 상단 한 줄 초보자 가이드 미션(9단계)을 추가했습니다. 전투 직후 성장 맛보기, 한 장짜리 전투 팁, 튜토리얼 다시보기 소식도 함께 전합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-mog-20261228">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-mog-20261228">
+<meta property="og:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 첫 전투 튜토리얼 &amp; 초보자 가이드 미션 추가 (12월 28일)">
+<meta property="og:description" content="마스터 오브 갱스터즈 테스트 서버에 첫 전투에서 핵심 흐름을 짧게 익히는 실전형 튜토리얼과 로비 상단 한 줄 초보자 가이드 미션(9단계)을 추가했습니다. 전투 직후 성장 맛보기, 한 장짜리 전투 팁, 튜토리얼 다시보기 소식도 함께 전합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261228.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 첫 전투 튜토리얼 &amp; 초보자 가이드 미션 추가 (12월 28일)">
+<meta name="twitter:description" content="마스터 오브 갱스터즈 테스트 서버에 첫 전투에서 핵심 흐름을 짧게 익히는 실전형 튜토리얼과 로비 상단 한 줄 초보자 가이드 미션(9단계)을 추가했습니다. 전투 직후 성장 맛보기, 한 장짜리 전투 팁, 튜토리얼 다시보기 소식도 함께 전합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261228.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 마스터 오브 갱스터즈 — 첫 전투 튜토리얼 &amp; 초보자 가이드 미션 추가 (12월 28일)</h1>
+<p class="when">2026년 12월 28일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20261228.webp" width="1280" height="720" alt="왼쪽: 마스터 오브 갱스터즈 첫 전투 튜토리얼 화면. 상단에 “본부를 눌러 동료를 부르세요” 안내와 건너뛰기 버튼 · 오른쪽: 로비 상단에 “가이드 1/9” 초보자 가이드 미션 바가 표시된 화면">
+<figcaption>왼쪽: 첫 전투 튜토리얼의 한 줄 안내 · 오른쪽: 로비 상단 초보자 가이드 미션 바 (테스트 서버)</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>🎯 처음 시작해도 덜 막막하게</h2>
+<ul>
+<li>안녕하세요, 마스터 오브 갱스터즈 개발팀입니다. 헥스 전략 게임은 처음 규칙만 익히면 금방 재미있어지는 만큼, 오늘은 새 플레이어가 <strong>지루하지 않게 핵심을 익힐 수 있는 튜토리얼과 초보자 가이드</strong>를 준비한 소식을 전해 드려요. 아래 내용은 <strong>테스트 서버에 먼저 적용</strong>했으며, 실서버에는 이후 업데이트 때 반영할 예정입니다.</li>
+</ul>
+</section>
+
+<section class="block" id="tutorial">
+<h2>⚔️ 첫 전투 실전형 튜토리얼</h2>
+<ul>
+<li>첫 전투에서 <strong>본부 소환 → 이동·첫 공격 → 거점 점령 → 보스 스킬·턴 종료</strong>까지 핵심 흐름을 짧은 한 줄 안내와 반짝임 표시로 따라 하며 익힐 수 있습니다.</li>
+<li>원하지 않으면 언제든 <strong>건너뛰기</strong>를 누를 수 있고, 기존 계정은 강제 튜토리얼 없이 바로 플레이할 수 있어요.</li>
+<li>스테이지 1에서 처음 승리하면 <strong>무료 소환 1회와 장비 장착</strong>으로 자연스럽게 이어져, 전투 직후 성장의 재미를 바로 맛볼 수 있습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="guide">
+<h2>📋 로비 상단 한 줄 초보자 가이드 미션</h2>
+<ul>
+<li>로비 상단에 <strong>한 줄짜리 가이드 미션 바</strong>가 표시되어, 강제 팝업 없이 다음에 할 목표를 알려 줍니다.</li>
+<li>가이드 미션은 모두 <strong>9단계</strong>로, 완료할 때마다 바로 보상을 받을 수 있어요.</li>
+<li>로그인 확인이 늦어질 때 가이드 바가 표시되지 않던 문제도 함께 바로잡았습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="tips">
+<h2>📖 전투 팁 &amp; 튜토리얼 다시보기</h2>
+<ul>
+<li>전투 메뉴의 <strong>전투 팁</strong>에서 속성·지형·저지·거점·날씨 효과를 실제 게임 수치 그대로 한 장에 정리해 볼 수 있습니다.</li>
+<li>설정의 <strong>튜토리얼 다시보기</strong>를 누르면 첫 전투 튜토리얼을 언제든 다시 볼 수 있어요.</li>
+</ul>
+</section>
+
+<section class="block" id="links">
+<h2>🔗 직접 해보기</h2>
+<ul>
+<li>마스터 오브 갱스터즈 플레이: <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">https://mg.violenceroyale.com</a></li>
+</ul>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn" href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
