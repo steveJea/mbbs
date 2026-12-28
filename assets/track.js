@@ -1,6 +1,6 @@
 /* mbbs.kr click tracker (same shared tracker).
    Markup it expects: .mg-card[data-id][data-cat] + a.plat, a.mg-tab[data-cat],
-   a.feat / hero .btn to tcg.mbbs.kr, .more community links, footer hub links.
+   a.feat / hero .btn, .more community links, footer hub links.
    A Toss play control (.p-toss, or a toss / intoss URL) also emits toss_play_click.
    Shared click tracker for violenceroyale.com, entincode.co.kr, mbbs.kr.
    Calls gtag only when window.gtag exists. Never prevents default or stops navigation.
@@ -129,11 +129,6 @@
     var url = parseUrl(href);
     if (!url) return;
     var host = bareHost(url);
-
-    if (host === 'tcg.mbbs.kr') {
-      send('play_flagship', { location: locFrom(a) });
-      return;
-    }
 
     if (host === 'youtube.com' || host === 'youtu.be' || host === 'm.youtube.com' || host === 'www.youtube.com') {
       send('community_click', { channel: 'youtube' });

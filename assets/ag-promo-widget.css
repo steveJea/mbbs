@@ -1,0 +1,318 @@
+/* 어비스 게이트 프로모션 상단 배너 & 레이어 팝업 */
+:root { --ag-bar-h: 0px; }
+
+body.has-ag-promo-bar .nav {
+  top: var(--ag-bar-h, 44px) !important;
+  transition: top .2s ease, background .3s ease;
+}
+
+.ag-promo-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  background: linear-gradient(90deg, #160409 0%, #3a0816 50%, #160409 100%);
+  border-bottom: 1px solid rgba(255, 48, 72, 0.38);
+  color: #f6f6f8;
+  font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+}
+
+.ag-promo-bar[data-ag-theme="ent"] {
+  background: linear-gradient(90deg, #141210 0%, #261e15 50%, #141210 100%);
+  border-bottom: 1px solid rgba(168, 135, 74, 0.45);
+}
+
+.ag-promo-bar-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  line-height: 1.35;
+}
+
+.ag-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e0102a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.ag-promo-bar[data-ag-theme="ent"] .ag-promo-badge {
+  background: #a8874a;
+  color: #101012;
+}
+
+.ag-promo-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f4f4f6;
+  letter-spacing: -0.01em;
+}
+
+.ag-promo-text strong {
+  color: #ff6b7d;
+  font-weight: 800;
+}
+
+.ag-promo-bar[data-ag-theme="ent"] .ag-promo-text strong {
+  color: #e4c687;
+}
+
+.ag-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #fff;
+  color: #121216 !important;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.ag-promo-cta:hover {
+  transform: translateY(-1px);
+  background: #ffe7ea;
+}
+
+.ag-promo-bar[data-ag-theme="ent"] .ag-promo-cta {
+  background: #e4c687;
+  color: #141210 !important;
+}
+
+.ag-promo-bar[data-ag-theme="ent"] .ag-promo-cta:hover {
+  background: #f2dab0;
+}
+
+/* 레이어 팝업 */
+.ag-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 5, 10, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ag-popup-backdrop[hidden] {
+  display: none !important;
+}
+
+.ag-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border-radius: 18px;
+  background: #101016;
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 48, 72, 0.36);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  word-break: keep-all;
+}
+
+.ag-popup-backdrop[data-ag-theme="ent"] .ag-popup-card {
+  background: #151412;
+  border-color: rgba(168, 135, 74, 0.45);
+}
+
+.ag-popup-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  background: #1a0910;
+  overflow: hidden;
+}
+
+.ag-popup-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ag-popup-visual::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(180deg, rgba(16,16,22,0) 0%, rgba(16,16,22,0.94) 100%);
+  pointer-events: none;
+}
+
+.ag-popup-backdrop[data-ag-theme="ent"] .ag-popup-visual::after {
+  background: linear-gradient(180deg, rgba(21,20,18,0) 0%, rgba(21,20,18,0.94) 100%);
+}
+
+.ag-popup-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.ag-popup-x:hover {
+  background: rgba(224, 16, 42, 0.85);
+}
+
+.ag-popup-body {
+  padding: 18px 22px 20px;
+  text-align: center;
+}
+
+.ag-popup-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff5b6f;
+  margin-bottom: 6px;
+}
+
+.ag-popup-backdrop[data-ag-theme="ent"] .ag-popup-eyebrow {
+  color: #d8b572;
+}
+
+.ag-popup-title {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.ag-popup-date {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ff6b7d;
+  margin: 0 0 10px;
+}
+
+.ag-popup-backdrop[data-ag-theme="ent"] .ag-popup-date {
+  color: #e4c687;
+}
+
+.ag-popup-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #d0d0d8;
+  margin: 0 0 18px;
+}
+
+.ag-popup-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e0102a 0%, #ff3048 100%);
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none !important;
+  box-shadow: 0 8px 24px rgba(224, 16, 42, 0.42);
+  transition: transform .15s ease, filter .15s ease;
+}
+
+.ag-popup-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.ag-popup-backdrop[data-ag-theme="ent"] .ag-popup-cta {
+  background: linear-gradient(90deg, #a8874a 0%, #d4b16c 100%);
+  color: #141210 !important;
+  box-shadow: 0 8px 24px rgba(168, 135, 74, 0.35);
+}
+
+.ag-popup-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ag-popup-today,
+.ag-popup-close-txt {
+  background: none;
+  border: 0;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 12.5px;
+  color: #b5b5c0;
+  cursor: pointer;
+}
+
+.ag-popup-today:hover,
+.ag-popup-close-txt:hover {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .ag-promo-bar-in {
+    padding: 7px 10px;
+    gap: 5px 8px;
+  }
+  .ag-promo-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+  .ag-promo-text {
+    font-size: 12px;
+  }
+  .ag-promo-cta {
+    font-size: 11.5px;
+    padding: 4px 10px;
+  }
+  .ag-popup-body {
+    padding: 15px 16px 16px;
+  }
+  .ag-popup-title {
+    font-size: 21px;
+  }
+  .ag-popup-date {
+    font-size: 14.5px;
+  }
+  .ag-popup-desc {
+    font-size: 13px;
+  }
+}
