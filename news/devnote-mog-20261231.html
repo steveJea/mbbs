@@ -1,0 +1,112 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 마스터 오브 갱스터즈 — 쓰러진 동료를 다시 일으키는 회생환과 한결 박진감 있는 전투 (12월 31일)</title>
+<meta name="description" content="마스터 오브 갱스터즈에 쓰러진 유닛을 살리는 회생환이 추가됩니다. 체력환과의 차이, 구매 방법, 바뀐 캐릭터 컷인과 공격 대사, 작전 지도 음악, 행동력 사용 기준을 설명합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-mog-20261231">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-mog-20261231">
+<meta property="og:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 쓰러진 동료를 다시 일으키는 회생환과 한결 박진감 있는 전투 (12월 31일)">
+<meta property="og:description" content="마스터 오브 갱스터즈에 쓰러진 유닛을 살리는 회생환이 추가됩니다. 체력환과의 차이, 구매 방법, 바뀐 캐릭터 컷인과 공격 대사, 작전 지도 음악, 행동력 사용 기준을 설명합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261231.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 쓰러진 동료를 다시 일으키는 회생환과 한결 박진감 있는 전투 (12월 31일)">
+<meta name="twitter:description" content="마스터 오브 갱스터즈에 쓰러진 유닛을 살리는 회생환이 추가됩니다. 체력환과의 차이, 구매 방법, 바뀐 캐릭터 컷인과 공격 대사, 작전 지도 음악, 행동력 사용 기준을 설명합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20261231.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+.block p,.block dd{color:#d5d5d5;line-height:1.75;margin:.55rem 0}.block h3{font-family:'Noto Sans KR',sans-serif;font-size:1rem;margin:1.1rem 0 .4rem}.block ol{margin:.4rem 0;padding-left:1.35rem}.block dt{font-weight:700;margin-top:.9rem}.block dd{margin-left:0}.block .note{border-left:3px solid #d6b56d;padding:.55rem .85rem;background:#1c1a16}.tablewrap{overflow-x:auto}.block table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55;margin:.8rem 0}.block th,.block td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}.block th{background:#1c1c1c}</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 마스터 오브 갱스터즈 — 쓰러진 동료를 다시 일으키는 회생환과 한결 박진감 있는 전투 (12월 31일)</h1>
+<p class="when">2026년 12월 31일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20261231.webp" width="1200" height="640" alt="왼쪽은 붉은 배경 속에서 주먹을 내리치는 캐릭터의 컷인, 오른쪽은 금빛 오라가 감도는 회생환 아이콘 시안">
+<figcaption>왼쪽: 새 UR 컷인 (테스트 서버) · 오른쪽: 새로 그린 회생환 아이콘 시안</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>동료가 쓰러졌다면, 이제 무엇을 써야 할까요?</h2>
+<p>마스터 오브 갱스터즈의 회복과 부활을 서로 다른 아이템으로 나누었습니다. 어제는 쓰러진 유닛을 체력환으로 다시 일으킬 수 있다고 소개했는데요, 이번 변경부터는 부활 전용 아이템인 <strong>「회생환」</strong>이 필요합니다. 이 글의 변경 사항은 테스트 서버에 적용한 것으로, 아직 실서버에는 반영되지 않았습니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">구분</th><th scope="col">체력환</th><th scope="col">회생환 (신규)</th></tr></thead>
+<tbody>
+<tr><th scope="row">사용 대상</th><td>살아 있는 유닛</td><td>쓰러진 유닛</td></tr>
+<tr><th scope="row">효과</th><td>체력 1,000 회복</td><td>체력 50%로 부활</td></tr>
+<tr><th scope="row">구매 방법</th><td>심연석 상점에서 심연석 100</td><td>심연석 상점의 재료 칸에서 심연석 200, 또는 정비 화면에서 상납금 10,000</td></tr>
+</tbody></table></div>
+<p>지금까지는 체력환 하나로 회복과 부활을 모두 할 수 있었습니다. 둘이 나뉘면서 유닛이 쓰러지지 않게 지키는 일이 조금 더 중요해졌고, 쓰고 남은 상납금도 활용할 곳이 생겼어요. 심연석을 아끼고 싶다면 정비 화면에서 상납금으로 바로 사시면 됩니다.</p>
+<p><strong>사용 순서:</strong> 정비 화면을 열고 쓰러진 유닛을 찾은 뒤 <strong>회생환 버튼</strong>을 누르세요. 회생환은 정비 때만 쓸 수 있습니다. 유닛이 체력 절반으로 돌아오면 쓰러졌다는 표시도 사라집니다. 회생환 전용 아이콘은 청동 그릇 위에 진주빛 환약을 올리고 금빛과 흰빛을 둘러 부활의 느낌을 살린 그림으로 준비했습니다.</p>
+</section>
+
+<section class="block" id="cutin">
+<h2>컷인이 끝난 자리로 공격이 이어집니다</h2>
+<p>유닛의 고유 이미지는 그동안 화면에 잠깐 떠올랐다가 사라졌습니다. 캐릭터마다 가진 그림이 더 인상적으로 다가오도록 등장부터 퇴장까지 다시 만들었어요.</p>
+<ol>
+<li><strong>등장:</strong> 화면이 순간 어두워지고, 집중선과 함께 이미지가 옆에서 빠르게 들어옵니다.</li>
+<li><strong>강조:</strong> 이미지가 멈추는 순간 화면이 한 번 흔들리고 빛이 사선으로 지나갑니다. 머무는 동안에는 이미지가 천천히 가까워져요.</li>
+<li><strong>공격:</strong> 이미지가 살짝 뒤로 물러나 힘을 모은 뒤 적 쪽으로 튀어 나가며 잔상을 남기고, 화면이 하얗게 번쩍이면서 공격으로 이어집니다.</li>
+</ol>
+<p>처음 시험한 퇴장 연출은 이미지가 사선으로 갈라지는 방식이었는데, 근접 공격으로 유닛이 쓰러지는 장면과 비슷해 보였습니다. 스킬을 쓰는 아군이 공격을 당한 것처럼 보이지 않도록 지금처럼 적에게 돌진하는 모습으로 바꿨어요. <strong>UR 이상</strong>은 배경이 번쩍이고 금빛 입자가 날리며, 튀어 나갈 때 금빛 잔상이 남습니다. SR의 효과는 이보다 조금 차분합니다. 연출 전체 길이는 전과 같아서 한 판의 전투 시간이 늘어나지는 않아요.</p>
+</section>
+
+<section class="block" id="sound">
+<h2>귀로 느끼는 전투와 작전 지도</h2>
+<p><strong>SR, UR, MR 유닛</strong>은 이제 공격할 때마다 짧은 영어 대사를 말합니다. 전에는 일반 공격 열 번 중 세 번만 영어 대사가 나오고 나머지는 짧은 기합이어서, 캐릭터의 말을 듣기가 쉽지 않았어요. R 이하 유닛은 이전처럼 가끔 대사를 합니다.</p>
+<p><strong>작전 지도</strong>에서는 이제 메인 테마곡이 재생됩니다. 지금까지 지도에서도 로비 음악이 그대로 이어졌고, 브라우저에서는 메인 테마곡을 들을 기회가 거의 없었기 때문이에요. 지도에서 전투로 들어가면 기존 전투곡으로 바뀌어, 준비하는 시간과 싸우는 시간을 음악으로도 구분할 수 있습니다.</p>
+</section>
+
+<section class="block" id="faq">
+<h2>행동력, 언제 쓰이고 언제 채워지나요?</h2>
+<p>전투 전후를 알아보기 쉽도록 함께 정리해 드립니다. 아래는 현재 테스트 서버의 행동력 규칙입니다.</p>
+<dl>
+<dt>저장한 판을 이어하기 할 때</dt><dd>행동력을 쓰지 않습니다. 처음 들어갈 때 이미 사용했기 때문이에요.</dd>
+<dt>새 스테이지에 들어가거나 클리어 후 「다음」을 누를 때</dt><dd>한 판에 행동력 20을 씁니다.</dd>
+<dt>패배한 뒤 다시 도전할 때</dt><dd>새로 입장하는 것으로 계산되어 행동력 20을 다시 씁니다. 스테이지를 클리어하면 재도전에 쓴 행동력까지 모두 유저 경험치로 돌아옵니다.</dd>
+<dt>시간이 지나기를 기다릴 때</dt><dd>10분마다 1씩 회복합니다. 최대치는 <strong>50 + 레벨 × 2</strong>이며, 최대치에 도달하면 시간에 따른 회복이 멈춥니다. 한 판에 필요한 20이 다시 모이려면 3시간 20분이 걸려요.</dd>
+</dl>
+</section>
+
+<section class="block" id="play">
+<h2>바뀐 모습 확인하기</h2>
+<p>전투 결과 화면이 마지막 공격 연출보다 먼저 뜨던 문제, 컷인을 건너뛰었을 때 그림이 남던 문제, 지도를 움직이거나 확대할 때 먼지와 여러 효과가 엉뚱한 칸에 보이던 문제도 함께 고쳤습니다.</p>
+<p>현재 공개된 마스터 오브 갱스터즈는 <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">mg.violenceroyale.com</a>에서 플레이하실 수 있어요. 오늘 소개한 변경 사항의 실서버 적용 소식은 <a href="/news/">개발자 노트</a>에서 다시 알려 드리겠습니다.</p>
+</section>
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn" href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
