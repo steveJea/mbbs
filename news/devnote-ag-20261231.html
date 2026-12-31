@@ -1,0 +1,104 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 어비스 게이트 — 1월 2일 업데이트와 파우스트 전장 변화, 이혜경 새 소환 연출 (12월 31일)</title>
+<meta name="description" content="어비스 게이트의 다음 업데이트는 1월 2일 저녁 8시 30분에 진행됩니다. 파우스트 SP1 출전 조건과 자동 전투, 이혜경의 새 소환 연출, 내 고유 ID를 사용하는 방법을 알려 드립니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-ag-20261231">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-ag-20261231">
+<meta property="og:title" content="[개발자 노트] 어비스 게이트 — 1월 2일 업데이트와 파우스트 전장 변화, 이혜경 새 소환 연출 (12월 31일)">
+<meta property="og:description" content="어비스 게이트의 다음 업데이트는 1월 2일 저녁 8시 30분에 진행됩니다. 파우스트 SP1 출전 조건과 자동 전투, 이혜경의 새 소환 연출, 내 고유 ID를 사용하는 방법을 알려 드립니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261231.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 어비스 게이트 — 1월 2일 업데이트와 파우스트 전장 변화, 이혜경 새 소환 연출 (12월 31일)">
+<meta name="twitter:description" content="어비스 게이트의 다음 업데이트는 1월 2일 저녁 8시 30분에 진행됩니다. 파우스트 SP1 출전 조건과 자동 전투, 이혜경의 새 소환 연출, 내 고유 ID를 사용하는 방법을 알려 드립니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20261231.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+.block p,.block dd{color:#d5d5d5;line-height:1.75;margin:.55rem 0}.block h3{font-family:'Noto Sans KR',sans-serif;font-size:1rem;margin:1.1rem 0 .4rem}.block ol{margin:.4rem 0;padding-left:1.35rem}.block dt{font-weight:700;margin-top:.9rem}.block dd{margin-left:0}.block .note{border-left:3px solid #d6b56d;padding:.55rem .85rem;background:#1c1a16}.tablewrap{overflow-x:auto}.block table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55;margin:.8rem 0}.block th,.block td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}.block th{background:#1c1c1c}</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 어비스 게이트 — 1월 2일 업데이트와 파우스트 전장 변화, 이혜경 새 소환 연출 (12월 31일)</h1>
+<p class="when">2026년 12월 31일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20261231.webp" width="1200" height="675" alt="진홍색과 금색 소환권 네 장을 부채처럼 펼쳐 든 이혜경과 양옆의 소환권">
+<figcaption>일반 소환에 적용할 이혜경의 새 모습 (테스트 서버)</figcaption>
+</figure>
+<section class="block" id="schedule">
+<h2>다음 업데이트는 1월 2일 토요일 저녁입니다</h2>
+<p class="note"><strong>2027년 1월 2일(토) 오후 8시 30분 (한국 시간)</strong><br>오늘 소개하는 내용은 현재 테스트 서버에 적용되어 있으며, 이번 업데이트에서 실서버에 들어갈 예정입니다.</p>
+<p>그동안 테스트 서버에서 다듬어 온 변경 사항을 하나로 묶어 준비하고 있습니다. 어제 소개한 화면 개편부터 오늘의 전투·소환·친구 기능까지 같은 날 만나실 수 있어요. 업데이트하는 동안에는 잠시 접속이 불안정할 수 있으니 참고해 주세요. 업데이트 뒤 이전 화면이 보인다면 앱을 완전히 종료했다가 다시 켜 주세요.</p>
+</section>
+
+<section class="block" id="faust">
+<h2>파우스트 SP1, 마지막 전투를 함께 돌파하세요</h2>
+<p>파우스트 이벤트 스페셜 스테이지 1(SP1) 「균열의 그릇」은 마지막 15페이즈에서 이야기가 막히지 않도록 출전 방식을 바꿨습니다. 기존에는 <strong>하지혜(과거)</strong> 혼자 메피스토와 적들을 상대해야 해서 다음 단계인 SP2로 넘어가기 어려웠습니다. 테스트에서도 40번 넘게 전투를 돌렸지만 이기지 못했어요.</p>
+<p>이제 하지혜(과거)는 고정 출전으로 그대로 남고, <strong>UR 이상 카드</strong>를 함께 데려갈 수 있습니다. 편성 화면에는 출전할 수 있는 카드만 나타나며 SR 이하 카드는 이 전투에 나갈 수 없어요. 테스트에서 UR 이상 카드 10장을 편성해 자동 전투로 승리했고, SP1 엔딩까지 정상적으로 이어지는 것을 확인했습니다.</p>
+<h3>별 3개를 노린다면</h3>
+<p>SP1에서 별 3개를 받으려면 <strong>10턴 안에 승리하고 마나를 60보다 많이 남겨야</strong> 합니다. 그동안 자동 전투는 마나를 거의 다 써 버려서, 이겨도 별 2개에 머무는 일이 많았습니다. 자동 전투만으로는 이 조건을 채우기 어려웠던 셈이에요.</p>
+<p>바뀐 자동 전투는 별 3개에 필요한 마나를 남겨 두면서 싸웁니다. 테스트에서는 SP1의 여러 페이즈와 15페이즈에서 자동 전투로 별 3개 승리를 확인했어요. 자동 전투를 즐겨 쓰시는 분도 SP1의 별 3개에 도전해 보세요.</p>
+</section>
+
+<section class="block" id="summon">
+<h2>이혜경이 건네는 새 소환 연출</h2>
+<p>일반 소환을 맡는 <strong>이혜경</strong>의 그림과 동작을 새로 만들었습니다. 전에는 작은 트럼프 카드를 들고 있었는데, 소환하는 장면이 더 자연스럽게 보이도록 <strong>진홍색과 금색의 소환권 네 장</strong>을 크게 들도록 바꿨어요.</p>
+<p>뽑기를 기다리는 동안에는 소환권을 부채처럼 펼치고 어깨를 틀며 윙크합니다. 뽑기를 시작하면 이혜경이 카드를 앞으로 내밀고, 소환권 두 장이 카드판 쪽으로 날아갑니다. 카드를 내미는 모습이 끝까지 보이도록 이 장면을 0.8초에서 약 1.3초로 늘렸지만, 빨리 결과를 보고 싶다면 전처럼 화면을 눌러 바로 넘어갈 수 있습니다. 휴대폰 화면에서 손이나 머리카락이 잘리거나 가려지지 않게 크기와 위치도 조정했어요.</p>
+<p><strong>보는 방법:</strong> 소환 메뉴에서 <strong>일반 배너 → 「뽑기」</strong>를 누르세요. 하루 한 번 무료이며 한국 시간 자정에 다시 이용할 수 있습니다. 이 연출은 일반 소환 전용이라 소환권으로는 볼 수 없어요.</p>
+</section>
+
+<section class="block" id="uid">
+<h2>내 고유 ID로 친구를 찾아보세요</h2>
+<p>계정마다 다른 사람과 겹치지 않는 <strong>유저 ID</strong>가 생깁니다. 「AG-」 뒤에 여덟 자리가 붙는 짧은 번호예요. 지금까지는 플레이어가 화면에서 확인할 수 있는 계정 번호가 없었는데, 앞으로는 이 ID를 알려 주시면 문의 응대나 보상 지급 때 계정을 더 쉽게 찾을 수 있습니다.</p>
+<ol>
+<li><strong>마이 화면</strong>을 열면 닉네임 아래에서 내 ID를 볼 수 있습니다. <strong>설정 화면</strong>에도 같은 ID가 나옵니다.</li>
+<li>옆의 <strong>「ID 복사」</strong>를 누르면 번호를 한 글자씩 옮겨 적을 필요 없이 복사됩니다.</li>
+<li>친구에게 받은 ID는 <strong>친구 찾기</strong>에 사용하세요.</li>
+</ol>
+<p>기존 계정과 새로 가입하는 계정 모두 ID를 받습니다. 상단의 친구 버튼도 편지·설정 버튼과 같은 크기와 금색 원형 테두리로 맞췄고, 친구 신청이 오면 빨간 숫자로 알려 드려요.</p>
+</section>
+
+<section class="block" id="more">
+<h2>그 밖에 알아 두실 점</h2>
+<p>아케이드는 하던 판을 둔 채 <strong>다른 기기에서 새 판을 시작하면 이전 판이 패배로 처리</strong>됩니다. 기기를 바꿔 플레이하실 때는 진행 중인 판이 있는지 먼저 확인해 주세요.</p>
+<p>이 밖에도 파우스트 이벤트 전투 화면이 스토리 화면에 가려지던 문제, 좁은 화면에서 PvP 입장 버튼이 잘리던 문제, 아케이드 전투 표시와 누락된 이미지 등을 수정했습니다.</p>
+<p>어비스 게이트는 <strong>2027년 1월 21일</strong> 스토어에 출시됩니다. 출시 소식은 <a href="https://violenceroyale.com/ag/" target="_blank" rel="noopener">어비스 게이트 공식 사전예약</a> 페이지에서 확인해 주세요.</p>
+</section>
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+<a class="btn ghost" href="https://violenceroyale.com/ag/" target="_blank" rel="noopener">어비스 게이트 사전예약</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
