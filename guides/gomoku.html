@@ -1,0 +1,136 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오목 하는 법과 승리 전략 — 공략·가이드 | MBBS.KR</title>
+<meta name="description" content="오목 하는 법과 기본 규칙, 열린 3·4·열린 4·3-3·4-3 같은 주요 모양, 렌주 규칙의 금수, 가운데 선점과 연속 공격 같은 승리 전략을 그림으로 정리했습니다.">
+<link rel="canonical" href="https://mbbs.kr/guides/gomoku">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/guides/gomoku">
+<meta property="og:title" content="오목 하는 법과 승리 전략 — 공략·가이드 | MBBS.KR">
+<meta property="og:description" content="오목 하는 법과 기본 규칙, 열린 3·4·열린 4·3-3·4-3 같은 주요 모양, 렌주 규칙의 금수, 가운데 선점과 연속 공격 같은 승리 전략을 그림으로 정리했습니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/guides/gomoku-shapes.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오목 하는 법과 승리 전략 — 공략·가이드 | MBBS.KR">
+<meta name="twitter:description" content="오목 하는 법과 기본 규칙, 열린 3·4·열린 4·3-3·4-3 같은 주요 모양, 렌주 규칙의 금수, 가운데 선점과 연속 공격 같은 승리 전략을 그림으로 정리했습니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/guides/gomoku-shapes.svg">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=guides1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=guides1">
+<link rel="stylesheet" href="/guides/guides.css?v=g1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "오목 하는 법과 승리 전략", "description": "오목 하는 법과 기본 규칙, 열린 3·4·열린 4·3-3·4-3 같은 주요 모양, 렌주 규칙의 금수, 가운데 선점과 연속 공격 같은 승리 전략을 그림으로 정리했습니다.", "image": ["https://mbbs.kr/assets/img/guides/gomoku-shapes.svg"], "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "ko-KR", "author": {"@type": "Organization", "name": "엔터인코드 개발팀", "url": "https://entincode.co.kr/"}, "publisher": {"@type": "Organization", "name": "Ent.incode", "url": "https://entincode.co.kr/", "logo": {"@type": "ImageObject", "url": "https://mbbs.kr/img/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mbbs.kr/guides/gomoku"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://mbbs.kr/guides/", "name": "공략·가이드"}}</script>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/guides/" aria-current="page">공략·가이드</a><a href="/news/">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Guides · 미니게임 규칙</p>
+<h1>오목 하는 법과 승리 전략</h1>
+<p class="when"><span>글 <b>엔터인코드 개발팀</b></span><span class="sep">·</span><span class="nw">작성 <time datetime="2027-01-01">2027년 1월 1일</time></span><span class="sep">·</span><span class="nw">수정 <time datetime="2027-01-01">2027년 1월 1일</time></span></p>
+<div class="toc"><b>이 글의 순서</b><ol><li><a href="#rules">기본 규칙</a></li><li><a href="#shapes">꼭 알아야 할 모양</a></li><li><a href="#variants">3-3, 4-4, 장목: 규칙에 따라 달라지는 부분</a></li><li><a href="#strategy">승리 전략 6가지</a></li><li><a href="#example">공격과 수비를 함께 보는 예시</a></li><li><a href="#play">바이올런스 로얄 배틀오목으로 즐겨 보기</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></div>
+
+<article class="guide-body">
+<section class="block" id="intro">
+<p>오목은 바둑판 위에 검은 돌과 흰 돌을 번갈아 놓아, 먼저 같은 색 돌 다섯 개를 한 줄로 잇는 사람이 이기는 게임입니다. 준비물이 간단하고 규칙도 짧아서 누구나 쉽게 시작할 수 있어요. 하지만 공격과 막기를 동시에 생각해야 해서, 잘 두려면 몇 가지 모양을 알아 두는 것이 좋습니다. 이 글에서는 기본 규칙, 자주 나오는 모양, 3-3 같은 규칙 차이, 그리고 승리 전략을 정리했습니다.</p>
+</section>
+
+<section class="block" id="rules">
+<h2>기본 규칙</h2>
+<ul>
+<li>보통 <strong>15×15</strong> 또는 19×19 바둑판을 쓰고, 돌은 줄이 만나는 점에 놓습니다.</li>
+<li><strong>검은 돌이 먼저</strong> 두고, 흑과 백이 번갈아 한 개씩 놓습니다.</li>
+<li>한 번 놓은 돌은 옮기거나 따내지 않습니다.</li>
+<li>가로, 세로, 대각선 중 어느 방향이든 <strong>같은 색 돌 다섯 개</strong>를 먼저 이으면 이깁니다.</li>
+<li>판이 가득 찰 때까지 누구도 다섯 개를 잇지 못하면 무승부입니다.</li>
+</ul>
+<figure class="shot"><img src="/assets/img/guides/gomoku.webp" width="1024" height="578" alt="바이올런스 로얄 배틀오목 소개 이미지. 벚꽃 아래에서 두 캐릭터가 오목판을 사이에 두고 마주 앉아 있다"><figcaption>바이올런스 로얄 배틀오목</figcaption></figure>
+</section>
+
+<section class="block" id="shapes">
+<h2>꼭 알아야 할 모양</h2>
+<p>오목에서는 돌이 이어진 모양에 따라 이름이 붙어 있습니다. 이름만 알아도 공격과 수비를 훨씬 쉽게 읽을 수 있어요.</p>
+<figure class="shot"><img src="/assets/img/guides/gomoku-shapes.svg" width="900" height="640" alt="열린 3, 한쪽이 막힌 4, 열린 4, 3-3, 4-3, 다섯 개를 이은 승리 모양을 보여 주는 그림"><figcaption>검은 돌이 만드는 주요 모양. 「4」 그림의 흰 돌은 한쪽 끝을 막은 돌입니다.</figcaption></figure>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">모양</th><th scope="col">뜻</th><th scope="col">상대가 해야 할 일</th></tr></thead>
+<tbody>
+<tr><th scope="row">열린 3</th><td>양쪽 끝이 모두 비어 있는 세 개</td><td>그냥 두면 다음 수에 열린 4가 되므로 한쪽을 막거나 먼저 공격해야 합니다.</td></tr>
+<tr><th scope="row">4</th><td>한쪽 끝이 막힌 네 개</td><td>열린 쪽을 막지 않으면 다음 수에 다섯 개가 됩니다.</td></tr>
+<tr><th scope="row">열린 4</th><td>양쪽 끝이 모두 비어 있는 네 개</td><td>한쪽을 막아도 다른 쪽으로 다섯 개가 되므로 막기 어렵습니다.</td></tr>
+<tr><th scope="row">3-3</th><td>한 수로 열린 3이 두 방향으로 동시에 생기는 모양</td><td>한쪽을 막아도 다른 쪽이 자라서 막기 어렵습니다.</td></tr>
+<tr><th scope="row">4-3</th><td>한 수로 4와 열린 3이 동시에 생기는 모양</td><td>4를 막느라 열린 3을 놓치기 쉽습니다.</td></tr>
+</tbody></table></div>
+<p>「열린」이라는 말은 이어진 돌의 <strong>양 끝이 비어 있다</strong>는 뜻입니다. 끝이 상대 돌이나 판 끝에 막혀 있으면 「막힌」 모양이 되고, 힘이 약해집니다.</p>
+</section>
+
+<section class="block" id="variants">
+<h2>3-3, 4-4, 장목: 규칙에 따라 달라지는 부분</h2>
+<p>검은 돌은 먼저 두기 때문에 유리합니다. 그래서 규칙에 따라 흑에게만 금지하는 수가 있어요.</p>
+<ul>
+<li><strong>자유 규칙(프리스타일):</strong> 금지 수가 없고, 다섯 개 이상 이으면 이깁니다. 여섯 개 이상 이어진 「장목」도 승리로 봅니다.</li>
+<li><strong>렌주 규칙:</strong> 흑은 <strong>3-3, 4-4, 장목</strong>을 둘 수 없습니다. 흑이 다섯 개를 정확히 이었을 때만 이기고, 백은 금지 수가 없으며 장목도 승리입니다.</li>
+</ul>
+<p>3-3은 열린 3을 두 방향으로 동시에 만드는 수입니다. 백은 한 번에 한 곳만 막을 수 있어서 흑이 먼저 두는 이점이 너무 커지기 때문에 렌주 규칙에서 금지합니다. 다만 3-3을 두어 <strong>정확히 다섯 개</strong>가 함께 완성되면 금지가 아니라 승리로 보는 등 세부 판정은 규칙마다 다를 수 있어요. 게임마다 어떤 규칙을 쓰는지는 게임 안의 안내를 확인해 보세요.</p>
+</section>
+
+<section class="block" id="strategy">
+<h2>승리 전략 6가지</h2>
+<ol>
+<li><strong>가운데에서 시작하세요.</strong> 가운데 근처는 가로, 세로, 대각선 네 방향으로 뻗을 수 있어 공격 방향이 많습니다. 가장자리에서는 만들 수 있는 줄이 줄어듭니다.</li>
+<li><strong>상대의 4는 반드시 막으세요.</strong> 4를 막지 않으면 다음 수에 바로 집니다. 다른 공격보다 막는 것이 먼저입니다.</li>
+<li><strong>열린 3을 놓치지 마세요.</strong> 상대의 열린 3을 그냥 두면 열린 4가 되어 막기 어려워집니다. 열린 3이 보이면 끝을 막거나, 더 강한 공격으로 상대가 막게 만드세요.</li>
+<li><strong>두 가지 위협을 동시에 만드세요.</strong> 4-3이나 3-3처럼 한 수로 두 곳을 위협하면 상대는 한쪽밖에 막지 못합니다.</li>
+<li><strong>연속으로 공격하세요.</strong> 4를 만들어 상대가 막게 하고, 다시 4를 만드는 식으로 계속 공격하면 상대는 자기 공격을 할 틈이 없습니다. 이것을 「연속 공격」 또는 「브이(V)」라고 부르기도 합니다.</li>
+<li><strong>두기 전에 상대 돌을 보세요.</strong> 내 공격만 보다가 상대의 열린 3이나 4를 놓치는 것이 초보가 가장 많이 지는 이유입니다. 매 수마다 「상대가 다음에 이길 수 있나?」를 먼저 확인하세요.</li>
+</ol>
+</section>
+
+<section class="block" id="example">
+<h2>공격과 수비를 함께 보는 예시</h2>
+<p>예를 들어 내가 가로로 열린 3을 가지고 있고, 상대는 대각선으로 4를 만들었다고 해 봅시다. 내 열린 3을 키우고 싶더라도, 상대의 4를 막지 않으면 다음 차례에 상대가 다섯 개를 이어 게임이 끝납니다. 그래서 <strong>상대의 4를 막는 것이 먼저</strong>입니다.</p>
+<p>반대로 내가 4를 만들 수 있다면, 상대가 열린 3을 가지고 있어도 내가 먼저 4를 만들어 상대가 막게 할 수 있습니다. 이렇게 <strong>상대가 반드시 막아야 하는 수</strong>를 먼저 두면 주도권을 가져올 수 있어요. 오목은 결국 「누가 먼저 상대를 막게 만드는가」의 싸움입니다.</p>
+</section>
+
+<section class="block" id="play">
+<h2>바이올런스 로얄 배틀오목으로 즐겨 보기</h2>
+<p>바이올런스 로얄 배틀오목은 다섯 알을 잇는 귀여운 오목 게임으로, 내 마음대로 판을 꾸밀 수 있습니다. mbbs.kr 미니게임 소개에는 「29명 캐릭터의 스킬로 겨루는 오목. AI 3단계와 2인 대전, 도감 수집을 즐겨요」라고 나와 있어요. 처음에는 쉬운 AI와 두면서 열린 3과 4를 알아보는 연습을 해 보세요.</p>
+<div class="links">
+<a class="btn red" href="https://onesto.re/oneplay/0001016005" target="_blank" rel="noopener">원스토어 원플레이에서 웹으로 하기</a>
+<a class="btn ghost" href="/minigames">mbbs.kr 미니게임 모아 보기</a>
+</div>
+</section>
+
+<section class="block faq" id="faq">
+<h2>자주 묻는 질문</h2>
+<dl>
+<dt>누가 먼저 두나요?</dt>
+<dd>검은 돌이 먼저 둡니다.</dd>
+<dt>여섯 개를 이으면 이기나요?</dt>
+<dd>자유 규칙에서는 다섯 개 이상이면 이깁니다. 렌주 규칙에서는 흑의 여섯 개 이상(장목)은 승리로 보지 않고, 백은 장목도 승리입니다.</dd>
+<dt>돌은 칸 안에 놓나요, 선 위에 놓나요?</dt>
+<dd>바둑판과 같이 줄이 만나는 점 위에 놓습니다.</dd>
+<dt>3-3은 항상 금지인가요?</dt>
+<dd>아니요. 렌주 규칙에서 흑에게만 금지되고, 자유 규칙에서는 금지되지 않습니다.</dd>
+</dl>
+</section>
+</article>
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+<section class="related" aria-labelledby="relatedTitle">
+<h2 id="relatedTitle">관련 글</h2>
+<ul><li><a href="/guides/othello"><span class="cat">미니게임 규칙</span>오셀로 규칙과 이기는 요령</a></li><li><a href="/guides/janggi"><span class="cat">미니게임 규칙</span>장기 하는 법: 기물별 움직임과 초보 승부 팁</a></li><li><a href="/guides/yutnori-solitaire"><span class="cat">미니게임 규칙</span>윷놀이 규칙과 솔리테어 하는 법</a></li></ul>
+</section>
+<div class="links">
+<a class="btn ghost" href="/guides/">공략·가이드 목록</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
