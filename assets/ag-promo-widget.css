@@ -317,3 +317,59 @@ body.has-ag-promo-bar .nav {
     font-size: 13px;
   }
 }
+
+/* 모바일: 화면을 가리는 레이어 팝업 대신 하단 작은 카드로 표시 (본문 가림 최소화) */
+@media (max-width: 640px) {
+  .ag-popup-backdrop {
+    inset: auto 0 0 0;
+    top: auto;
+    align-items: flex-end;
+    padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: none;
+  }
+  .ag-popup-card {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    max-width: 420px;
+    max-height: none;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  }
+  .ag-popup-visual {
+    grid-column: 1;
+    grid-row: 1;
+    width: 84px;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .ag-popup-visual::after { display: none; }
+  .ag-popup-body {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 12px 44px 10px 12px;
+    text-align: left;
+  }
+  .ag-popup-eyebrow { display: none; }
+  .ag-popup-title { font-size: 17px; margin: 0 0 2px; }
+  .ag-popup-date { font-size: 12.5px; margin: 0 0 8px; }
+  .ag-popup-desc { display: none; }
+  .ag-popup-cta {
+    width: auto;
+    min-height: 34px;
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+  .ag-popup-foot {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 6px 12px;
+  }
+  .ag-popup-today,
+  .ag-popup-close-txt { font-size: 12px; padding: 6px; }
+  .ag-popup-x { top: 8px; right: 8px; width: 32px; height: 32px; }
+}
