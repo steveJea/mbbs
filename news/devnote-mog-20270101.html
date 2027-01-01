@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 마스터 오브 갱스터즈 — 보스 브리핑, 유닛별 자동 이동, 30명 보스 전원 전용 테마곡 (1월 1일)</title>
+<meta name="description" content="새해 첫 마스터 오브 갱스터즈 개발자 노트입니다. 작전 지도 보스 브리핑, 死 도장이 찍히는 승리 화면, 미니맵, 유닛별 자동 이동 설정, 보스 30명 전원 전용 테마곡, Ex 단계별 얼굴 그림을 소개합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-mog-20270101">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-mog-20270101">
+<meta property="og:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 보스 브리핑, 유닛별 자동 이동, 30명 보스 전원 전용 테마곡 (1월 1일)">
+<meta property="og:description" content="새해 첫 마스터 오브 갱스터즈 개발자 노트입니다. 작전 지도 보스 브리핑, 死 도장이 찍히는 승리 화면, 미니맵, 유닛별 자동 이동 설정, 보스 30명 전원 전용 테마곡, Ex 단계별 얼굴 그림을 소개합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20270101.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 보스 브리핑, 유닛별 자동 이동, 30명 보스 전원 전용 테마곡 (1월 1일)">
+<meta name="twitter:description" content="새해 첫 마스터 오브 갱스터즈 개발자 노트입니다. 작전 지도 보스 브리핑, 死 도장이 찍히는 승리 화면, 미니맵, 유닛별 자동 이동 설정, 보스 30명 전원 전용 테마곡, Ex 단계별 얼굴 그림을 소개합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20270101.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=7b7f7fe33135">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=094a2feb2aa0">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+.block p,.block dd{color:#d5d5d5;line-height:1.75;margin:.55rem 0}.block h3{font-family:'Noto Sans KR',sans-serif;font-size:1rem;margin:1.1rem 0 .4rem}.block ol{margin:.4rem 0;padding-left:1.35rem}.block dt{font-weight:700;margin-top:.9rem}.block dd{margin-left:0}.block .note{border-left:3px solid #d6b56d;padding:.55rem .85rem;background:#1c1a16}.tablewrap{overflow-x:auto}.block table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55;margin:.8rem 0}.block th,.block td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}.block th{background:#1c1c1c}</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/#news">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 마스터 오브 갱스터즈 — 보스 브리핑, 유닛별 자동 이동, 30명 보스 전원 전용 테마곡 (1월 1일)</h1>
+<p class="when">2027년 1월 1일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20270101.webp" width="1224" height="640" alt="왼쪽부터 보스 브리핑 창, 보스 얼굴에 死 도장이 찍힌 승리 화면, 유닛별 오토 설정 창, 전투 지도 미니맵 화면">
+<figcaption>왼쪽부터: 보스 브리핑 · 새 승리 화면 · 유닛별 오토 설정 · 미니맵 (테스트 서버)</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>새해 첫 업데이트, 한 판이 더 편하고 더 멋지게</h2>
+<p>새해 복 많이 받으세요! 마스터 오브 갱스터즈의 2027년 첫 개발자 노트입니다. 오늘은 직접 플레이하면서 "여기가 좀 불편하다" 싶었던 부분을 한꺼번에 손봤어요. 싸우기 전에는 상대를 미리 알 수 있게, 싸우는 중에는 길을 잃지 않게, 이긴 뒤에는 더 시원하게 바꾸는 데 집중했습니다.</p>
+<p class="note">이 글의 변경 사항은 테스트 서버에 먼저 적용한 것으로, 아직 실서버에는 반영되지 않았습니다.</p>
+</section>
+
+<section class="block" id="briefing">
+<h2>싸우기 전에, 보스 브리핑부터</h2>
+<p>작전 지도에서 <strong>보스를 누르면 브리핑 창</strong>이 뜹니다. 이번 판에서 만날 보스의 능력치와 특기, 그리고 함께 나오는 적 유닛들을 한눈에 볼 수 있어요.</p>
+<ul>
+<li>적 유닛마다 이름, 등급, 속성, 특기, 레벨, 근거리·원거리 파워를 보여 줍니다.</li>
+<li>적이 소환될 때 몇 단계(Ex)로 나오는지도 표시돼요.</li>
+</ul>
+<p>누가 나오는지 알고 들어가면 어떤 유닛을 데려갈지 고르기가 훨씬 쉬워집니다.</p>
+</section>
+
+<section class="block" id="victory">
+<h2>이기면, 보스 얼굴에 「死」 도장 쾅</h2>
+<p>승리 화면을 깔끔하게 정리했습니다. 길게 늘어서던 아군 성장 목록을 빼고, 쓰러뜨린 <strong>보스의 얼굴을 흑백으로 바꾼 뒤 빨간 「死」 도장</strong>을 찍어 보여 줍니다. 그 아래에는 이번 판의 수입·보상·경험치 같은 성과만 남기고, <strong>정비 · 다음 스테이지 · 처음</strong> 버튼 세 개만 두었어요. 이긴 순간의 손맛은 살리고, 다음 판으로 넘어가는 길은 짧게 만들었습니다.</p>
+</section>
+
+<section class="block" id="map">
+<h2>전투 지도에서 길을 잃지 않게</h2>
+<ul>
+<li><strong>미니맵:</strong> 전투 지도 왼쪽 위에 미니맵이 기본으로 뜹니다. 지금 보고 있는 곳은 흰 사각형으로, 아직 가 보지 않은 곳은 회색 윤곽으로 보여요. 미니맵을 누르면 그 위치로 화면이 바로 이동하고, ✕로 숨겼다가 다시 켤 수도 있습니다.</li>
+<li><strong>소환 목록 위치 유지:</strong> 본부의 신규 모집에서 목록 중간쯤 유닛을 고르면 목록이 맨 위로 튀어 올라가던 문제를 고쳤어요. 이제 고른 뒤에도 보던 자리 그대로입니다.</li>
+<li><strong>헷갈리던 바 정리:</strong> 메인 화면 레벨 밑의 경험치 바가 행동력처럼 보인다는 의견이 있어 없앴습니다. 경험치는 레벨을 누르면 나오는 작은 창에서 확인할 수 있어요.</li>
+</ul>
+</section>
+
+<section class="block" id="auto">
+<h2>유닛마다 따로 정하는 자동 이동</h2>
+<p>이번 업데이트의 핵심입니다. 유닛 아래의 <strong>[설정]</strong>을 누르고 목적지 칸과 행동 방식을 고르면, <strong>턴을 끝낼 때마다 그 유닛이 알아서 움직입니다.</strong> 목적지에 닿으면 자동 이동은 저절로 꺼지고 그 자리에서 대기해요. 물론 중간에 언제든 해제할 수 있습니다.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">행동</th><th scope="col">이렇게 움직여요</th></tr></thead>
+<tbody>
+<tr><th scope="row">도달</th><td>다른 건 신경 쓰지 않고 목적지까지 가는 데 집중</td></tr>
+<tr><th scope="row">전투</th><td>가는 길에 적을 만나면 먼저 싸움</td></tr>
+<tr><th scope="row">점령</th><td>거점 점령을 우선하면서 목적지로 이동</td></tr>
+<tr><th scope="row">AI</th><td>상황을 보고 전투·점령·이동을 스스로 판단</td></tr>
+</tbody></table></div>
+<p>기존 <strong>전체 오토</strong> 버튼은 남겨 두되, 누르면 모든 유닛이 「AI」 행동으로 한 번에 켜지는 단축 버튼으로 바꿨습니다. 주력 유닛은 직접 지휘하고 나머지는 자동으로 돌리는 식으로 섞어 쓸 수 있어요. 대전(PvP) 규칙은 바뀌지 않았습니다.</p>
+</section>
+
+<section class="block" id="bgm">
+<h2>보스 30명, 이제 모두 자기 테마곡으로</h2>
+<p>그동안 11명의 보스는 자기 곡이 없어 다른 보스의 곡을 빌려 쓰고 있었어요. 이번에 새 곡 11개가 들어오면서 <strong>1스테이지부터 30스테이지 마지막 보스까지 모든 보스가 전용 테마곡</strong>으로 등장합니다. 새 곡은 기존 곡과 볼륨을 맞췄고, 곡 끝과 처음을 살짝 겹쳐서 반복될 때도 끊기는 느낌 없이 자연스럽게 이어지게 했어요.</p>
+</section>
+
+<section class="block" id="ex">
+<h2>Ex가 오르면 얼굴 그림도 함께 바뀝니다</h2>
+<p>단계별 카드 그림이 있는 유닛 77명은 이제 Ex 단계가 오르면 <strong>지도 위 말, 유닛 목록, 정비 화면, 하단 유닛 바, 컷인까지</strong> 모두 그 단계의 그림으로 바뀝니다. 테두리도 <strong>Ex1은 파랑, Ex2는 보라, Ex3은 금색</strong>으로 빛나서 한눈에 성장 정도를 알 수 있어요. 적 유닛도 소환 단계에 맞는 얼굴로 나옵니다.</p>
+<h3>다음으로 준비 중인 것</h3>
+<ul>
+<li><strong>움직이는 보스 선택 화면:</strong> 처음 고를 수 있는 보스 5명(민홍기·강준철·문유선·선미영·이혜경)이 숨 쉬고 머리카락을 흔드는 움직이는 그림으로 바뀌고, 고르는 순간 작은 반응 모션도 나옵니다. 세 명은 이미 완성됐어요.</li>
+<li><strong>UR 단계별 카드:</strong> 아직 단계별 그림이 없는 UR 22명의 카드 제작을 시작했습니다. 단계가 오를수록 의상·배경·오라가 점점 화려해질 예정이에요.</li>
+</ul>
+</section>
+
+<section class="block" id="play">
+<h2>지금 플레이하기</h2>
+<p>현재 공개된 마스터 오브 갱스터즈는 <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">mg.violenceroyale.com</a>에서 플레이하실 수 있어요. 오늘 소개한 변경 사항이 실서버에 적용되면 <a href="/news/">개발자 노트</a>에서 다시 알려 드리겠습니다.</p>
+</section>
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn" href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
