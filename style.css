@@ -125,3 +125,8 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none}
 .share-feedback{display:none;font-size:.82rem;font-weight:700;color:#fff;pointer-events:none;white-space:nowrap;margin-left:-.1rem}
 .share-feedback.is-show{display:inline}
 .share-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 상단 메뉴 통일(공략·가이드 추가) — 좁은 화면에서 메뉴가 로고와 겹치거나 줄바꿈되지 않게 */
+.nav nav a{white-space:nowrap}
+@media(max-width:600px){.nav nav{gap:.6rem;font-size:.8rem}}
+@media(max-width:430px){.nav{padding-inline:.75rem}.brand span{display:none}.nav nav{gap:.55rem;font-size:.8rem}}
+@media(max-width:350px){.nav nav{gap:.42rem;font-size:.72rem}.brand img{height:24px}}

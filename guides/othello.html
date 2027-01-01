@@ -1,0 +1,138 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오셀로 규칙과 이기는 요령 — 공략·가이드 | MBBS.KR</title>
+<meta name="description" content="오셀로(리버시)의 처음 배치와 돌을 뒤집는 규칙, 게임이 끝나는 조건, 모서리와 X칸·C칸의 중요성, 이기는 요령 6가지를 판 그림과 함께 쉽게 설명합니다.">
+<link rel="canonical" href="https://mbbs.kr/guides/othello">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/guides/othello">
+<meta property="og:title" content="오셀로 규칙과 이기는 요령 — 공략·가이드 | MBBS.KR">
+<meta property="og:description" content="오셀로(리버시)의 처음 배치와 돌을 뒤집는 규칙, 게임이 끝나는 조건, 모서리와 X칸·C칸의 중요성, 이기는 요령 6가지를 판 그림과 함께 쉽게 설명합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/guides/othello-map.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="오셀로 규칙과 이기는 요령 — 공략·가이드 | MBBS.KR">
+<meta name="twitter:description" content="오셀로(리버시)의 처음 배치와 돌을 뒤집는 규칙, 게임이 끝나는 조건, 모서리와 X칸·C칸의 중요성, 이기는 요령 6가지를 판 그림과 함께 쉽게 설명합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/guides/othello-map.svg">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=guides1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=guides1">
+<link rel="stylesheet" href="/guides/guides.css?v=g1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "오셀로 규칙과 이기는 요령", "description": "오셀로(리버시)의 처음 배치와 돌을 뒤집는 규칙, 게임이 끝나는 조건, 모서리와 X칸·C칸의 중요성, 이기는 요령 6가지를 판 그림과 함께 쉽게 설명합니다.", "image": ["https://mbbs.kr/assets/img/guides/othello-map.svg"], "datePublished": "2027-01-01", "dateModified": "2027-01-01", "inLanguage": "ko-KR", "author": {"@type": "Organization", "name": "엔터인코드 개발팀", "url": "https://entincode.co.kr/"}, "publisher": {"@type": "Organization", "name": "Ent.incode", "url": "https://entincode.co.kr/", "logo": {"@type": "ImageObject", "url": "https://mbbs.kr/img/logo.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mbbs.kr/guides/othello"}, "isPartOf": {"@type": "CollectionPage", "@id": "https://mbbs.kr/guides/", "name": "공략·가이드"}}</script>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/guides/" aria-current="page">공략·가이드</a><a href="/news/">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Guides · 미니게임 규칙</p>
+<h1>오셀로 규칙과 이기는 요령</h1>
+<p class="when"><span>글 <b>엔터인코드 개발팀</b></span><span class="sep">·</span><span class="nw">작성 <time datetime="2027-01-01">2027년 1월 1일</time></span><span class="sep">·</span><span class="nw">수정 <time datetime="2027-01-01">2027년 1월 1일</time></span></p>
+<div class="toc"><b>이 글의 순서</b><ol><li><a href="#setup">판과 처음 배치</a></li><li><a href="#rules">돌을 놓는 규칙</a></li><li><a href="#corners">모서리가 중요한 이유</a></li><li><a href="#tips">이기는 요령 6가지</a></li><li><a href="#example">한 판의 흐름 예시</a></li><li><a href="#play">어비스 게이트 오셀로로 즐겨 보기</a></li><li><a href="#faq">자주 묻는 질문</a></li></ol></div>
+
+<article class="guide-body">
+<section class="block" id="intro">
+<p>오셀로(리버시)는 8×8 판에서 검은 돌과 흰 돌로 상대 돌을 뒤집어 가는 보드게임입니다. 규칙은 단순해서 몇 분이면 배울 수 있지만, 마지막 한 수까지 판이 뒤집히는 일이 많아 쉽게 이길 수는 없어요. 이 글에서는 기본 규칙과 돌을 놓는 방법, 그리고 모서리와 가장자리를 활용하는 이기는 요령을 정리했습니다.</p>
+</section>
+
+<section class="block" id="setup">
+<h2>판과 처음 배치</h2>
+<p>오셀로는 가로 8칸, 세로 8칸의 판을 씁니다. 처음에는 판 한가운데 네 칸에 검은 돌 2개와 흰 돌 2개를 엇갈리게 놓습니다. 검은 돌은 왼쪽 아래와 오른쪽 위, 흰 돌은 왼쪽 위와 오른쪽 아래에 두는 배치가 일반적이에요. <strong>검은 돌이 먼저</strong> 둡니다.</p>
+<figure class="shot"><img src="/assets/img/guides/othello-map.svg" width="760" height="800" alt="오셀로 판의 칸별 가치 지도. 네 모서리는 별표, 모서리 옆 칸은 느낌표, 가장자리는 파란색으로 표시되어 있고 가운데에 처음 돌 4개가 놓여 있다"><figcaption>가운데 네 칸이 처음 배치입니다. 칸의 색은 뒤에서 설명할 「좋은 자리」와 「위험한 자리」를 뜻합니다.</figcaption></figure>
+</section>
+
+<section class="block" id="rules">
+<h2>돌을 놓는 규칙</h2>
+<ol>
+<li>자기 차례에는 <strong>빈칸 하나</strong>에 자기 색 돌을 놓습니다.</li>
+<li>새로 놓은 돌과 판 위에 있던 자기 돌 사이에 <strong>상대 돌이 일직선으로 끼이면</strong>, 끼인 상대 돌을 모두 자기 색으로 뒤집습니다.</li>
+<li>가로, 세로, 대각선 <strong>8방향</strong> 모두 해당하며, 한 수로 여러 방향을 동시에 뒤집을 수도 있습니다.</li>
+<li>상대 돌을 <strong>하나도 뒤집을 수 없는 칸에는 놓을 수 없습니다.</strong></li>
+<li>놓을 수 있는 칸이 하나도 없으면 차례를 넘기고(패스), 상대가 다시 둡니다.</li>
+</ol>
+<p class="note">예시: 가로줄에 「● ○ ○」가 있고 그 오른쪽이 빈칸이라면, 검은 돌(●)을 빈칸에 놓아 「● ○ ○ ●」를 만들 수 있습니다. 사이에 끼인 흰 돌 두 개가 검은 돌로 뒤집혀 「● ● ● ●」가 됩니다.</p>
+<h3>게임이 끝나는 때</h3>
+<p>판이 모두 차거나, <strong>두 사람 모두 놓을 곳이 없으면</strong> 게임이 끝납니다. 한쪽이 둘 곳이 없어도 상대가 둘 곳이 있으면 게임은 계속되고, 둘 곳이 없는 쪽만 쉽니다. 끝났을 때 <strong>자기 색 돌이 더 많은 쪽</strong>이 이기고, 수가 같으면 무승부입니다.</p>
+</section>
+
+<section class="block" id="corners">
+<h2>모서리가 중요한 이유</h2>
+<p>오셀로에서 가장 중요한 자리는 <strong>네 모서리</strong>입니다. 모서리에 놓인 돌은 바깥쪽이 막혀 있어서 어느 방향에서도 끼일 수 없어요. 그래서 한 번 차지한 모서리는 게임이 끝날 때까지 뒤집히지 않습니다.</p>
+<p>반대로 모서리 <strong>바로 옆 칸</strong>은 조심해야 합니다. 위 그림에서 느낌표로 표시한 칸이에요.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">자리</th><th scope="col">위치</th><th scope="col">왜 위험한가</th></tr></thead>
+<tbody>
+<tr><th scope="row">X칸</th><td>모서리에서 대각선 안쪽 칸</td><td>여기에 두면 상대가 모서리를 차지하기 쉬워집니다.</td></tr>
+<tr><th scope="row">C칸</th><td>모서리 바로 옆, 가장자리 칸</td><td>상대에게 모서리를 내주는 발판이 되기 쉽습니다.</td></tr>
+<tr><th scope="row">가장자리</th><td>판의 바깥 테두리 칸</td><td>모서리와 이어지면 안정적이지만, 중간에 상대 돌이 끼면 뒤집힐 수 있습니다.</td></tr>
+</tbody></table></div>
+<p>초보 때는 「X칸과 C칸은 되도록 늦게, 모서리는 기회가 오면 바로」라고 기억해 두면 좋습니다.</p>
+</section>
+
+<section class="block" id="tips">
+<h2>이기는 요령 6가지</h2>
+<ol>
+<li><strong>초반에는 돌을 적게 가지세요.</strong> 초반에 돌을 많이 뒤집으면 상대가 놓을 수 있는 칸이 늘어납니다. 처음에는 자기 돌을 가운데 쪽에 작게 모아 두는 편이 유리해요.</li>
+<li><strong>둘 수 있는 곳을 줄이세요.</strong> 내가 둘 수 있는 칸이 많고 상대가 둘 수 있는 칸이 적으면, 상대는 싫은 자리에 둘 수밖에 없습니다. 이것을 「좋은 수를 많이 가진다」고 생각하세요.</li>
+<li><strong>모서리를 노리세요.</strong> 모서리를 차지하면 그 돌을 기준으로 가장자리까지 안정적으로 넓힐 수 있습니다.</li>
+<li><strong>가장자리는 모서리와 이어서.</strong> 모서리를 가진 뒤 가장자리를 이어 가면 잘 뒤집히지 않는 「벽」이 됩니다. 하지만 모서리 없이 가장자리 가운데만 차지하면 양쪽에서 공격받을 수 있어요.</li>
+<li><strong>짝수 이론을 알아 두세요.</strong> 한쪽 구역에서 빈칸이 짝수 개 남아 있으면 나중에 두는 쪽이, 홀수 개면 먼저 두는 쪽이 그 구역의 마지막 칸을 차지하기 쉽습니다. 판 전체의 마지막 수를 누가 두는지 가늠할 때 도움이 됩니다.</li>
+<li><strong>마지막까지 세지 마세요.</strong> 중간에 돌이 많아도 끝이 아닙니다. 마지막 몇 수 동안 한 줄이 통째로 뒤집히는 일이 흔하니, 끝날 때까지 둘 곳을 신중하게 고르세요.</li>
+</ol>
+</section>
+
+<section class="block" id="example">
+<h2>한 판의 흐름 예시</h2>
+<p>초보끼리 두면 흔히 이런 흐름이 나옵니다.</p>
+<ol>
+<li><strong>초반:</strong> 둘 다 뒤집을 수 있는 만큼 뒤집으며 돌을 늘립니다. 이때 돌을 많이 가진 쪽이 이기고 있다고 착각하기 쉬워요.</li>
+<li><strong>중반:</strong> 누군가 X칸이나 C칸에 두면서 모서리가 열립니다. 모서리를 먼저 차지한 쪽이 가장자리를 넓히기 시작합니다.</li>
+<li><strong>종반:</strong> 빈칸이 줄어들면 둘 곳이 정해집니다. 안정적인 모서리와 가장자리를 가진 쪽이 마지막에 한꺼번에 뒤집으며 역전하기도 합니다.</li>
+</ol>
+<p>그래서 오셀로는 <strong>초반의 돌 개수보다 중반의 자리 선택</strong>이 더 중요합니다. 돌을 조금 잃더라도 상대가 위험한 칸에 두게 만드는 쪽이 결국 이기는 경우가 많아요.</p>
+</section>
+
+<section class="block" id="play">
+<h2>어비스 게이트 오셀로로 즐겨 보기</h2>
+<figure class="shot"><img src="/assets/img/guides/othello-web.webp" width="1024" height="578" alt="바이올런스 로얄 오셀로 소개 이미지. 검은 돌과 흰 돌 주변에 여러 캐릭터가 서 있다"><figcaption>바이올런스 로얄 오셀로</figcaption></figure>
+<p>어비스 게이트 오셀로는 정통 오셀로(리버시) 규칙에 개성 있는 SD 캐릭터와 화려한 연출을 더한 1인용 전략 보드게임입니다. <strong>10명의 SD 캐릭터</strong> 가운데 원하는 진영과 캐릭터를 골라 대결할 수 있고, mbbs.kr 미니게임 소개에는 「안전지대 귀족들 vs 배척지 소녀들, 10명의 SD 캐릭터와 필살기로 즐기는 전략 오셀로」라고 소개되어 있어요.</p>
+<div class="links">
+<a class="btn red" href="https://onesto.re/oneplay/0001016004" target="_blank" rel="noopener">원스토어 원플레이에서 웹으로 하기</a>
+<a class="btn" href="https://onesto.re/0001015393" target="_blank" rel="noopener">원스토어 앱으로 받기</a>
+</div>
+</section>
+
+<section class="block faq" id="faq">
+<h2>자주 묻는 질문</h2>
+<dl>
+<dt>아무 빈칸에나 놓을 수 있나요?</dt>
+<dd>아니요. 상대 돌을 하나 이상 뒤집을 수 있는 칸에만 놓을 수 있습니다.</dd>
+<dt>놓을 곳이 없으면 지나요?</dt>
+<dd>아니요. 놓을 곳이 없으면 차례를 넘기고 상대가 둡니다. 두 사람 모두 놓을 곳이 없을 때 게임이 끝납니다.</dd>
+<dt>돌을 많이 뒤집으면 좋은 건가요?</dt>
+<dd>초반에는 그렇지 않은 경우가 많습니다. 돌을 많이 가지면 상대가 둘 수 있는 칸이 늘어나기 쉬워요. 최종 돌 개수는 게임이 끝났을 때만 따집니다.</dd>
+<dt>모서리를 빼앗기면 끝인가요?</dt>
+<dd>불리해지지만 끝난 것은 아닙니다. 남은 모서리와 가장자리를 지키고, 상대가 둘 곳을 줄이는 수를 찾아보세요.</dd>
+</dl>
+</section>
+</article>
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+<section class="related" aria-labelledby="relatedTitle">
+<h2 id="relatedTitle">관련 글</h2>
+<ul><li><a href="/guides/gomoku"><span class="cat">미니게임 규칙</span>오목 하는 법과 승리 전략</a></li><li><a href="/guides/janggi"><span class="cat">미니게임 규칙</span>장기 하는 법: 기물별 움직임과 초보 승부 팁</a></li><li><a href="/guides/yutnori-solitaire"><span class="cat">미니게임 규칙</span>윷놀이 규칙과 솔리테어 하는 법</a></li></ul>
+</section>
+<div class="links">
+<a class="btn ghost" href="/guides/">공략·가이드 목록</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>

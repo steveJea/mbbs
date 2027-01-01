@@ -1,0 +1,55 @@
+/* 공략·가이드 게시판 */
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.2;margin-bottom:.8rem;word-break:keep-all}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem;font-size:.95rem}
+.when .sep{color:var(--mut);margin:0 .35rem}
+.shot{margin:0 0 1.2rem}
+.shot img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center;word-break:keep-all}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.2rem;margin:0 0 .7rem;word-break:keep-all}
+.block ul,.block ol{margin:.4rem 0;padding-left:1.25rem}
+.block li{color:#d5d5d5;line-height:1.75;margin:.4rem 0;word-break:keep-all}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.block p,.block dd{color:#d5d5d5;line-height:1.8;margin:.55rem 0;word-break:keep-all}
+.block h3{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.02rem;margin:1.2rem 0 .4rem;color:#f1f1f1}
+.block dt{font-weight:700;margin-top:1rem;color:#fff;word-break:keep-all}
+.block dd{margin-left:0}
+.block .note{border-left:3px solid #d6b56d;padding:.55rem .85rem;background:#1c1a16}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.8rem 0}
+.block table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55}
+.block th,.block td{border:1px solid var(--line);padding:.5rem .55rem;text-align:left;vertical-align:top;word-break:keep-all}
+.block th{background:#1c1c1c}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px;text-decoration:none}
+.toc{border:1px dashed var(--line);border-radius:14px;padding:.8rem 1rem .9rem;margin:0 0 1rem}
+.toc b{display:block;margin-bottom:.3rem}
+.toc ol{margin:0;padding-left:1.3rem}
+.toc li{margin:.15rem 0}
+.toc a{color:#d5d5d5}
+.related{margin-top:1.6rem}
+.related h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.related ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.related li{background:#141416;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px}
+.related a{display:block;padding:.85rem 1rem;text-decoration:none;color:#eee;font-weight:700;word-break:keep-all}
+.related a:hover{color:var(--red2)}
+.related .cat{display:block;font-size:.8rem;color:var(--mut);font-weight:400;margin-bottom:.2rem}
+/* 목록 */
+.gd-lead{color:#d5d5d5;line-height:1.8;margin:0 0 1.4rem;word-break:keep-all}
+.gd-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.gd-card{background:#141416;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.gd-card a.gd-link{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit}
+.gd-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0c0c0e}
+.gd-body{padding:1rem 1.1rem 1.15rem}
+.gd-meta{display:flex;gap:.5rem;align-items:center;font-size:.82rem;color:var(--mut);margin-bottom:.4rem}
+.gd-cat{border:1px solid var(--line);border-radius:4px;padding:.05rem .45rem;font-weight:700}
+.gd-card h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.12rem;margin:0 0 .4rem;line-height:1.4;word-break:keep-all}
+.gd-card a.gd-link:hover h2{color:var(--red2)}
+.gd-card p{margin:0;color:#cfcfcf;font-size:.93rem;line-height:1.65;word-break:keep-all}
+.gd-about{margin-top:1.6rem}
+@media(max-width:720px){.gd-list{grid-template-columns:1fr}}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}.block table{font-size:.86rem}}
+/* 상단 메뉴: 항목이 늘어나도 좁은 화면에서 가로로 넘치지 않게 */
+@media(max-width:600px){.nav{padding:.6rem .8rem}.nav nav{gap:.6rem;font-size:.8rem}.nav nav a{white-space:nowrap}.brand img{height:26px}}
+@media(max-width:380px){.nav nav{gap:.45rem;font-size:.74rem}.brand span{display:none}}
+.when .nw{white-space:nowrap}
