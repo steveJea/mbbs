@@ -1,0 +1,132 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 마스터 오브 갱스터즈 — 보스 캐릭터 뽑기 추가와 실서버 업데이트, 새 모드 습격전 준비 (1월 2일)</title>
+<meta name="description" content="마스터 오브 갱스터즈 실서버 업데이트로 스테이지 보스를 뽑기로 얻을 수 있게 되었고, 움직이는 보스 선택 화면과 새 카드 그림이 추가되었습니다. 테스트 중인 웨이브 생존 모드 습격전도 소개합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-mog-20270102">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-mog-20270102">
+<meta property="og:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 보스 캐릭터 뽑기 추가와 실서버 업데이트, 새 모드 습격전 준비 (1월 2일)">
+<meta property="og:description" content="마스터 오브 갱스터즈 실서버 업데이트로 스테이지 보스를 뽑기로 얻을 수 있게 되었고, 움직이는 보스 선택 화면과 새 카드 그림이 추가되었습니다. 테스트 중인 웨이브 생존 모드 습격전도 소개합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20270102.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 마스터 오브 갱스터즈 — 보스 캐릭터 뽑기 추가와 실서버 업데이트, 새 모드 습격전 준비 (1월 2일)">
+<meta name="twitter:description" content="마스터 오브 갱스터즈 실서버 업데이트로 스테이지 보스를 뽑기로 얻을 수 있게 되었고, 움직이는 보스 선택 화면과 새 카드 그림이 추가되었습니다. 테스트 중인 웨이브 생존 모드 습격전도 소개합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-mog-20270102.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=guides1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=guides1">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+.block p,.block dd{color:#d5d5d5;line-height:1.75;margin:.55rem 0}.block h3{font-family:'Noto Sans KR',sans-serif;font-size:1rem;margin:1.1rem 0 .4rem}.block ol{margin:.4rem 0;padding-left:1.35rem}.block dt{font-weight:700;margin-top:.9rem}.block dd{margin-left:0}.block .note{border-left:3px solid #d6b56d;padding:.55rem .85rem;background:#1c1a16}.tablewrap{overflow-x:auto}.block table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55;margin:.8rem 0}.block th,.block td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}.block th{background:#1c1c1c}</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/guides/">공략·가이드</a><a href="/news/">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 마스터 오브 갱스터즈 — 보스 캐릭터 뽑기 추가와 실서버 업데이트, 새 모드 습격전 준비 (1월 2일)</h1>
+<p class="when">2027년 1월 2일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-mog-20270102.webp" width="1200" height="445" alt="마스터 오브 갱스터즈 SR 보스 정치욱의 기본, Ex1, Ex2, Ex3 카드 그림">
+<figcaption>왼쪽부터 정치욱의 기본 · Ex1 · Ex2 · Ex3 카드</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>1월 2일 새벽, 실서버에 업데이트를 적용했어요</h2>
+<p>안녕하세요, 마스터 오브 갱스터즈 개발팀입니다. <strong>2027년 1월 2일 00시 무렵(한국 시간)</strong> 테스트 서버에서 다듬어 온 변경 사항을 실서버에 적용했습니다. 어제 소개한 <a href="/news/devnote-mog-20270101">보스 브리핑, 새 승리 화면, 미니맵, 유닛별 자동 이동, 보스 전용 테마곡</a>도 함께 들어가, 이제 <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈</a>에서 직접 즐기실 수 있어요. 기존 플레이 기록은 그대로 유지됩니다. 이전 화면이 보이면 탭을 닫았다가 다시 열어 주세요.</p>
+<p class="note">아래 앞부분의 세 가지는 실서버에 적용된 내용입니다. 「테스트 서버」라고 표시한 뒷부분의 내용은 아직 테스트 중이며 정식 적용 전에 바뀔 수 있습니다.</p>
+</section>
+
+<section class="block" id="boss-gacha">
+<h2>상대했던 보스를 이제 내 편으로</h2>
+<p>뽑기 목록에 <strong>보스 캐릭터</strong>가 추가되었습니다. SR은 기존 11명에서 <strong>30명</strong>으로, UR은 기존 15명에서 <strong>22명</strong>으로 늘었어요. 등급별 확률은 그대로입니다.</p>
+<ul>
+<li>뽑기로 얻은 스테이지 보스는 다른 부하처럼 모집해 함께 싸울 수 있습니다.</li>
+<li>게임을 시작할 때 고르는 플레이어 보스 5명도 뽑기에 나옵니다. 이 다섯 명은 부하로 쓸 수 없는 대신, 중복해서 얻은 카드를 합성해 별을 올리면 보스로 출전할 때 더 강해집니다.</li>
+<li>한 판에서 같은 캐릭터가 보스와 부하로 동시에 나오지는 않습니다.</li>
+</ul>
+<p>스토리에서 매번 벽처럼 막아섰던 보스의 능력을 이번에는 직접 지휘해 보세요.</p>
+</section>
+
+<section class="block" id="cards">
+<h2>성장할수록 달라지는 카드와 움직이는 보스 선택 화면</h2>
+<p>단계별 그림이 없던 <strong>UR 캐릭터 22명</strong>과 SR 보스들의 카드 그림을 새로 넣어, 뽑기로 얻을 수 있는 보스들도 Ex 단계에 따라 모습이 바뀝니다. 단계가 오를수록 의상과 배경, 효과가 화려해져요. 상대 진영의 스테이지 보스로 등장할 때는 기존 그림이 그대로 나옵니다.</p>
+<p>게임을 시작할 때 고를 수 있는 보스 5명, <strong>민홍기·강준철·문유선·선미영·이혜경</strong>의 선택 화면도 움직이는 그림으로 바뀌었습니다.</p>
+<p>초상화 테두리는 어제 안내한 Ex 단계별 색 대신 <strong>원래의 등급 색</strong>으로 되돌렸습니다. UR은 금색, SR은 보라색처럼 테두리로 등급을 알아보고, Ex 단계는 빛의 세기와 작은 점 1~3개로 구분할 수 있어요. 유닛 이동에서 <strong>[다음]</strong>을 누르면 자동 이동을 설정하지 않은 유닛부터 선택되어, 직접 움직일 유닛을 빠뜨리지 않고 지휘할 수 있습니다.</p>
+</section>
+
+<section class="block" id="enemies">
+<h2>더 거세진 적의 물량과 보스의 성장</h2>
+<p>스테이지마다 등장하는 적 유닛과 레벨, 적 보스가 시작할 때 가진 상납금을 새로 조정했습니다. 적 보스마다 시작 레벨도 정했어요. 뒤쪽 스테이지로 갈수록 적이 더 많은 무리를 지어 나타나니, 전투 전에 브리핑을 확인하고 부대를 준비해 주세요.</p>
+<p>내 보스도 함께 성장합니다. 전투에서 승리하면 <strong>부하들이 얻은 경험치 합계의 10%</strong>를 보스가 추가로 받습니다.</p>
+</section>
+
+<section class="block" id="raid">
+<h2>새 모드 「습격전」을 테스트하고 있어요 (테스트 서버)</h2>
+<p>얼마나 오래 버틸 수 있는지 겨루는 새 모드 <strong>습격전</strong>을 테스트 서버에 만들었습니다. 허브에서 습격전에 들어가 보스를 고르면, 키워 둔 부하들을 레벨·별·장비 그대로 데리고 출전합니다. 사방에서 몰려오는 적이 웨이브마다 점점 강해지고, 내 보스가 쓰러지면 게임이 끝나요.</p>
+<figure class="shot" style="max-width:560px;margin:1rem auto 1.2rem">
+<img src="/assets/img/news/devnote-mog-20270102-raid.webp" width="692" height="760" loading="lazy" alt="마스터 오브 갱스터즈 습격전 전투 화면 두 장">
+<figcaption>습격전 전투 화면 (테스트 서버)</figcaption>
+</figure>
+<ul>
+<li>입장할 때는 행동력 20이 필요하며, 웨이브를 넘길 때마다 상납금 100을 받습니다. 5·10·15웨이브에는 강적도 한 명씩 등장합니다.</li>
+<li>그 주에 처음으로 10웨이브를 버티면 <strong>체력환과 회생환</strong>을 하나씩 드립니다.</li>
+<li>버틴 웨이브 수로 <strong>주간 랭킹</strong>이 매겨지며, 랭킹은 매주 월요일 0시에 초기화됩니다. 랭킹 보상은 우편으로 보내 드립니다.</li>
+<li>오른쪽 위에서 현재 웨이브, 다음 웨이브까지 남은 턴, 남은 적 수와 등급을 확인할 수 있습니다.</li>
+<li>중간에 나가도 진행 상황이 저장됩니다. 다시 들어와 <strong>「이어하기」</strong>를 누르면 행동력을 더 쓰지 않고 계속할 수 있어요.</li>
+<li>빠르게 움직여야 하는 모드인 만큼 습격전에서는 이동력이 1 늘어납니다.</li>
+</ul>
+</section>
+
+<section class="block" id="story-test">
+<h2>스토리를 더 오래 즐길 수 있도록 (테스트 서버)</h2>
+<ul>
+<li><strong>전투 중 회생환:</strong> [본부]에서 유닛 목록을 열고 쓰러진 유닛에게 회생환을 쓰면, 레벨과 Ex를 유지한 채 본진 옆에서 체력 절반으로 다시 나옵니다. 아껴 키운 유닛을 전투 도중에도 구할 수 있게 하려는 변경이에요.</li>
+<li><strong>상납금으로 아이템 구매:</strong> 상점에서 회생환(10,000), 체력환(5,000), 정신환(5,000)을 상납금으로도 살 수 있습니다. 기존 심연석 가격은 그대로예요.</li>
+<li><strong>적 소환 속도 조정:</strong> 스토리에서 적이 한 턴에 소환하는 수를 1~10스테이지 2명, 11~20스테이지 3명, 21~30스테이지 4명으로 제한했습니다. 전투 전 적군 목록도 실제로 나오는 유닛과 같게 맞췄습니다.</li>
+<li><strong>새 모집 규칙:</strong> 스토리에서는 R 이상 캐릭터를 한 판에 한 명씩만 모집하고, 노멀은 여러 명을 모집할 수 있습니다. 스테이지를 깨면 살아남은 노멀은 자동으로 정리되면서 상납금과 경험치를 남기고, 이 경험치는 경험치 상자가 있을 때 정비 화면에서 R 이상 유닛에게 나눠 줄 수 있어요. 대전(PvP)과 습격전은 기존 규칙을 유지합니다.</li>
+</ul>
+</section>
+
+<section class="block" id="visual-test">
+<h2>카드와 보스 선택 화면도 한 번 더 다듬었어요 (테스트 서버)</h2>
+<p>보스 선택 화면의 다섯 보스 영상을 얼굴 비율이 더 자연스러운 새 영상으로 바꿨습니다. 보스를 넘겨 볼 때는 대기 동작이 나오고, <strong>「결정」</strong>을 누르면 선택 동작이 나옵니다. 소환 카드에는 등급마다 다른 색의 오라를 넣었고, SR·UR·MR 카드에는 가끔 빛이 지나가며 작은 별빛이 반짝이는 효과를 더했어요. 이 밖에 모바일에서 전투 지도를 눌러도 반응하지 않던 문제와 일부 화면 겹침을 수정했습니다.</p>
+</section>
+
+<section class="block" id="play">
+<h2>지금 플레이하기</h2>
+<p>실서버 업데이트는 <a href="https://mg.violenceroyale.com" target="_blank" rel="noopener">mg.violenceroyale.com</a>에서 바로 만나 보세요. 테스트 중인 습격전과 스토리 변경 사항은 실서버에 적용될 때 <a href="/news/">개발자 노트</a>로 다시 알려 드리겠습니다.</p>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn" href="https://mg.violenceroyale.com" target="_blank" rel="noopener">마스터 오브 갱스터즈 플레이</a>
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
