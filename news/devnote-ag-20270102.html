@@ -1,0 +1,112 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[개발자 노트] 어비스 게이트 — 1월 2일 업데이트 적용, 스페셜 소환 재오픈과 시련의 탑 개선 (1월 2일)</title>
+<meta name="description" content="어비스 게이트의 1월 2일 업데이트를 실서버에 적용했습니다. 1월 31일까지 다시 열린 스페셜 소환, 배너별 확률표, 탑마다 따로 저장되는 시련의 탑 파티를 소개합니다.">
+<link rel="canonical" href="https://mbbs.kr/news/devnote-ag-20270102">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MBBS.KR">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mbbs.kr/news/devnote-ag-20270102">
+<meta property="og:title" content="[개발자 노트] 어비스 게이트 — 1월 2일 업데이트 적용, 스페셜 소환 재오픈과 시련의 탑 개선 (1월 2일)">
+<meta property="og:description" content="어비스 게이트의 1월 2일 업데이트를 실서버에 적용했습니다. 1월 31일까지 다시 열린 스페셜 소환, 배너별 확률표, 탑마다 따로 저장되는 시련의 탑 파티를 소개합니다.">
+<meta property="og:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20270102.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[개발자 노트] 어비스 게이트 — 1월 2일 업데이트 적용, 스페셜 소환 재오픈과 시련의 탑 개선 (1월 2일)">
+<meta name="twitter:description" content="어비스 게이트의 1월 2일 업데이트를 실서버에 적용했습니다. 1월 31일까지 다시 열린 스페셜 소환, 배너별 확률표, 탑마다 따로 저장되는 시련의 탑 파티를 소개합니다.">
+<meta name="twitter:image" content="https://mbbs.kr/assets/img/news/devnote-ag-20270102.webp">
+<link rel="icon" type="image/webp" href="/img/favicon.webp">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=guides1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9WVC443VE6"></script>
+<script src="/assets/analytics.js?v=csp1"></script>
+<link rel="stylesheet" href="/minigames.css?v=guides1">
+<style>
+main.page{padding:6.5rem 0 4rem}
+.page h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin-bottom:.8rem}
+.when{color:#d5d5d5;line-height:1.75;margin:0 0 1.2rem}
+.shot{margin:0 0 1.2rem}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mut);font-size:.86rem;margin-top:.5rem;text-align:center}
+.block{border:1px solid var(--line);border-radius:18px;background:#111;padding:1.15rem 1.15rem 1.2rem;margin:0 0 .9rem}
+.block h2{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:1.15rem;margin:0 0 .7rem}
+.block ul{margin:0;padding-left:1.15rem}
+.block li{color:#d5d5d5;line-height:1.7;margin:.4rem 0}
+.block a{text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{min-height:44px}
+@media(max-width:600px){main.page{padding:5.2rem 0 3rem}.block{padding:1rem}}
+.block p,.block dd{color:#d5d5d5;line-height:1.75;margin:.55rem 0}.block h3{font-family:'Noto Sans KR',sans-serif;font-size:1rem;margin:1.1rem 0 .4rem}.block ol{margin:.4rem 0;padding-left:1.35rem}.block dt{font-weight:700;margin-top:.9rem}.block dd{margin-left:0}.block .note{border-left:3px solid #d6b56d;padding:.55rem .85rem;background:#1c1a16}.tablewrap{overflow-x:auto}.block table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.55;margin:.8rem 0}.block th,.block td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}.block th{background:#1c1c1c}</style>
+</head><body>
+<header class="nav"><a class="brand" href="/"><img src="/assets/img/vr-logo.webp" alt="Violence Royale"><span>MBBS</span></a>
+<nav><a href="/#games">게임</a><a href="/minigames">미니게임</a><a href="/guides/">공략·가이드</a><a href="/news/">소식</a><a href="/#dex">도감</a></nav></header>
+<main class="sec page"><div class="wrap">
+<p class="kicker">Dev notes</p>
+<h1>[개발자 노트] 어비스 게이트 — 1월 2일 업데이트 적용, 스페셜 소환 재오픈과 시련의 탑 개선 (1월 2일)</h1>
+<p class="when">2027년 1월 2일</p>
+<figure class="shot">
+<img src="/assets/img/news/devnote-ag-20270102.webp" width="1200" height="670" alt="어비스 게이트 시련의 탑 어둠의 탑 화면. 각 층의 적 카드에 레벨이 표시되어 있다">
+<figcaption>시련의 탑 「어둠의 탑」 PC 화면 (업데이트 전 테스트 서버에서 촬영)</figcaption>
+</figure>
+<section class="block" id="intro">
+<h2>준비하던 업데이트를 실서버에 적용했어요</h2>
+<p>안녕하세요, 어비스 게이트 개발팀입니다. 예고해 드린 대로 <strong>2027년 1월 2일(토) 저녁 8시 30분 무렵(한국 시간)</strong> 업데이트를 실서버에 적용했습니다. 그동안 테스트 서버에서 확인하던 UR·MR·LR 카드의 스킬 영상, 새로 바뀐 메인·스토리 화면, 친구를 찾을 때 쓰는 유저 ID 등을 이제 실서버에서 만나실 수 있어요. 지난 상세 내용은 <a href="/news/devnote-ag-20261229">12월 29일</a>, <a href="/news/devnote-ag-20261230">12월 30일</a>, <a href="/news/devnote-ag-20261231">12월 31일</a> 개발자 노트에 정리해 두었습니다.</p>
+<p>업데이트 뒤에도 이전 화면이 보인다면 앱을 완전히 종료했다가 다시 켜 주세요. 아래에는 마지막 예고 이후 추가로 바꾼 내용을 소개합니다.</p>
+</section>
+
+<section class="block" id="summon">
+<h2>스페셜 소환이 1월 31일까지 다시 열렸어요</h2>
+<p>12월 30일에 기간이 끝나 닫혀 있던 <strong>스페셜 소환</strong>을 다시 열었습니다. 기간은 <strong>2027년 1월 31일 23시 59분(한국 시간)</strong>까지이며, 픽업 카드는 기존과 같은 <strong>하지혜</strong>입니다. 소환할 수 있는 카드와 확률은 바뀌지 않았어요.</p>
+<p>그동안 스페셜 소환권이 남아 있어도 사용할 수 없었는데, 이번 업데이트로 다시 쓸 수 있게 되었어요. 보유한 스페셜 소환권이 있다면 기간 안에 사용해 보세요.</p>
+<h3>배너마다 정확한 확률과 카드 목록을 확인하세요</h3>
+<p>소환 화면의 확률표 팝업을 일반이나 프리미엄 배너에서 열어도 스페셜 소환의 정보가 나오고 있었습니다. 이제 <strong>일반·프리미엄·스페셜 배너마다 해당 배너의 확률과 UR 카드 목록</strong>이 따로 표시됩니다. 화면에 잘못 보이던 내용을 바로잡은 것으로, 실제 확률 수치는 그대로입니다. 소환하기 전에 원하는 카드가 어느 배너에 있는지 확인해 보세요.</p>
+</section>
+
+<section class="block" id="video">
+<h2>이지영의 스킬 연출을 새로 만들었어요</h2>
+<p>UR 카드 <strong>이지영</strong>의 스킬 「Divina tibi poena adveniat」의 전투 영상을 새로운 <strong>10초 영상</strong>으로 교체했습니다. 갤러리에 들어 있는 이미지도 새 영상에 맞춰 바꿨어요. 전투 중에 스킬이 발동할 때 한 번 감상해 보시고, 다시 보고 싶을 때는 갤러리에서 찾아보세요.</p>
+</section>
+
+<section class="block" id="tower">
+<h2>시련의 탑, 탑마다 파티를 따로 기억해요</h2>
+<p>시련의 탑은 이제 <strong>탑마다 출전 파티를 따로 저장</strong>합니다. 전에는 속성 탑에서 카드 한 장으로 싸우고 돌아오면 다른 탑의 파티까지 그 한 장만 남는 문제가 있었어요. 이제는 탑마다 맞춰 둔 구성을 유지할 수 있습니다. 변경 이후 각 탑에 처음 들어가면 기본 파티가 표시되니, 이때 원하는 카드로 한 번 편성해 주세요.</p>
+<ul>
+<li><strong>프리셋:</strong> 프리셋을 누르면 저장해 둔 카드가 그대로 불러와집니다.</li>
+<li><strong>위치 표시:</strong> 화면 위쪽에 지금 도전 중인 탑의 이름이 나옵니다.</li>
+<li><strong>결과 화면:</strong> 전투에서 얻은 장비 보상이 결과와 함께 표시됩니다.</li>
+<li><strong>화면 배치:</strong> 작은 휴대폰 화면에서도 정렬 버튼과 위쪽 재화 표시가 잘리지 않고, PC에서는 적 카드의 레벨을 볼 수 있습니다.</li>
+</ul>
+<p>탑마다 쓸 수 있는 속성이나 필요한 조합이 달라서, 오갈 때마다 카드를 다시 고르는 번거로움이 줄어들 거예요.</p>
+</section>
+
+<section class="block" id="fixes">
+<h2>더 읽기 쉽고 쓰기 편한 화면</h2>
+<p>이번 업데이트 전에 휴대폰과 PC에서 여러 화면을 처음부터 끝까지 점검하고 눈에 띄는 불편을 고쳤습니다.</p>
+<ul>
+<li>영혼석 상점과 합성 화면에 남아 있던 일부 아이템 이름을 <strong>「카드의 혼」</strong>으로 통일했습니다.</li>
+<li>재화 버튼을 눌렀을 때 다른 상점이 열리던 문제를 고쳤고, 상점을 열면 선택된 탭이 화면 안에 보입니다.</li>
+<li>랭킹의 점수 규칙은 <strong>「승리 3점 · 무승부 1점」</strong>으로 읽기 쉽게 바꿨으며, 줄여 쓰던 랭킹 탭 이름도 「시련의 탑」으로 고쳤습니다.</li>
+<li>영어가 섞여 있던 일부 스킬 설명을 다듬고, 좁은 화면에서 글자가 잘리거나 팝업이 다른 화면에 가려지던 문제 등을 수정했습니다.</li>
+</ul>
+</section>
+
+<section class="block" id="notice">
+<h2>정식 출시 안내</h2>
+<p>어비스 게이트는 <strong>2027년 1월 21일 안드로이드 스토어에 출시</strong>됩니다. 정식 출시 전까지 하나씩 더 다듬어 가겠습니다. 소식과 사전예약은 <a href="https://violenceroyale.com/ag/" target="_blank" rel="noopener">어비스 게이트 공식 사전예약 페이지</a>에서 확인해 주세요.</p>
+</section>
+
+<div class="share-bar" data-share role="group" aria-label="공유하기"></div>
+
+<div class="links">
+<a class="btn ghost" href="/news/">소식 · 개발자 노트 목록</a>
+<a class="btn ghost" href="https://violenceroyale.com/ag/" target="_blank" rel="noopener">어비스 게이트 사전예약</a>
+</div>
+</div></main>
+<footer class="ft"><div class="wrap">
+<p class="ft-links"><a href="/about">소개</a><span aria-hidden="true"> · </span><a href="/contact">문의</a><span aria-hidden="true"> · </span><a href="/privacy">개인정보처리방침</a></p>
+<p><a href="https://violenceroyale.com" target="_blank" rel="noopener">세계관 · 게임 소개 → violenceroyale.com</a></p>
+<p><a class="ent" href="https://entincode.co.kr" target="_blank" rel="noopener">by <img src="/assets/img/entincode_white.svg" alt="Ent.incode"></a></p>
+<p class="c">© 2026 Ent.incode. All rights reserved.</p></div></footer>
+<script src="/assets/share.js" defer></script>
+</body></html>
